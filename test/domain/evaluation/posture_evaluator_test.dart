@@ -316,6 +316,87 @@ void main() {
     expect(result.missingJoints, isEmpty);
   });
 
+  test('frames in the wrong view are left out of the measurement', () {
+    // Settled frames 16..29: the even ones (7 of 14) are frontal with bent
+    // knees; mixed into the median they would push the front knee off.
+    final frames = [
+      for (var index = 0; index < _frameCount; index++)
+        index.isEven
+            ? buildFrontStance(
+                feetWidthInShoulderWidths: 1,
+                kneeAngle: 120,
+                timestampMs: index * _frameIntervalMs,
+              )
+            : _stance(index),
+    ];
+
+    final byMedians = _evaluated(frames, _zenkutsu);
+    // 528 ms is a frontal frame; the nearest side frame is 561 ms (17).
+    final byTime = _evaluated(
+      frames,
+      _zenkutsu,
+      representativeTimestampMs: 16 * _frameIntervalMs,
+    );
+
+    expect(byMedians.score, 100);
+    expect(
+      byMedians.results.map((item) => item.deviation),
+      everyElement(Deviation.none),
+    );
+    expect(byMedians.representativeFrameIndex.isOdd, isTrue);
+    expect(byTime.representativeFrameIndex, 17);
+  });
+
+  test('fewer than minimumFrames in view yields tooFewFrames', () {
+    // 16 + 8 frames leave 8 settled; 4 in view is half (not wrong view) but
+    // too few to judge.
+    final frames = [
+      for (var index = 0; index < _firstSettledIndex + 8; index++)
+        index.isEven
+            ? buildFrontStance(
+                feetWidthInShoulderWidths: 1,
+                kneeAngle: 170,
+                timestampMs: index * _frameIntervalMs,
+              )
+            : _stance(index),
+    ];
+
+    expect(
+      _notEvaluable(frames, _zenkutsu).reason,
+      NotEvaluableReason.tooFewFrames,
+    );
+  });
+
+  test('facing is voted only by frames in the right view', () {
+    // 7 frontal frames would vote "right" by default and outnumber the
+    // 5 side frames facing left; 2 side frames face right.
+    final frames = [
+      for (var index = 0; index < _frameCount; index++)
+        if (index.isEven)
+          buildFrontStance(
+            feetWidthInShoulderWidths: 1,
+            kneeAngle: 170,
+            timestampMs: index * _frameIntervalMs,
+          )
+        else
+          _stance(
+            index,
+            facing: index == 17 || index == 19 ? Facing.right : Facing.left,
+          ),
+    ];
+    final clean = _evaluated(_sequence(facing: Facing.left), _zenkutsu);
+
+    final result = _evaluated(frames, _zenkutsu);
+
+    expect(result.score, clean.score);
+    for (var index = 0; index < clean.results.length; index++) {
+      expect(
+        result.results[index].measured,
+        closeTo(clean.results[index].measured, 1e-6),
+      );
+    }
+  });
+
   test('frames only during settle period yields tooFewFrames', () {
     expect(
       _notEvaluable(_sequence(count: _firstSettledIndex), _zenkutsu).reason,

@@ -46,22 +46,32 @@ class PostureEvaluator {
     if (settled.length < minimumFrames) {
       return const NotEvaluable(NotEvaluableReason.tooFewFrames);
     }
-    final inView = settled.where((index) => detectView(frames[index]) == view);
+    // From here on only frames in the element's camera view count: a frame
+    // seen from another angle distorts every measurement and would turn into
+    // a false correction (or be shown as the representative frame).
+    final inView = [
+      for (final index in settled)
+        if (detectView(frames[index]) == view) index,
+    ];
     if (inView.length * 2 < settled.length) {
       return const NotEvaluable(NotEvaluableReason.wrongView);
     }
+    if (inView.length < minimumFrames) {
+      return const NotEvaluable(NotEvaluableReason.tooFewFrames);
+    }
     // Front and back legs depend on the facing, so it is settled before
     // checking which points are visible.
-    final facing = _majorityFacing(frames, settled);
+    final facing = _majorityFacing(frames, inView);
     final lowJointsByFrame = <int, Set<BodyJoint>>{};
     final samples = [
       for (final criterion in element.criteria)
-        _sampleCriterion(criterion, frames, settled, facing, lowJointsByFrame),
+        _sampleCriterion(criterion, frames, inView, facing, lowJointsByFrame),
     ];
-    if (samples.any((sample) => sample.usableCount * 2 < settled.length)) {
+    // Visibility is judged relative to the in-view frames.
+    if (samples.any((sample) => sample.usableCount * 2 < inView.length)) {
       return NotEvaluable(
         NotEvaluableReason.bodyNotVisible,
-        missingJoints: _jointsMissingInHalf(lowJointsByFrame, settled.length),
+        missingJoints: _jointsMissingInHalf(lowJointsByFrame, inView.length),
       );
     }
     final scored = [
@@ -71,8 +81,8 @@ class PostureEvaluator {
       score: _totalScore(scored),
       results: _ordered(scored),
       representativeFrameIndex: representativeTimestampMs == null
-          ? _closestToMedians(scored, settled)
-          : _nearestInTime(frames, settled, representativeTimestampMs),
+          ? _closestToMedians(scored, inView)
+          : _nearestInTime(frames, inView, representativeTimestampMs),
       notChecked: element.notChecked,
     );
   }
@@ -96,20 +106,20 @@ class PostureEvaluator {
     ];
   }
 
-  Facing _majorityFacing(List<PoseFrame> frames, List<int> settled) {
-    final left = settled
+  Facing _majorityFacing(List<PoseFrame> frames, List<int> candidates) {
+    final left = candidates
         .where((index) => detectFacing(frames[index]) == Facing.left)
         .length;
-    return left * 2 > settled.length ? Facing.left : Facing.right;
+    return left * 2 > candidates.length ? Facing.left : Facing.right;
   }
 
-  /// Measures [criterion] on every settled frame where all its points are
-  /// seen confidently, and records in [lowJointsByFrame] the joints that
-  /// were not.
+  /// Measures [criterion] on every candidate frame (settled, in view) where
+  /// all its points are seen confidently, and records in [lowJointsByFrame]
+  /// the joints that were not.
   _CriterionSample _sampleCriterion(
     Criterion criterion,
     List<PoseFrame> frames,
-    List<int> settled,
+    List<int> candidates,
     Facing facing,
     Map<int, Set<BodyJoint>> lowJointsByFrame,
   ) {
@@ -117,7 +127,7 @@ class PostureEvaluator {
         ? const [BodySide.left, BodySide.right]
         : const <BodySide?>[null];
     final valuesBySide = {for (final side in sides) side: <int, double>{}};
-    for (final index in settled) {
+    for (final index in candidates) {
       final frame = frames[index];
       final lowJoints = lowJointsByFrame.putIfAbsent(index, () => {});
       final measured = <BodySide?, double>{};
@@ -175,7 +185,7 @@ class PostureEvaluator {
     });
   }
 
-  /// Joints unseen in at least half of the [frameCount] settled frames, in
+  /// Joints unseen in at least half of the [frameCount] in-view frames, in
   /// [BodyJoint] order.
   List<BodyJoint> _jointsMissingInHalf(
     Map<int, Set<BodyJoint>> lowJointsByFrame,
@@ -258,17 +268,17 @@ class PostureEvaluator {
     return result.criterion.weight * (1 - result.score);
   }
 
-  int _nearestInTime(List<PoseFrame> frames, List<int> settled, int target) {
+  int _nearestInTime(List<PoseFrame> frames, List<int> candidates, int target) {
     return _argMin(
-      settled,
+      candidates,
       (index) => (frames[index].timestampMs - target).abs().toDouble(),
     );
   }
 
-  /// The settled frame whose measurements sit closest to the medians, in
+  /// The candidate frame whose measurements sit closest to the medians, in
   /// tolerance units summed over the criteria.
-  int _closestToMedians(List<_ScoredCriterion> scored, List<int> settled) {
-    return _argMin(settled, (index) {
+  int _closestToMedians(List<_ScoredCriterion> scored, List<int> candidates) {
+    return _argMin(candidates, (index) {
       var cost = 0.0;
       for (final item in scored) {
         final value = item.values[index];
