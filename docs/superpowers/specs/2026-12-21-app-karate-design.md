@@ -21,11 +21,14 @@ cerrarle el camino.
 | Fase | Alcance | Este documento |
 |------|---------|----------------|
 | 1 | Programa JKA como datos, progresión por grado y **verificación de dachi** con cámara | Sí, en detalle |
-| 2 | Técnicas en movimiento (kihon: tsuki, uke, geri) evaluadas al final del gesto | Solo restricciones |
-| 3 | Entrenamiento aleatorio: secuencias anunciadas por voz para niveles avanzados | Solo restricciones |
-| 4 | Servidor, cuentas, roles (practicante/sensei), editor de programas, módulo de dojo y monetización | Solo restricciones |
+| 2 | **Kihon**: técnicas en movimiento (tsuki, uke, geri) y combinaciones con desplazamiento, evaluadas por gesto | Solo restricciones |
+| 3 | **Kata completa**: orden de movimientos, embusen (trayectoria), dachi y técnica de cada movimiento | Solo restricciones |
+| 4 | Entrenamiento aleatorio: secuencias anunciadas por voz para niveles avanzados | Solo restricciones |
+| 5 | Servidor, cuentas, roles (practicante/sensei), editor de programas, módulo de dojo y monetización | Solo restricciones |
 
-Cada fase pasa por su propio diseño antes de construirse.
+Cada fase pasa por su propio diseño antes de construirse. **La meta del producto es evaluar
+kihon y kata**; las dachi son el punto de partida porque toda técnica y todo movimiento de kata
+se apoya en una dachi, de modo que el motor de dachi se reutiliza en las fases 2 y 3.
 
 ## 3. Objetivos, no-objetivos y anti-objetivos
 
@@ -78,14 +81,14 @@ Cada fase pasa por su propio diseño antes de construirse.
   constantes en `lowerCamelCase`. Se sigue la convención de Dart y se deja documentado en el
   README.
 - **Datos personales (Ley 1581):** en v1 todo queda en el teléfono del propio usuario. Al llegar
-  la fase 4 (datos de alumnos, posiblemente menores) se diseña el tratamiento de datos antes de
+  la fase 5 (datos de alumnos, posiblemente menores) se diseña el tratamiento de datos antes de
   construir.
 
 ## 5. Enfoques considerados
 
 | Enfoque | Qué ofrece | Qué cuesta | Decisión |
 |---------|------------|------------|----------|
-| **A. Local primero, servidor después** | Corrección por cámara funcionando pronto, sin costos ni datos en la nube; el formato del programa ya pensado para sincronizar | Añadir la sincronización en la fase 4 | **Elegido por Oscar** |
+| **A. Local primero, servidor después** | Corrección por cámara funcionando pronto, sin costos ni datos en la nube; el formato del programa ya pensado para sincronizar | Añadir la sincronización en la fase 5 | **Elegido por Oscar** |
 | B. Servidor desde el día 1 (p. ej. Supabase) | Base de cuentas y monetización lista | Mucho trabajo antes de validar la cámara; Ley 1581 aplica de inmediato | Descartado |
 | Apps nativas (Kotlin + Swift) | Máximo rendimiento de cámara | Doble trabajo | Descartado |
 | React Native | Viable | Menor soporte maduro de ML Kit/cámara que Flutter; fuera de lo que contemplan los lineamientos | Descartado |
@@ -93,7 +96,7 @@ Cada fase pasa por su propio diseño antes de construirse.
 ## 6. Decisiones tomadas con Oscar
 
 1. App para celular (Android en v1; iOS a futuro).
-2. Orden: entrenamiento (fases 1–3) primero; administración de dojo (fase 4) después, pensada
+2. Orden: entrenamiento (fases 1–4) primero; administración de dojo (fase 5) después, pensada
    para monetizar.
 3. Las correcciones se muestran **al terminar** cada postura, no durante.
 4. Se arranca con las **medidas estándar JKA**; las tolerancias deben poder afinarse.
@@ -131,7 +134,7 @@ Catálogo de elementos
   postura en anchos de hombros o en longitud de pierna) y en **ángulos** (flexión de rodilla,
   alineación rodilla-pie, inclinación del tronco, altura de cadera). Así valen para cualquier
   estatura.
-- El programa JKA estándar se empaqueta como archivo dentro de la app. En la fase 4, el mismo
+- El programa `liga-bogota` se empaqueta como archivo dentro de la app. En la fase 5, el mismo
   formato se descarga del servidor; un sensei crea su programa con el editor y lo asigna a sus
   alumnos.
 - Los **mensajes de corrección** viven en el programa y no en el código, para que un sensei
@@ -216,7 +219,7 @@ Progreso · Ajustes (grado, duración de sostén, voz, idioma, exigencia).
 
 *Decisión del diseñador:* "exigencia" es un **único nivel global** (flexible / normal /
 estricto) que escala todas las tolerancias. Editar criterio por criterio es, en la práctica, el
-editor del sensei, y se deja para la fase 4.
+editor del sensei, y se deja para la fase 5.
 
 ### 7.7 Estructura del código
 
@@ -226,7 +229,7 @@ Por capas, según los lineamientos 02 y 12:
 - `domain/`: modelos (Programa, Grado, Elemento, Criterio, Resultado) y motor de evaluación,
   sin dependencias de Flutter.
 - `data/`: repositorios (patrón Repository) del programa (archivo empaquetado; servidor en la
-  fase 4) y del progreso (base local); adaptador de detección de postura que envuelve ML Kit.
+  fase 5) y del progreso (base local); adaptador de detección de postura que envuelve ML Kit.
 
 El adaptador de detección de postura y el repositorio del programa son interfaces, para poder
 cambiar el proveedor (ML Kit, MediaPipe) o la fuente (archivo o servidor) sin tocar el dominio.
@@ -240,7 +243,7 @@ cambiar el proveedor (ML Kit, MediaPipe) o la fuente (archivo o servidor) sin to
 - **Contenido del programa:** nombres, descripciones y mensajes de corrección de cada elemento
   se guardan en el programa **por idioma** (`{ "es": "...", "en": "..." }`). Si falta una
   traducción se usa el idioma por defecto del programa. Esto permite que un sensei de otro país
-  escriba su programa en su idioma (fase 4).
+  escriba su programa en su idioma (fase 5).
 - **Terminología japonesa:** los nombres de las técnicas (zenkutsu dachi, gedan barai...) se
   mantienen en japonés romanizado en todos los idiomas, como es costumbre en el karate, con la
   traducción como texto secundario.
@@ -250,14 +253,37 @@ cambiar el proveedor (ML Kit, MediaPipe) o la fuente (archivo o servidor) sin to
 - Formatos de fecha y número según el idioma; textos que se adaptan a palabras más largas
   (alemán, por ejemplo) sin romper el diseño.
 
-## 8. Lo que el diseño deja preparado para las fases 2–4
+## 8. Lo que el diseño deja preparado para las fases 2–5
 
-- **Fase 2 (kihon en movimiento):** el motor ya trabaja con varios cuadros; se extiende para
-  evaluar la posición final y la trayectoria (por ejemplo, la extensión del brazo en el
-  impacto). El tipo `kihon` ya existe en el programa.
-- **Fase 3 (aleatorio):** un generador toma los elementos del grado y arma secuencias anunciadas
-  por voz; reutiliza el flujo de sesión de la sección 7.4.
-- **Fase 4 (dojo):** el formato de programa con autor e id permite programas por sensei; los
+Como kihon y kata son la meta, la v1 toma desde ya estas decisiones para no tener que rehacer:
+
+- **Todo se registra como secuencia en el tiempo.** El modo grabación y el motor trabajan con
+  secuencias de cuadros (puntos del cuerpo + marca de tiempo), aunque una dachi sostenida solo
+  use un tramo estable. Es el mismo formato que necesitan un kihon o una kata.
+- **Dos formas de definir "correcto" en el programa:** (a) **criterios** medibles (ángulos y
+  proporciones), que es lo que usan las dachi, y (b) **ejecución de referencia**: una grabación
+  de puntos del cuerpo de alguien que lo hace bien (Oscar o, a futuro, un sensei) contra la cual
+  se compara la del usuario, alineando ambas en el tiempo. La v1 implementa (a) y deja el modelo
+  de datos listo para (b).
+- **Un elemento puede componerse de otros:** un kihon es una dachi + una técnica + un
+  desplazamiento; una kata es una lista ordenada de movimientos, cada uno con su dachi, su
+  técnica, su dirección en el embusen y su kiai. El modelo del programa admite esa composición
+  desde la v1, aunque solo se evalúen dachi.
+
+Lo que cada fase añade:
+
+- **Fase 2 (kihon):** detectar el inicio y el fin de cada gesto en la secuencia; evaluar la
+  dachi en el punto final (motor de la v1), la técnica (por ejemplo, la extensión y altura del
+  brazo en el tsuki, la cadera en el gyaku zuki) y el desplazamiento.
+- **Fase 3 (kata):** segmentar la kata en sus movimientos, comprobar el **orden** y la
+  **dirección** de cada uno (embusen) y evaluar la dachi y la técnica de cada movimiento contra
+  la ejecución de referencia. Restricción práctica: en una kata el practicante se desplaza y
+  gira, así que hará falta una ubicación del teléfono más lejana o abierta, y aceptar que en
+  ciertos giros algunas partes no se vean (se marcan como "no evaluable", nunca como error).
+  El ritmo y la potencia (kime) solo se estiman.
+- **Fase 4 (aleatorio):** un generador toma los elementos del grado y arma secuencias anunciadas
+  por voz; reutiliza el flujo de sesión de la sección 7.4 y la evaluación de kihon.
+- **Fase 5 (dojo):** el formato de programa con autor e id permite programas por sensei; los
   repositorios con interfaz permiten pasar a una fuente remota; habrá roles practicante y
   sensei. Requiere diseño propio de cuentas, tratamiento de datos (Ley 1581, menores) y modelo
   de cobro.
