@@ -39,9 +39,9 @@ Las líneas de kihon son `kihon-examen-NN-L` (L = orden en el documento). Númer
 | examen-09 | Marrón avanzado 1.er kyu (dos barras negras) | Igual que el 08 | 12 líneas | Kihon ippon |
 | examen-10 | Negro 1.er dan | Una a elegir de las siete + su bunkai; el evaluador pide otra superior y una de Heian o Tekki | 15 líneas (la 15 es la prueba de control: gyaku zuki al blanco) | Jiyu ippon |
 
-Lecturas dudosas del escaneo (marca de agua encima): examen 7, línea 10, «al lado yoko geri keage»
-(en los exámenes 8 y 10 dice «kecomi»); examen 6, kumite, texto «zonas de ataque». Verificar contra
-el original.
+Lecturas dudosas del escaneo, ya resueltas con una segunda revisión: examen 7, línea 10, el
+escaneo sí dice «al lado Yoko Geri Keage» (los exámenes 8 y 10 dicen «Kecomi»); examen 6,
+kumite: tsuki jodan, tsuki chudan, mae geri keage chudan y yoko geri kekomi chudan.
 
 ## Elementos del catálogo
 

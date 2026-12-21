@@ -5136,7 +5136,8 @@
         "shuto-uke",
         "nukite",
         "kizami-mae-geri",
-        "tate-uraken"
+        "tate-uraken",
+        "gyaku-zuki"
       ],
       "sources": [
         "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
@@ -5887,8 +5888,8 @@
         "en": "Exam 10 kihon, line 15"
       },
       "description": {
-        "es": "Prueba de control: en zenkutsu dachi (ZE), el examinado hace gyaku zuki al blanco que sostiene el examinador, quien lo mueve en distintas direcciones. Se hace a la máxima velocidad, lo más cerca posible del blanco y sin tocarlo.",
-        "en": "Control test: in zenkutsu dachi (ZE), the examinee does gyaku zuki to the target held by the examiner, who moves it in different directions. It is done at maximum speed, as close to the target as possible without touching it."
+        "es": "Prueba de control: en zenkutsu dachi (ZE), el examinado hace gyaku zuki al blanco que sostiene el examinador, quien lo mueve en distintas direcciones. Se hace a la máxima velocidad, lo más cerca posible del blanco y sin tumbarlo.",
+        "en": "Control test: in zenkutsu dachi (ZE), the examinee does gyaku zuki to the target held by the examiner, who moves it in different directions. It is done at maximum speed, as close to the target as possible without knocking it over."
       },
       "evaluation": "none",
       "notChecked": [

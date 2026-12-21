@@ -14,6 +14,87 @@ const _examCount = 10;
 /// Languages every text of the program must exist in.
 const _languages = ['es', 'en'];
 
+/// What each exam asks for, per the League guide: kata ids (in order), kumite
+/// ids and number of kihon lines.
+const _expectedExams =
+    <String, ({List<String> kata, List<String> kumite, int kihon})>{
+      'examen-01': (
+        kata: ['taikyoku-shodan', 'taikyoku-nidan', 'taikyoku-sandan'],
+        kumite: [],
+        kihon: 5,
+      ),
+      'examen-02': (
+        kata: [
+          'taikyoku-shodan',
+          'taikyoku-nidan',
+          'taikyoku-sandan',
+          'heian-shodan',
+        ],
+        kumite: ['gohon-kumite'],
+        kihon: 7,
+      ),
+      'examen-03': (
+        kata: ['heian-shodan', 'heian-nidan'],
+        kumite: ['gohon-kumite'],
+        kihon: 8,
+      ),
+      'examen-04': (
+        kata: ['heian-nidan', 'heian-sandan'],
+        kumite: ['gohon-kumite', 'sanbon-kumite'],
+        kihon: 8,
+      ),
+      'examen-05': (
+        kata: ['heian-sandan', 'heian-yondan'],
+        kumite: ['sanbon-kumite', 'kihon-ippon-kumite'],
+        kihon: 8,
+      ),
+      'examen-06': (
+        kata: ['heian-yondan', 'heian-godan'],
+        kumite: ['kihon-ippon-kumite'],
+        kihon: 9,
+      ),
+      'examen-07': (
+        kata: ['heian-godan', 'tekki-shodan'],
+        kumite: ['kihon-ippon-kumite'],
+        kihon: 12,
+      ),
+      'examen-08': (
+        kata: _seniorKata,
+        kumite: ['kihon-ippon-kumite'],
+        kihon: 12,
+      ),
+      'examen-09': (
+        kata: _seniorKata,
+        kumite: ['kihon-ippon-kumite'],
+        kihon: 12,
+      ),
+      'examen-10': (
+        kata: _seniorKata,
+        kumite: ['jiyu-ippon-kumite'],
+        kihon: 15,
+      ),
+    };
+
+const _seniorKata = [
+  'bassai-dai',
+  'jion',
+  'empi',
+  'kanku-dai',
+  'jutte',
+  'hangetsu',
+  'gankaku',
+];
+
+/// Dachi assigned without a source that names the kata using it.
+const _assumedDachi = [
+  'musubi-dachi',
+  'hachiji-dachi',
+  'heisoku-dachi',
+  'fudo-dachi',
+  'neko-ashi-dachi',
+  'sanchin-dachi',
+];
+
 String _examId(int number) => 'examen-${number.toString().padLeft(2, '0')}';
 
 void _expectBothLanguages(LocalizedText? text, String where) {
@@ -117,6 +198,40 @@ void main() {
         (item) => item.elementId == dachi.id,
       );
       expect(requirement.note, isNotNull, reason: '${dachi.id} states why');
+    }
+  });
+
+  test('each exam asks for the kata, kumite and kihon lines of the guide', () {
+    expect(_expectedExams.keys, program.grades.map((grade) => grade.id));
+    for (final entry in _expectedExams.entries) {
+      final grade = program.grades.firstWhere((item) => item.id == entry.key);
+      List<String> idsOfKind(ElementKind kind) => [
+        for (final item in requirementsOfKind(grade, kind)) item.elementId,
+      ];
+      expect(idsOfKind(ElementKind.kata), entry.value.kata, reason: entry.key);
+      expect(
+        idsOfKind(ElementKind.kumite),
+        entry.value.kumite,
+        reason: entry.key,
+      );
+      expect(
+        idsOfKind(ElementKind.kihon),
+        hasLength(entry.value.kihon),
+        reason: entry.key,
+      );
+    }
+  });
+
+  test('assumed dachi assignments say they must be validated', () {
+    for (final id in _assumedDachi) {
+      final grade = program.grades.firstWhere(
+        (item) => gradesRequiring(id).contains(item.id),
+      );
+      final note = grade.requirements
+          .firstWhere((item) => item.elementId == id)
+          .note!;
+      expect(note.values['es'], contains('validar'), reason: id);
+      expect(note.values['en'], contains('validated'), reason: id);
     }
   });
 
