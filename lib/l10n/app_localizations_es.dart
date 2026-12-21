@@ -23,4 +23,84 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get navSettings => 'Ajustes';
+
+  @override
+  String get settingsRecordingMode => 'Modo grabación';
+
+  @override
+  String get settingsRecordingModeHint =>
+      'Graba puntos del cuerpo para calibrar criterios';
+
+  @override
+  String get recordingTitle => 'Modo grabación';
+
+  @override
+  String get recordingPrivacyNote =>
+      'Solo se guardan puntos del cuerpo, nunca imágenes.';
+
+  @override
+  String get recordingPreviewLabel =>
+      'Vista previa de la cámara con el esqueleto detectado';
+
+  @override
+  String get recordingCameraError =>
+      'No se pudo abrir la cámara. Revisa el permiso de cámara.';
+
+  @override
+  String get recordingElementLabel => 'Elemento';
+
+  @override
+  String get recordingElementHint => 'p. ej. zenkutsu-dachi';
+
+  @override
+  String get recordingLabelLabel => 'Etiqueta';
+
+  @override
+  String get recordingLabelHint => 'correcta, o error: qué está mal';
+
+  @override
+  String get recordingViewLabel => 'Vista de la cámara';
+
+  @override
+  String get cameraViewSide => 'Lateral';
+
+  @override
+  String get cameraViewFront => 'De frente';
+
+  @override
+  String get recordingStart => 'Grabar';
+
+  @override
+  String get recordingStop => 'Detener y guardar';
+
+  @override
+  String get recordingCancel => 'Cancelar';
+
+  @override
+  String get recordingMissingFields =>
+      'Escribe el elemento y la etiqueta antes de grabar.';
+
+  @override
+  String recordingCountdown(int seconds) {
+    return 'Empieza en $seconds';
+  }
+
+  @override
+  String recordingFrameCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Grabando: $count cuadros',
+      one: 'Grabando: 1 cuadro',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordingSaved(String path) {
+    return 'Guardado en $path';
+  }
+
+  @override
+  String get recordingSaveFailed => 'No se pudo guardar la grabación.';
 }

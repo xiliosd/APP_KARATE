@@ -23,4 +23,84 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navSettings => 'Settings';
+
+  @override
+  String get settingsRecordingMode => 'Recording mode';
+
+  @override
+  String get settingsRecordingModeHint =>
+      'Record body points to calibrate criteria';
+
+  @override
+  String get recordingTitle => 'Recording mode';
+
+  @override
+  String get recordingPrivacyNote =>
+      'Only body points are saved, never images.';
+
+  @override
+  String get recordingPreviewLabel =>
+      'Camera preview with the detected skeleton';
+
+  @override
+  String get recordingCameraError =>
+      'The camera could not be opened. Check the camera permission.';
+
+  @override
+  String get recordingElementLabel => 'Element';
+
+  @override
+  String get recordingElementHint => 'e.g. zenkutsu-dachi';
+
+  @override
+  String get recordingLabelLabel => 'Label';
+
+  @override
+  String get recordingLabelHint => 'correcta, or error: what is wrong';
+
+  @override
+  String get recordingViewLabel => 'Camera view';
+
+  @override
+  String get cameraViewSide => 'Side';
+
+  @override
+  String get cameraViewFront => 'Front';
+
+  @override
+  String get recordingStart => 'Record';
+
+  @override
+  String get recordingStop => 'Stop and save';
+
+  @override
+  String get recordingCancel => 'Cancel';
+
+  @override
+  String get recordingMissingFields =>
+      'Enter the element and the label before recording.';
+
+  @override
+  String recordingCountdown(int seconds) {
+    return 'Starting in $seconds';
+  }
+
+  @override
+  String recordingFrameCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Recording: $count frames',
+      one: 'Recording: 1 frame',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordingSaved(String path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get recordingSaveFailed => 'The recording could not be saved.';
 }

@@ -1,4 +1,5 @@
 import 'package:app_karate/l10n/app_localizations.dart';
+import 'package:app_karate/presentation/screens/recording_screen.dart';
 import 'package:flutter/material.dart';
 
 /// Raíz de la aplicación: localización (es/en) y navegación inferior.
@@ -47,6 +48,8 @@ class _MainNavigation extends StatefulWidget {
 class _MainNavigationState extends State<_MainNavigation> {
   int _selectedIndex = 0;
 
+  static const int _settingsIndex = 3;
+
   static const List<IconData> _icons = [
     Icons.home_outlined,
     Icons.menu_book_outlined,
@@ -65,10 +68,12 @@ class _MainNavigationState extends State<_MainNavigation> {
     ];
 
     return Scaffold(
-      body: _PlaceholderScreen(
-        icon: _icons[_selectedIndex],
-        label: labels[_selectedIndex],
-      ),
+      body: _selectedIndex == _settingsIndex
+          ? const _SettingsPlaceholder()
+          : _PlaceholderScreen(
+              icon: _icons[_selectedIndex],
+              label: labels[_selectedIndex],
+            ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
         onDestinationSelected: (index) =>
@@ -97,6 +102,34 @@ class _PlaceholderScreen extends StatelessWidget {
     return Semantics(
       label: label,
       child: Center(child: Icon(icon, size: 64, semanticLabel: label)),
+    );
+  }
+}
+
+/// Temporary settings tab with the recording mode entry; the full settings
+/// screen arrives with the app settings.
+class _SettingsPlaceholder extends StatelessWidget {
+  const _SettingsPlaceholder();
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context);
+    return SafeArea(
+      child: ListView(
+        children: [
+          ListTile(
+            leading: const Icon(Icons.fiber_manual_record_outlined),
+            title: Text(strings.settingsRecordingMode),
+            subtitle: Text(strings.settingsRecordingModeHint),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (context) => const RecordingScreen(),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

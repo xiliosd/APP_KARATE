@@ -127,6 +127,132 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Ajustes'**
   String get navSettings;
+
+  /// Entrada de Ajustes que abre el modo grabación
+  ///
+  /// In es, this message translates to:
+  /// **'Modo grabación'**
+  String get settingsRecordingMode;
+
+  /// No description provided for @settingsRecordingModeHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Graba puntos del cuerpo para calibrar criterios'**
+  String get settingsRecordingModeHint;
+
+  /// No description provided for @recordingTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Modo grabación'**
+  String get recordingTitle;
+
+  /// No description provided for @recordingPrivacyNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo se guardan puntos del cuerpo, nunca imágenes.'**
+  String get recordingPrivacyNote;
+
+  /// No description provided for @recordingPreviewLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Vista previa de la cámara con el esqueleto detectado'**
+  String get recordingPreviewLabel;
+
+  /// No description provided for @recordingCameraError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo abrir la cámara. Revisa el permiso de cámara.'**
+  String get recordingCameraError;
+
+  /// No description provided for @recordingElementLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Elemento'**
+  String get recordingElementLabel;
+
+  /// No description provided for @recordingElementHint.
+  ///
+  /// In es, this message translates to:
+  /// **'p. ej. zenkutsu-dachi'**
+  String get recordingElementHint;
+
+  /// No description provided for @recordingLabelLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Etiqueta'**
+  String get recordingLabelLabel;
+
+  /// No description provided for @recordingLabelHint.
+  ///
+  /// In es, this message translates to:
+  /// **'correcta, o error: qué está mal'**
+  String get recordingLabelHint;
+
+  /// No description provided for @recordingViewLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Vista de la cámara'**
+  String get recordingViewLabel;
+
+  /// No description provided for @cameraViewSide.
+  ///
+  /// In es, this message translates to:
+  /// **'Lateral'**
+  String get cameraViewSide;
+
+  /// No description provided for @cameraViewFront.
+  ///
+  /// In es, this message translates to:
+  /// **'De frente'**
+  String get cameraViewFront;
+
+  /// No description provided for @recordingStart.
+  ///
+  /// In es, this message translates to:
+  /// **'Grabar'**
+  String get recordingStart;
+
+  /// No description provided for @recordingStop.
+  ///
+  /// In es, this message translates to:
+  /// **'Detener y guardar'**
+  String get recordingStop;
+
+  /// No description provided for @recordingCancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar'**
+  String get recordingCancel;
+
+  /// No description provided for @recordingMissingFields.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe el elemento y la etiqueta antes de grabar.'**
+  String get recordingMissingFields;
+
+  /// Cuenta regresiva antes de grabar
+  ///
+  /// In es, this message translates to:
+  /// **'Empieza en {seconds}'**
+  String recordingCountdown(int seconds);
+
+  /// Cuadros grabados hasta ahora
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Grabando: 1 cuadro} other{Grabando: {count} cuadros}}'**
+  String recordingFrameCount(int count);
+
+  /// Ruta del archivo guardado
+  ///
+  /// In es, this message translates to:
+  /// **'Guardado en {path}'**
+  String recordingSaved(String path);
+
+  /// No description provided for @recordingSaveFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo guardar la grabación.'**
+  String get recordingSaveFailed;
 }
 
 class _AppLocalizationsDelegate

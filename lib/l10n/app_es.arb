@@ -1,9 +1,59 @@
 {
   "@@locale": "es",
   "appTitle": "Karate",
-  "@appTitle": {"description": "Nombre de la aplicación"},
+  "@appTitle": {
+    "description": "Nombre de la aplicación"
+  },
   "navHome": "Inicio",
   "navProgram": "Programa",
   "navProgress": "Progreso",
-  "navSettings": "Ajustes"
+  "navSettings": "Ajustes",
+  "settingsRecordingMode": "Modo grabación",
+  "@settingsRecordingMode": {
+    "description": "Entrada de Ajustes que abre el modo grabación"
+  },
+  "settingsRecordingModeHint": "Graba puntos del cuerpo para calibrar criterios",
+  "recordingTitle": "Modo grabación",
+  "recordingPrivacyNote": "Solo se guardan puntos del cuerpo, nunca imágenes.",
+  "recordingPreviewLabel": "Vista previa de la cámara con el esqueleto detectado",
+  "recordingCameraError": "No se pudo abrir la cámara. Revisa el permiso de cámara.",
+  "recordingElementLabel": "Elemento",
+  "recordingElementHint": "p. ej. zenkutsu-dachi",
+  "recordingLabelLabel": "Etiqueta",
+  "recordingLabelHint": "correcta, o error: qué está mal",
+  "recordingViewLabel": "Vista de la cámara",
+  "cameraViewSide": "Lateral",
+  "cameraViewFront": "De frente",
+  "recordingStart": "Grabar",
+  "recordingStop": "Detener y guardar",
+  "recordingCancel": "Cancelar",
+  "recordingMissingFields": "Escribe el elemento y la etiqueta antes de grabar.",
+  "recordingCountdown": "Empieza en {seconds}",
+  "@recordingCountdown": {
+    "description": "Cuenta regresiva antes de grabar",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "recordingFrameCount": "{count, plural, =1{Grabando: 1 cuadro} other{Grabando: {count} cuadros}}",
+  "@recordingFrameCount": {
+    "description": "Cuadros grabados hasta ahora",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recordingSaved": "Guardado en {path}",
+  "@recordingSaved": {
+    "description": "Ruta del archivo guardado",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "recordingSaveFailed": "No se pudo guardar la grabación."
 }
