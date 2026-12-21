@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:app_karate/application/practice_session_controller.dart';
+import 'package:app_karate/data/progress/practice_attempt.dart';
 import 'package:app_karate/data/settings/app_settings.dart';
 import 'package:app_karate/domain/evaluation/evaluation_result.dart';
 import 'package:app_karate/domain/evaluation/posture_evaluator.dart';
@@ -77,6 +79,11 @@ final _zenkutsu = _element(
   ],
 );
 
+/// A second side-view element, to chain without changing view.
+final _kokutsu = _element('kokutsu-dachi', 'Kokutsu-dachi', CameraView.side, [
+  _angle('front-knee', BodySide.front, 120),
+]);
+
 final _kiba = _element('kiba-dachi', 'Kiba-dachi', CameraView.front, [
   _angle('knees', BodySide.each, 130),
 ]);
@@ -115,20 +122,27 @@ class _Harness {
     this.async, {
     List<KarateElement>? queue,
     AppSettings settings = const AppSettings(holdSeconds: _holdSeconds),
-  }) {
+    PracticeVoiceTexts? texts,
+    InMemoryProgressRepository? progress,
+    Duration savePhotoDelay = Duration.zero,
+  }) : progress = progress ?? InMemoryProgressRepository() {
     controller = PracticeSessionController(
       camera: camera,
       voice: voice,
       evaluator: const PostureEvaluator(),
-      progress: progress,
+      progress: this.progress,
       settings: settings,
       queue: queue ?? [_zenkutsu],
-      texts: _texts,
+      texts: texts ?? _texts,
       languageCode: 'es',
       savePhoto: (jpeg, number) async {
+        if (savePhotoDelay > Duration.zero) {
+          await Future<void>.delayed(savePhotoDelay);
+        }
         savedPhotos.add(jpeg);
         return 'photos/temp-$number.jpg';
       },
+      discardPhoto: (path) async => discarded.add(path),
       clock: () => _performedAt,
     )..addListener(_recordPhase);
     camera.jpeg = _jpeg;
@@ -137,8 +151,9 @@ class _Harness {
   final FakeAsync async;
   final FakePoseCamera camera = FakePoseCamera();
   final FakeVoiceService voice = FakeVoiceService();
-  final InMemoryProgressRepository progress = InMemoryProgressRepository();
+  final InMemoryProgressRepository progress;
   final List<Uint8List> savedPhotos = [];
+  final List<String> discarded = [];
   final List<PracticePhase> phases = [];
   late final PracticeSessionController controller;
 
@@ -336,16 +351,21 @@ void main() {
         ..countdownAndHold(_defaultSide);
       final controller = harness.controller;
 
-      // Chained without touching the phone: straight to the next element.
+      // A new camera view: back to placement until the camera sees the
+      // practitioner from the front, still without touching the phone.
       expect(controller.current, same(_kiba));
-      expect(controller.phase, PracticePhase.countdown);
-      expect(harness.voice.spoken, contains('announce Kiba-dachi'));
-      expect(
-        harness.voice.spoken.where((text) => text == 'ready'),
-        hasLength(1),
-      );
+      expect(controller.phase, PracticePhase.placement);
+      expect(controller.bodyInFrame, isFalse);
+      expect(harness.voice.spoken, isNot(contains('announce Kiba-dachi')));
       expect(controller.outcomes, hasLength(1));
 
+      harness.place(_front);
+      expect(controller.phase, PracticePhase.countdown);
+      expect(
+        harness.voice.spoken.where((text) => text == 'ready'),
+        hasLength(2),
+      );
+      expect(harness.voice.spoken, contains('announce Kiba-dachi'));
       harness.countdownAndHold(_front);
 
       expect(controller.phase, PracticePhase.review);
@@ -374,6 +394,7 @@ void main() {
         ..start()
         ..place()
         ..countdownAndHold(_defaultSide)
+        ..place(_front)
         ..countdownAndHold(_front);
       final controller = harness.controller;
       expect(controller.phase, PracticePhase.review);
@@ -463,9 +484,11 @@ void main() {
       final harness = _Harness(async, queue: [_zenkutsu, _kiba])
         ..start()
         ..place()
-        ..countdownAndHold(_defaultSide);
+        ..countdownAndHold(_defaultSide)
+        ..place(_front);
       async.elapse(const Duration(seconds: 3));
       harness.play(5, _front);
+      expect(harness.controller.phase, PracticePhase.holding);
 
       harness.controller.cancel();
       async.flushMicrotasks();
@@ -611,6 +634,134 @@ void main() {
     });
   });
 
+  test('same camera view chains straight to the next element', () {
+    fakeAsync((async) {
+      final harness = _Harness(async, queue: [_zenkutsu, _kokutsu])
+        ..start()
+        ..place()
+        ..countdownAndHold(_defaultSide);
+      final controller = harness.controller;
+
+      expect(controller.current, same(_kokutsu));
+      expect(controller.phase, PracticePhase.countdown);
+      expect(
+        harness.phases.where((phase) => phase == PracticePhase.placement),
+        hasLength(1),
+      );
+      expect(
+        harness.voice.spoken.where((text) => text == 'ready'),
+        hasLength(1),
+      );
+      harness.countdownAndHold(_defaultSide);
+      expect(controller.phase, PracticePhase.review);
+      expect(controller.outcomes, hasLength(2));
+    });
+  });
+
+  test('temporary photo is discarded after the attempt is saved', () {
+    fakeAsync((async) {
+      final harness = _Harness(async)
+        ..start()
+        ..place()
+        ..countdownAndHold(_defaultSide);
+
+      expect(harness.progress.saved.single.photoPath, 'photos/temp-1.jpg');
+      expect(harness.discarded, ['photos/temp-1.jpg']);
+    });
+  });
+
+  test('temporary photo is discarded when the save fails', () {
+    fakeAsync((async) {
+      final harness = _Harness(async, progress: _FailingProgressRepository())
+        ..start()
+        ..place()
+        ..countdownAndHold(_defaultSide);
+
+      expect(harness.discarded, ['photos/temp-1.jpg']);
+      expect(harness.controller.outcomes.single.saved, isFalse);
+      expect(harness.controller.phase, PracticePhase.review);
+    });
+  });
+
+  test('temporary photo is discarded when cancelled before saving', () {
+    fakeAsync((async) {
+      final harness =
+          _Harness(async, savePhotoDelay: const Duration(seconds: 5))
+            ..start()
+            ..place()
+            ..countdownAndHold(_defaultSide);
+      expect(harness.controller.phase, PracticePhase.evaluating);
+
+      harness.controller.cancel();
+      async.elapse(const Duration(seconds: 10));
+
+      expect(harness.progress.saved, isEmpty);
+      expect(harness.discarded, ['photos/temp-1.jpg']);
+      expect(harness.controller.outcomes, isEmpty);
+    });
+  });
+
+  test('cancel during a save already started keeps that attempt', () {
+    fakeAsync((async) {
+      final progress = _DelayedProgressRepository();
+      final harness = _Harness(async, progress: progress)
+        ..start()
+        ..place()
+        ..countdownAndHold(_defaultSide);
+      expect(progress.pending, isNotNull);
+
+      harness.controller.cancel();
+      async.flushMicrotasks();
+      progress.pending!.complete();
+      async.elapse(const Duration(seconds: 5));
+
+      // The documented guarantee: only a save that had already begun stays.
+      expect(progress.saved, hasLength(1));
+      expect(harness.discarded, ['photos/temp-1.jpg']);
+      expect(harness.controller.outcomes, isEmpty);
+      expect(harness.controller.phase, PracticePhase.finished);
+    });
+  });
+
+  test('an unexpected error finishes the session and frees the camera', () {
+    fakeAsync((async) {
+      final failingTexts = PracticeVoiceTexts(
+        ready: 'ready',
+        hold: 'hold',
+        stop: 'Yame',
+        announce: (name) => throw StateError('broken text'),
+        count: (n) => 'count $n',
+        notEvaluable: 'not evaluable',
+      );
+      final harness = _Harness(async, texts: failingTexts)
+        ..start()
+        ..place();
+
+      expect(harness.controller.phase, PracticePhase.finished);
+      expect(harness.controller.failure, isStateError);
+      expect(harness.camera.isDisposed, isTrue);
+      expect(harness.voice.stopCount, 1);
+    });
+  });
+
+  test('dispose releases the camera without notifying listeners', () {
+    fakeAsync((async) {
+      final harness = _Harness(async)
+        ..start()
+        ..place();
+      var notified = false;
+      harness.controller
+        ..addListener(() => notified = true)
+        ..dispose();
+      async.flushMicrotasks();
+
+      expect(notified, isFalse);
+      expect(harness.camera.isDisposed, isTrue);
+      async.elapse(const Duration(seconds: 10));
+      expect(harness.progress.saved, isEmpty);
+    });
+  });
+
   test('queue must hold evaluable elements', () {
     PracticeSessionController build(List<KarateElement> queue) {
       return PracticeSessionController(
@@ -684,4 +835,23 @@ void main() {
     }
     expect(spanish.ready, isNot(english.ready));
   });
+}
+
+class _FailingProgressRepository extends InMemoryProgressRepository {
+  @override
+  Future<int> saveAttempt(PracticeAttempt attempt) async {
+    throw StateError('database closed');
+  }
+}
+
+/// Holds each save until [pending] is completed.
+class _DelayedProgressRepository extends InMemoryProgressRepository {
+  Completer<void>? pending;
+
+  @override
+  Future<int> saveAttempt(PracticeAttempt attempt) async {
+    pending = Completer<void>();
+    await pending!.future;
+    return super.saveAttempt(attempt);
+  }
 }

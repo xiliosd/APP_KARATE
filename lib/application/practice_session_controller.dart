@@ -111,6 +111,7 @@ class PracticeSessionController extends ChangeNotifier {
     required this._texts,
     required this._languageCode,
     this._savePhoto,
+    this._discardPhoto,
     DateTime Function()? clock,
   }) : _queue = List.of(queue),
        _clock = clock ?? DateTime.now {
@@ -146,6 +147,10 @@ class PracticeSessionController extends ChangeNotifier {
   final PracticeVoiceTexts _texts;
   final String _languageCode;
   final SavePhoto? _savePhoto;
+
+  /// Deletes a temporary file written by [_savePhoto] once the repository
+  /// has copied it (or the attempt is not saved), so photos do not pile up.
+  final Future<void> Function(String path)? _discardPhoto;
   final DateTime Function() _clock;
 
   final List<RepetitionOutcome> _outcomes = [];
@@ -160,6 +165,7 @@ class PracticeSessionController extends ChangeNotifier {
   PoseFrame? _lastFrame;
   bool _bodyInFrame = false;
   bool _started = false;
+  Object? _failure;
 
   /// Increased by [cancel]; an async step that sees a different value
   /// belongs to a cancelled session and stops without side effects.
@@ -178,6 +184,10 @@ class PracticeSessionController extends ChangeNotifier {
   bool get bodyInFrame => _bodyInFrame;
 
   List<RepetitionOutcome> get outcomes => List.unmodifiable(_outcomes);
+
+  /// What stopped the session unexpectedly, if anything; the session is
+  /// then `finished` with the camera released.
+  Object? get failure => _failure;
 
   bool get _isFinished => _phase == PracticePhase.finished;
 
@@ -233,7 +243,8 @@ class PracticeSessionController extends ChangeNotifier {
   }
 
   /// Ends the session from any phase: stops camera and voice and drops the
-  /// repetition in progress; attempts already saved stay saved.
+  /// repetition in progress: nothing of it is saved unless its save had
+  /// already started. Attempts of earlier repetitions stay saved.
   Future<void> cancel() async {
     if (_isFinished) {
       return;
@@ -243,7 +254,10 @@ class PracticeSessionController extends ChangeNotifier {
 
   @override
   void dispose() {
-    unawaited(cancel());
+    // Listeners must not hear about the end while they are being removed.
+    if (!_isFinished) {
+      unawaited(_finish(stopVoice: true, notify: false));
+    }
     super.dispose();
   }
 
@@ -253,7 +267,7 @@ class PracticeSessionController extends ChangeNotifier {
     }
   }
 
-  Future<void> _finish({bool stopVoice = false}) async {
+  Future<void> _finish({bool stopVoice = false, bool notify = true}) async {
     _generation++;
     for (final timer in _timers) {
       timer.cancel();
@@ -262,7 +276,10 @@ class PracticeSessionController extends ChangeNotifier {
     _holdFrames.clear();
     final subscription = _subscription;
     _subscription = null;
-    _setPhase(PracticePhase.finished);
+    _phase = PracticePhase.finished;
+    if (notify) {
+      notifyListeners();
+    }
     // Not awaited: a broadcast subscription's cancel completes in the root
     // zone, and nothing below depends on it.
     unawaited(subscription?.cancel());
@@ -295,8 +312,21 @@ class PracticeSessionController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Runs the current element and every one after it in the queue.
+  /// Runs the current element and every one after it in the queue. Any
+  /// unexpected error ends the session rather than leaving it stuck in a
+  /// phase with the camera on.
   Future<void> _runRepetitions(int generation, {required bool sayReady}) async {
+    try {
+      await _runQueue(generation, sayReady: sayReady);
+    } on Object catch (error) {
+      if (generation == _generation) {
+        _failure = error;
+        await _finish(stopVoice: true);
+      }
+    }
+  }
+
+  Future<void> _runQueue(int generation, {required bool sayReady}) async {
     _setPhase(PracticePhase.announcing);
     if (sayReady) {
       await _say(_texts.ready);
@@ -310,7 +340,16 @@ class PracticeSessionController extends ChangeNotifier {
         _setPhase(PracticePhase.review);
         return;
       }
+      final previousView = current.cameraView;
       _index++;
+      if (current.cameraView != previousView) {
+        // The practitioner must turn to a new view: wait until the camera
+        // sees them that way again (still hands-free; placement says ready).
+        _goodFramesInARow = 0;
+        _bodyInFrame = false;
+        _setPhase(PracticePhase.placement);
+        return;
+      }
       _setPhase(PracticePhase.announcing);
     }
   }
@@ -399,6 +438,7 @@ class PracticeSessionController extends ChangeNotifier {
   ) async {
     final photoPath = await _storePhoto(photo);
     if (generation != _generation) {
+      await _discard(photoPath);
       return null;
     }
     var saved = true;
@@ -419,6 +459,9 @@ class PracticeSessionController extends ChangeNotifier {
     } on Object {
       // The practitioner still sees the result; only the history misses it.
       saved = false;
+    } finally {
+      // The repository keeps its own copy; the temporary file is not needed.
+      await _discard(photoPath);
     }
     return RepetitionOutcome(
       element: element,
@@ -440,6 +483,19 @@ class PracticeSessionController extends ChangeNotifier {
     } on Object {
       // The score matters more than the photo.
       return null;
+    }
+  }
+
+  Future<void> _discard(String? photoPath) async {
+    final discardPhoto = _discardPhoto;
+    if (photoPath == null || discardPhoto == null) {
+      return;
+    }
+    try {
+      await discardPhoto(photoPath);
+    } on Object {
+      // A leftover temporary file is harmless; the session goes on.
+      return;
     }
   }
 
