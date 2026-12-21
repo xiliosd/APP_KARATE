@@ -1,6 +1,6 @@
 # APP_KARATE — Diseño (v1: entrenamiento personal Shotokan JKA)
 
-Fecha: 2026-12-21 · Estado: borrador para aprobación
+Fecha: 2026-12-21 · Estado: aprobado por Oscar (2026-12-21)
 
 ## 1. Intención y porqué
 
@@ -281,6 +281,14 @@ Lo que cada fase añade:
   gira, así que hará falta una ubicación del teléfono más lejana o abierta, y aceptar que en
   ciertos giros algunas partes no se vean (se marcan como "no evaluable", nunca como error).
   El ritmo y la potencia (kime) solo se estiman.
+  **Creación de referencias:** la herramienta acepta la cámara en vivo o **cualquier archivo de
+  video del teléfono** y guarda solo los puntos del cuerpo. Antes de aceptarlo comprueba que el
+  video sirva (cámara fija, cuerpo entero visible, una sola toma) y avisa si no. Los ángulos y
+  proporciones no dependen de la estatura del karateka de la referencia. **Origen del video:**
+  para uso personal, cualquier fuente que Oscar elija; en la versión comercial, solo material
+  con permiso (grabaciones de senseis o karatekas que lo autoricen, o con licencia de la
+  federación o la Liga). No se incluyen referencias extraídas de videos de YouTube de terceros
+  sin autorización (condiciones de YouTube y derechos sobre la ejecución).
 - **Fase 4 (aleatorio):** un generador toma los elementos del grado y arma secuencias anunciadas
   por voz; reutiliza el flujo de sesión de la sección 7.4 y la evaluación de kihon.
 - **Fase 5 (dojo):** el formato de programa con autor e id permite programas por sensei; los
