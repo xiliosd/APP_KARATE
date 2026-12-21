@@ -55,5 +55,7 @@
       }
     }
   },
-  "recordingSaveFailed": "No se pudo guardar la grabación."
+  "recordingSaveFailed": "No se pudo guardar la grabación.",
+  "startupErrorTitle": "No se pudo iniciar la aplicación",
+  "startupErrorMessage": "Cierra la aplicación y vuelve a abrirla. Si el problema continúa, reinstálala o revisa el contenido del programa."
 }

@@ -253,6 +253,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'No se pudo guardar la grabación.'**
   String get recordingSaveFailed;
+
+  /// No description provided for @startupErrorTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo iniciar la aplicación'**
+  String get startupErrorTitle;
+
+  /// No description provided for @startupErrorMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Cierra la aplicación y vuelve a abrirla. Si el problema continúa, reinstálala o revisa el contenido del programa.'**
+  String get startupErrorMessage;
 }
 
 class _AppLocalizationsDelegate

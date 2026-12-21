@@ -8,6 +8,7 @@ import 'package:app_karate/data/recording/recording_repository.dart';
 import 'package:app_karate/data/settings/settings_repository.dart';
 import 'package:app_karate/data/voice/voice_service.dart';
 import 'package:app_karate/dependencies_scope.dart';
+import 'package:app_karate/presentation/screens/startup_error_app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
@@ -17,11 +18,28 @@ import 'package:sqflite/sqflite.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  try {
+    runApp(
+      DependenciesScope(
+        dependencies: await _createDependencies(),
+        child: const KarateApp(),
+      ),
+    );
+  } on Object {
+    // Nothing is logged: errors here can carry device paths.
+    runApp(const StartupErrorApp());
+  }
+}
+
+Future<AppDependencies> _createDependencies() async {
   final privateDirectory = await getApplicationDocumentsDirectory();
-  final dependencies = AppDependencies(
+  final programRepository = AssetProgramRepository(rootBundle);
+  // Fail at launch, not mid-practice, if the bundled program is invalid.
+  await programRepository.loadActiveProgram();
+  return AppDependencies(
     createPoseCamera: MlKitPoseCamera.new,
     recordings: RecordingRepository(await _recordingsDirectory()),
-    programRepository: AssetProgramRepository(rootBundle),
+    programRepository: programRepository,
     progressRepository: await SqfliteProgressRepository.open(
       databaseFactory: databaseFactory,
       path: p.join(await getDatabasesPath(), 'progress.db'),
@@ -31,9 +49,6 @@ Future<void> main() async {
       await SharedPreferences.getInstance(),
     ),
     voiceService: FlutterTtsVoiceService(),
-  );
-  runApp(
-    DependenciesScope(dependencies: dependencies, child: const KarateApp()),
   );
 }
 

@@ -67,7 +67,15 @@ class SqfliteProgressRepository implements ProgressRepository {
       'photo_path': null,
     });
     final source = attempt.photoPath;
-    if (source != null) {
+    if (source != null) await _storePhoto(id, source);
+    return id;
+  }
+
+  /// The score matters more than the photo: a file-system failure leaves
+  /// the attempt saved without a photo instead of failing (and being retried
+  /// as a duplicate).
+  Future<void> _storePhoto(int id, String source) async {
+    try {
       await _photosDirectory.create(recursive: true);
       final target = p.join(_photosDirectory.path, '$id.jpg');
       await File(source).copy(target);
@@ -77,8 +85,9 @@ class SqfliteProgressRepository implements ProgressRepository {
         where: 'id = ?',
         whereArgs: [id],
       );
+    } on FileSystemException {
+      return;
     }
-    return id;
   }
 
   @override

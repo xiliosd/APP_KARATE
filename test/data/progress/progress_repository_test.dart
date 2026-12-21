@@ -149,6 +149,16 @@ void main() {
     expect(File(saved.photoPath!).readAsBytesSync(), [1, 2, 3]);
   });
 
+  test('photo copy failure keeps attempt without photo', () async {
+    final missing = '${photosDirectory.path}${Platform.pathSeparator}no.jpg';
+
+    final id = await repository.saveAttempt(attempt(70, photoPath: missing));
+
+    final saved = (await repository.attemptsFor('kiba-dachi')).single;
+    expect(saved.id, id);
+    expect(saved.photoPath, isNull);
+  });
+
   test('attempt without photo keeps photoPath null', () async {
     await saveScores([50]);
 

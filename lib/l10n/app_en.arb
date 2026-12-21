@@ -25,5 +25,7 @@
   "recordingCountdown": "Starting in {seconds}",
   "recordingFrameCount": "{count, plural, =1{Recording: 1 frame} other{Recording: {count} frames}}",
   "recordingSaved": "Saved to {path}",
-  "recordingSaveFailed": "The recording could not be saved."
+  "recordingSaveFailed": "The recording could not be saved.",
+  "startupErrorTitle": "The app could not start",
+  "startupErrorMessage": "Close the app and open it again. If the problem continues, reinstall it or check the program content."
 }

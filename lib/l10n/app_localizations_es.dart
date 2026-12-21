@@ -103,4 +103,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get recordingSaveFailed => 'No se pudo guardar la grabación.';
+
+  @override
+  String get startupErrorTitle => 'No se pudo iniciar la aplicación';
+
+  @override
+  String get startupErrorMessage =>
+      'Cierra la aplicación y vuelve a abrirla. Si el problema continúa, reinstálala o revisa el contenido del programa.';
 }
