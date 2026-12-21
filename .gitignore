@@ -3,3 +3,27 @@
 # Material de referencia aportado (derechos de autor de terceros): no se versiona
 docs/*.pdf
 docs/*.docx
+
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+*.iml
+.idea/
+.flutter-plugins
+.flutter-plugins-dependencies
+.metadata
+
+# Android
+android/.gradle/
+android/local.properties
+android/key.properties
+android/app/debug/
+android/app/profile/
+android/app/release/
+*.jks
+*.keystore
+**/GeneratedPluginRegistrant.*

@@ -1,0 +1,24 @@
+name: app_karate
+description: "Evalúa posturas de karate Shotokan con la cámara del teléfono."
+publish_to: 'none'
+
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: 0.20.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: 6.0.0
+
+flutter:
+  generate: true
+  uses-material-design: true

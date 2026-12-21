@@ -1,0 +1,18 @@
+#!/bin/sh
+# Hook de pre-commit: formato, análisis estático y escaneo de secretos.
+# Instalación: git config core.hooksPath tool/hooks
+
+set -e
+
+echo "pre-commit: dart format"
+dart format --set-exit-if-changed lib test tool
+
+echo "pre-commit: flutter analyze"
+flutter analyze
+
+if command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-commit: gitleaks"
+  gitleaks protect --staged
+else
+  echo "AVISO: gitleaks no está instalado; se omite el escaneo de secretos." >&2
+fi

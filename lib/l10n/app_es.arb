@@ -1,0 +1,9 @@
+{
+  "@@locale": "es",
+  "appTitle": "Karate",
+  "@appTitle": {"description": "Nombre de la aplicación"},
+  "navHome": "Inicio",
+  "navProgram": "Programa",
+  "navProgress": "Progreso",
+  "navSettings": "Ajustes"
+}
