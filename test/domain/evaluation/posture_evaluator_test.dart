@@ -557,6 +557,49 @@ void main() {
     }
   });
 
+  test('front view measures the same whatever facing the nose suggests', () {
+    // Facing the camera, the practitioner's left ankle is at image +x, so
+    // the ankle offset is +2 shoulder widths. A nose shifted sideways would
+    // make detectFacing guess a side; the front view must ignore that guess.
+    const feetWidth = NormalizedOffsetMetric(
+      BodyPoint(BodySide.left, BodyJoint.ankle),
+      BodyPoint(BodySide.right, BodyJoint.ankle),
+      OffsetAxis.horizontal,
+      BodyPoint(BodySide.left, BodyJoint.shoulder),
+      BodyPoint(BodySide.right, BodyJoint.shoulder),
+    );
+    final element = _element([
+      _criterion('width', feetWidth, target: 2, tolerance: 0.2),
+    ], cameraView: CameraView.front);
+    List<PoseFrame> framesWithNoseShift(double shift) {
+      return [
+        for (var index = 0; index < _frameCount; index++)
+          () {
+            final frame = buildFrontStance(
+              feetWidthInShoulderWidths: 2,
+              kneeAngle: 130,
+              timestampMs: index * _frameIntervalMs,
+            );
+            final nose = frame.landmarks[LandmarkType.nose]!;
+            return editFrame(
+              frame,
+              moved: {LandmarkType.nose: (x: nose.x + shift, y: nose.y)},
+            );
+          }(),
+      ];
+    }
+
+    for (final shift in [-0.1, 0.0, 0.1]) {
+      final frames = framesWithNoseShift(shift * syntheticImageWidth);
+      final result = _evaluated(frames, element);
+
+      expect(result.results.single.measured, closeTo(2, 1e-6));
+      expect(result.score, 100);
+    }
+    final guessedLeft = framesWithNoseShift(-0.1 * syntheticImageWidth);
+    expect(detectFacing(guessedLeft.last), Facing.left);
+  });
+
   test('strictness tolerance factors', () {
     expect(Strictness.flexible.toleranceFactor, 1.5);
     expect(Strictness.normal.toleranceFactor, 1.0);

@@ -221,13 +221,15 @@
         {
           "id": "feet-width",
           "metric": {
-            "type": "jointAngle",
+            "type": "normalizedOffset",
             "a": "left.ankle",
-            "vertex": "mid.hip",
-            "c": "right.ankle"
+            "b": "right.ankle",
+            "axis": "horizontal",
+            "referenceFrom": "left.shoulder",
+            "referenceTo": "right.shoulder"
           },
-          "target": 56,
-          "tolerance": 10,
+          "target": 2.0,
+          "tolerance": 0.3,
           "weight": 2,
           "label": {
             "es": "Separación de los pies",
@@ -407,32 +409,6 @@
           }
         },
         {
-          "id": "hips",
-          "metric": {
-            "type": "normalizedOffset",
-            "a": "mid.hip",
-            "b": "back.ankle",
-            "axis": "horizontal",
-            "referenceFrom": "back.ankle",
-            "referenceTo": "front.ankle"
-          },
-          "target": 0.27,
-          "tolerance": 0.1,
-          "weight": 1,
-          "label": {
-            "es": "Cadera sobre la pierna de atrás",
-            "en": "Hips over the back leg"
-          },
-          "correctionWhenLow": {
-            "es": "Adelanta un poco la cadera.",
-            "en": "Move your hips slightly forward."
-          },
-          "correctionWhenHigh": {
-            "es": "Lleva la cadera y el peso hacia la pierna de atrás.",
-            "en": "Shift your hips and weight toward your back leg."
-          }
-        },
-        {
           "id": "trunk",
           "metric": {
             "type": "segmentTilt",
@@ -458,8 +434,8 @@
       ],
       "notChecked": [
         {
-          "es": "El reparto real del peso (solo se estima por la posición de la cadera).",
-          "en": "The actual weight distribution (only estimated from the hip position)."
+          "es": "Cuánto peso va en la pierna de atrás: no se ve en 2D; solo se deduce de la flexión de las rodillas.",
+          "en": "How much weight rests on the back leg: not visible in 2D; only inferred from the knee bend."
         },
         {
           "es": "Los talones en la misma línea.",
@@ -572,32 +548,6 @@
           "correctionWhenHigh": {
             "es": "Acorta un poco la posición.",
             "en": "Shorten your stance a little."
-          }
-        },
-        {
-          "id": "hips",
-          "metric": {
-            "type": "normalizedOffset",
-            "a": "mid.hip",
-            "b": "back.ankle",
-            "axis": "horizontal",
-            "referenceFrom": "back.ankle",
-            "referenceTo": "front.ankle"
-          },
-          "target": 0.5,
-          "tolerance": 0.1,
-          "weight": 1,
-          "label": {
-            "es": "Cadera centrada entre los pies",
-            "en": "Hips centred between the feet"
-          },
-          "correctionWhenLow": {
-            "es": "Adelanta un poco la cadera para repartir el peso.",
-            "en": "Move your hips slightly forward to share the weight."
-          },
-          "correctionWhenHigh": {
-            "es": "Lleva un poco la cadera hacia atrás para repartir el peso.",
-            "en": "Move your hips slightly back to share the weight."
           }
         },
         {
@@ -714,32 +664,6 @@
           }
         },
         {
-          "id": "hips",
-          "metric": {
-            "type": "normalizedOffset",
-            "a": "mid.hip",
-            "b": "back.ankle",
-            "axis": "horizontal",
-            "referenceFrom": "mid.shoulder",
-            "referenceTo": "mid.hip"
-          },
-          "target": 0,
-          "tolerance": 0.2,
-          "weight": 2,
-          "label": {
-            "es": "Cadera sobre el pie de atrás",
-            "en": "Hips over the back foot"
-          },
-          "correctionWhenLow": {
-            "es": "Adelanta un poco la cadera: debe quedar sobre el pie de atrás.",
-            "en": "Move your hips slightly forward: they belong over your back foot."
-          },
-          "correctionWhenHigh": {
-            "es": "Lleva la cadera atrás, sobre el pie de atrás: el peso va casi todo en esa pierna.",
-            "en": "Move your hips back over your back foot: almost all the weight goes on that leg."
-          }
-        },
-        {
           "id": "trunk",
           "metric": {
             "type": "segmentTilt",
@@ -765,8 +689,8 @@
       ],
       "notChecked": [
         {
-          "es": "El reparto real del peso (solo se estima por la posición de la cadera).",
-          "en": "The actual weight distribution (only estimated from the hip position)."
+          "es": "Cuánto peso va en la pierna de atrás: no se ve en 2D; solo se deduce de la flexión de las rodillas.",
+          "en": "How much weight rests on the back leg: not visible in 2D; only inferred from the knee bend."
         },
         {
           "es": "Que el pie delantero apoye solo la parte de adelante (talón levantado).",
@@ -829,13 +753,15 @@
         {
           "id": "feet-width",
           "metric": {
-            "type": "jointAngle",
+            "type": "normalizedOffset",
             "a": "left.ankle",
-            "vertex": "mid.hip",
-            "c": "right.ankle"
+            "b": "right.ankle",
+            "axis": "horizontal",
+            "referenceFrom": "left.shoulder",
+            "referenceTo": "right.shoulder"
           },
-          "target": 22,
-          "tolerance": 8,
+          "target": 0.825,
+          "tolerance": 0.26,
           "weight": 2,
           "label": {
             "es": "Separación de los pies",
@@ -937,13 +863,15 @@
         {
           "id": "feet-width",
           "metric": {
-            "type": "jointAngle",
+            "type": "normalizedOffset",
             "a": "left.ankle",
-            "vertex": "mid.hip",
-            "c": "right.ankle"
+            "b": "right.ankle",
+            "axis": "horizontal",
+            "referenceFrom": "left.shoulder",
+            "referenceTo": "right.shoulder"
           },
-          "target": 22,
-          "tolerance": 8,
+          "target": 0.825,
+          "tolerance": 0.26,
           "weight": 2,
           "label": {
             "es": "Separación de los pies",
@@ -1041,13 +969,15 @@
         {
           "id": "feet-width",
           "metric": {
-            "type": "jointAngle",
+            "type": "normalizedOffset",
             "a": "left.ankle",
-            "vertex": "mid.hip",
-            "c": "right.ankle"
+            "b": "right.ankle",
+            "axis": "horizontal",
+            "referenceFrom": "left.shoulder",
+            "referenceTo": "right.shoulder"
           },
-          "target": 6,
-          "tolerance": 5,
+          "target": 0.25,
+          "tolerance": 0.15,
           "weight": 3,
           "label": {
             "es": "Separación de los pies",
@@ -1144,13 +1074,15 @@
         {
           "id": "feet-width",
           "metric": {
-            "type": "jointAngle",
+            "type": "normalizedOffset",
             "a": "left.ankle",
-            "vertex": "mid.hip",
-            "c": "right.ankle"
+            "b": "right.ankle",
+            "axis": "horizontal",
+            "referenceFrom": "left.shoulder",
+            "referenceTo": "right.shoulder"
           },
-          "target": 6,
-          "tolerance": 5,
+          "target": 0.25,
+          "tolerance": 0.15,
           "weight": 3,
           "label": {
             "es": "Separación de los pies",
