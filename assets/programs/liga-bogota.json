@@ -8,30 +8,823 @@
   "author": "APP_KARATE, a partir del programa de la Liga de Karate de Bogotá",
   "defaultLanguage": "es",
   "sources": [
+    "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)",
     "GKata: guía Karate-Do módulo Kata (Coldeportes / FCK, 2008)",
+    "KT: Katas Taikyoku (diagramas ilustrados)",
+    "KB: Katas básicos (láminas ilustradas de Heian y Tekki Shodan)",
     "Karate: Karate Shotokán – Técnica (autor no indicado)",
     "Camino: El camino invisible. Apuntes sobre Karate Do (M. Arosemena R.)",
-    "Guía de exámenes LKB (Liga de Karate de Bogotá)",
     "Valores numéricos estimados, por validar con grabaciones: docs/referencias/criterios-dachi.md"
   ],
   "grades": [
     {
-      "id": "temporal",
-      "order": 0,
+      "id": "examen-01",
+      "order": 1,
       "name": {
-        "es": "Temporal: se reemplaza por los grados reales",
-        "en": "Temporary: replaced by the real grades"
+        "es": "Cinturón blanco — 9.º kyu",
+        "en": "White belt — 9th kyu"
       },
       "beltColor": "#FFFFFF",
       "requirements": [
         {
-          "elementId": "zenkutsu-dachi"
+          "elementId": "taikyoku-shodan",
+          "note": {
+            "es": "Se evalúan como mínimo dos de las tres katas Taikyoku (shodan, nidan y sandan).",
+            "en": "At least two of the three Taikyoku katas (shodan, nidan and sandan) are evaluated."
+          }
         },
         {
-          "elementId": "kiba-dachi"
+          "elementId": "taikyoku-nidan",
+          "note": {
+            "es": "Se evalúan como mínimo dos de las tres katas Taikyoku (shodan, nidan y sandan).",
+            "en": "At least two of the three Taikyoku katas (shodan, nidan and sandan) are evaluated."
+          }
         },
         {
-          "elementId": "kokutsu-dachi"
+          "elementId": "taikyoku-sandan",
+          "note": {
+            "es": "Se evalúan como mínimo dos de las tres katas Taikyoku (shodan, nidan y sandan).",
+            "en": "At least two of the three Taikyoku katas (shodan, nidan and sandan) are evaluated."
+          }
+        },
+        {
+          "elementId": "zenkutsu-dachi",
+          "note": {
+            "es": "Regla de asignación: primer examen cuyo kihon usa esta posición (línea 1).",
+            "en": "Assignment rule: first exam whose kihon uses this stance (line 1)."
+          }
+        },
+        {
+          "elementId": "kiba-dachi",
+          "note": {
+            "es": "Regla de asignación: primer examen cuyo kihon usa esta posición (línea 5).",
+            "en": "Assignment rule: first exam whose kihon uses this stance (line 5)."
+          }
+        },
+        {
+          "elementId": "musubi-dachi",
+          "note": {
+            "es": "Regla de asignación: Taikyoku shodan empieza con saludo; se asume musubi dachi para el saludo. Por validar con un sensei.",
+            "en": "Assignment rule: Taikyoku shodan starts with a bow; musubi dachi is assumed for the bow. To be validated with a sensei."
+          }
+        },
+        {
+          "elementId": "hachiji-dachi",
+          "note": {
+            "es": "Regla de asignación: Taikyoku shodan empieza con yoi; se asume hachiji dachi para yoi. Por validar con un sensei.",
+            "en": "Assignment rule: Taikyoku shodan starts with yoi; hachiji dachi is assumed for yoi. To be validated with a sensei."
+          }
+        },
+        {
+          "elementId": "kihon-examen-01-1"
+        },
+        {
+          "elementId": "kihon-examen-01-2"
+        },
+        {
+          "elementId": "kihon-examen-01-3"
+        },
+        {
+          "elementId": "kihon-examen-01-4"
+        },
+        {
+          "elementId": "kihon-examen-01-5"
+        }
+      ]
+    },
+    {
+      "id": "examen-02",
+      "order": 2,
+      "name": {
+        "es": "Blanco franja amarilla — 9.º kyu y cinturón amarillo — 8.º kyu",
+        "en": "White belt with yellow stripe — 9th kyu and yellow belt — 8th kyu"
+      },
+      "beltColor": "#FFD600",
+      "requirements": [
+        {
+          "elementId": "taikyoku-shodan",
+          "note": {
+            "es": "Una a elegir entre Taikyoku shodan, nidan y sandan; la selecciona el evaluador.",
+            "en": "One to choose among Taikyoku shodan, nidan and sandan; the examiner selects it."
+          }
+        },
+        {
+          "elementId": "taikyoku-nidan",
+          "note": {
+            "es": "Una a elegir entre Taikyoku shodan, nidan y sandan; la selecciona el evaluador.",
+            "en": "One to choose among Taikyoku shodan, nidan and sandan; the examiner selects it."
+          }
+        },
+        {
+          "elementId": "taikyoku-sandan",
+          "note": {
+            "es": "Una a elegir entre Taikyoku shodan, nidan y sandan; la selecciona el evaluador.",
+            "en": "One to choose among Taikyoku shodan, nidan and sandan; the examiner selects it."
+          }
+        },
+        {
+          "elementId": "heian-shodan",
+          "note": {
+            "es": "Obligatoria.",
+            "en": "Mandatory."
+          }
+        },
+        {
+          "elementId": "kokutsu-dachi",
+          "note": {
+            "es": "Regla de asignación: primer examen cuyo kihon usa esta posición (línea 4).",
+            "en": "Assignment rule: first exam whose kihon uses this stance (line 4)."
+          }
+        },
+        {
+          "elementId": "kihon-examen-02-1"
+        },
+        {
+          "elementId": "kihon-examen-02-2"
+        },
+        {
+          "elementId": "kihon-examen-02-3"
+        },
+        {
+          "elementId": "kihon-examen-02-4"
+        },
+        {
+          "elementId": "kihon-examen-02-5"
+        },
+        {
+          "elementId": "kihon-examen-02-6"
+        },
+        {
+          "elementId": "kihon-examen-02-7"
+        },
+        {
+          "elementId": "gohon-kumite",
+          "note": {
+            "es": "Combate básico a 5 pasos, contando y sin contar. Aplicación de los cinco ejercicios básicos de kihon según indique el evaluador. Zonas de ataque: tsuki jodan, tsuki chudan y tsuki gedan.",
+            "en": "Basic 5-step sparring, counting and without counting. Application of the five basic kihon exercises as the examiner indicates. Attack zones: tsuki jodan, tsuki chudan and tsuki gedan."
+          }
+        }
+      ]
+    },
+    {
+      "id": "examen-03",
+      "order": 3,
+      "name": {
+        "es": "Amarillo franja naranja — 8.º kyu y cinturón naranja — 7.º kyu",
+        "en": "Yellow belt with orange stripe — 8th kyu and orange belt — 7th kyu"
+      },
+      "beltColor": "#FF8F00",
+      "requirements": [
+        {
+          "elementId": "heian-shodan",
+          "note": {
+            "es": "Obligatoria. El evaluador, de ser necesario, puede pedir una kata de la serie Taikyoku.",
+            "en": "Mandatory. If needed, the examiner may ask for a kata of the Taikyoku series."
+          }
+        },
+        {
+          "elementId": "heian-nidan",
+          "note": {
+            "es": "Obligatoria. El evaluador, de ser necesario, puede pedir una kata de la serie Taikyoku.",
+            "en": "Mandatory. If needed, the examiner may ask for a kata of the Taikyoku series."
+          }
+        },
+        {
+          "elementId": "kihon-examen-03-1"
+        },
+        {
+          "elementId": "kihon-examen-03-2"
+        },
+        {
+          "elementId": "kihon-examen-03-3"
+        },
+        {
+          "elementId": "kihon-examen-03-4"
+        },
+        {
+          "elementId": "kihon-examen-03-5"
+        },
+        {
+          "elementId": "kihon-examen-03-6"
+        },
+        {
+          "elementId": "kihon-examen-03-7"
+        },
+        {
+          "elementId": "kihon-examen-03-8"
+        },
+        {
+          "elementId": "gohon-kumite",
+          "note": {
+            "es": "Combate básico a 5 pasos; a discreción del evaluador, contando o sin contar. Aplicación de los cinco ejercicios básicos de kihon según indique el evaluador. Zonas de ataque: tsuki jodan, tsuki chudan y tsuki gedan.",
+            "en": "Basic 5-step sparring; at the examiner's discretion, counting or without counting. Application of the five basic kihon exercises as the examiner indicates. Attack zones: tsuki jodan, tsuki chudan and tsuki gedan."
+          }
+        }
+      ]
+    },
+    {
+      "id": "examen-04",
+      "order": 4,
+      "name": {
+        "es": "Naranja franja azul — 7.º kyu y cinturón azul — 6.º kyu",
+        "en": "Orange belt with blue stripe — 7th kyu and blue belt — 6th kyu"
+      },
+      "beltColor": "#1565C0",
+      "requirements": [
+        {
+          "elementId": "heian-nidan",
+          "note": {
+            "es": "Obligatoria. El evaluador, de ser necesario, puede pedir una kata anterior.",
+            "en": "Mandatory. If needed, the examiner may ask for an earlier kata."
+          }
+        },
+        {
+          "elementId": "heian-sandan",
+          "note": {
+            "es": "Obligatoria. El evaluador, de ser necesario, puede pedir una kata anterior.",
+            "en": "Mandatory. If needed, the examiner may ask for an earlier kata."
+          }
+        },
+        {
+          "elementId": "kihon-examen-04-1"
+        },
+        {
+          "elementId": "kihon-examen-04-2"
+        },
+        {
+          "elementId": "kihon-examen-04-3"
+        },
+        {
+          "elementId": "kihon-examen-04-4"
+        },
+        {
+          "elementId": "kihon-examen-04-5"
+        },
+        {
+          "elementId": "kihon-examen-04-6"
+        },
+        {
+          "elementId": "kihon-examen-04-7"
+        },
+        {
+          "elementId": "kihon-examen-04-8"
+        },
+        {
+          "elementId": "gohon-kumite",
+          "note": {
+            "es": "Combate básico a 5 pasos, sin contar. A discreción del evaluador puede pedirse a 5 o 3 pasos, contando o sin contar. Aplicación de los cinco ejercicios básicos de kihon según indique el evaluador. Zonas de ataque: tsuki jodan, tsuki chudan y tsuki gedan.",
+            "en": "Basic 5-step sparring, without counting. At the examiner's discretion it may be asked at 5 or 3 steps, counting or without counting. Application of the five basic kihon exercises as the examiner indicates. Attack zones: tsuki jodan, tsuki chudan and tsuki gedan."
+          }
+        },
+        {
+          "elementId": "sanbon-kumite",
+          "note": {
+            "es": "Combate básico a 3 pasos, contando y sin contar.",
+            "en": "Basic 3-step sparring, counting and without counting."
+          }
+        }
+      ]
+    },
+    {
+      "id": "examen-05",
+      "order": 5,
+      "name": {
+        "es": "Azul franja verde — 6.º kyu y cinturón verde — 5.º kyu",
+        "en": "Blue belt with green stripe — 6th kyu and green belt — 5th kyu"
+      },
+      "beltColor": "#2E7D32",
+      "requirements": [
+        {
+          "elementId": "heian-sandan",
+          "note": {
+            "es": "Obligatoria. El evaluador, de ser necesario, puede pedir una kata anterior.",
+            "en": "Mandatory. If needed, the examiner may ask for an earlier kata."
+          }
+        },
+        {
+          "elementId": "heian-yondan",
+          "note": {
+            "es": "Obligatoria. El evaluador, de ser necesario, puede pedir una kata anterior.",
+            "en": "Mandatory. If needed, the examiner may ask for an earlier kata."
+          }
+        },
+        {
+          "elementId": "kihon-examen-05-1"
+        },
+        {
+          "elementId": "kihon-examen-05-2"
+        },
+        {
+          "elementId": "kihon-examen-05-3"
+        },
+        {
+          "elementId": "kihon-examen-05-4"
+        },
+        {
+          "elementId": "kihon-examen-05-5"
+        },
+        {
+          "elementId": "kihon-examen-05-6"
+        },
+        {
+          "elementId": "kihon-examen-05-7"
+        },
+        {
+          "elementId": "kihon-examen-05-8"
+        },
+        {
+          "elementId": "sanbon-kumite",
+          "note": {
+            "es": "Combate básico a 3 pasos, contando y sin contar. A discreción del evaluador puede pedirse a 3 y a 1 paso, contando o sin contar. Aplicación de los cinco ejercicios básicos de kihon según indique el evaluador. Zonas de ataque: tsuki jodan, tsuki chudan y tsuki gedan. Mae geri keage chudan (adultos).",
+            "en": "Basic 3-step sparring, counting and without counting. At the examiner's discretion it may be asked at 3 and at 1 step, counting or without counting. Application of the five basic kihon exercises as the examiner indicates. Attack zones: tsuki jodan, tsuki chudan and tsuki gedan. Mae geri keage chudan (adults)."
+          }
+        },
+        {
+          "elementId": "kihon-ippon-kumite",
+          "note": {
+            "es": "Combate básico a 1 paso, contando.",
+            "en": "Basic 1-step sparring, counting."
+          }
+        }
+      ]
+    },
+    {
+      "id": "examen-06",
+      "order": 6,
+      "name": {
+        "es": "Verde franja violeta — 5.º kyu y cinturón violeta — 4.º kyu",
+        "en": "Green belt with violet stripe — 5th kyu and violet belt — 4th kyu"
+      },
+      "beltColor": "#6A1B9A",
+      "requirements": [
+        {
+          "elementId": "heian-yondan",
+          "note": {
+            "es": "Obligatoria. El evaluador, de ser necesario, puede pedir una kata anterior.",
+            "en": "Mandatory. If needed, the examiner may ask for an earlier kata."
+          }
+        },
+        {
+          "elementId": "heian-godan",
+          "note": {
+            "es": "Obligatoria. El evaluador, de ser necesario, puede pedir una kata anterior.",
+            "en": "Mandatory. If needed, the examiner may ask for an earlier kata."
+          }
+        },
+        {
+          "elementId": "kihon-examen-06-1"
+        },
+        {
+          "elementId": "kihon-examen-06-2"
+        },
+        {
+          "elementId": "kihon-examen-06-3"
+        },
+        {
+          "elementId": "kihon-examen-06-4"
+        },
+        {
+          "elementId": "kihon-examen-06-5"
+        },
+        {
+          "elementId": "kihon-examen-06-6"
+        },
+        {
+          "elementId": "kihon-examen-06-7"
+        },
+        {
+          "elementId": "kihon-examen-06-8"
+        },
+        {
+          "elementId": "kihon-examen-06-9"
+        },
+        {
+          "elementId": "kihon-ippon-kumite",
+          "note": {
+            "es": "Combate básico a 1 paso; a discreción del evaluador, contando o sin contar. Aplicación de los ejercicios básicos de kihon según indique el examinador. Técnicas y zonas de ataque: tsuki jodan, tsuki chudan, mae geri keage chudan y yoko geri kekomi chudan.",
+            "en": "Basic 1-step sparring; at the examiner's discretion, counting or without counting. Application of the basic kihon exercises as the examiner indicates. Techniques and attack zones: tsuki jodan, tsuki chudan, mae geri keage chudan and yoko geri kekomi chudan."
+          }
+        }
+      ]
+    },
+    {
+      "id": "examen-07",
+      "order": 7,
+      "name": {
+        "es": "Violeta avanzado franja marrón — 4.º kyu y cinturón marrón iniciación — 3.er kyu",
+        "en": "Advanced violet belt with brown stripe — 4th kyu and beginner brown belt — 3rd kyu"
+      },
+      "beltColor": "#6D4C41",
+      "requirements": [
+        {
+          "elementId": "heian-godan",
+          "note": {
+            "es": "Obligatoria. El evaluador, de ser necesario, puede pedir una kata anterior.",
+            "en": "Mandatory. If needed, the examiner may ask for an earlier kata."
+          }
+        },
+        {
+          "elementId": "tekki-shodan",
+          "note": {
+            "es": "Obligatoria. El evaluador, de ser necesario, puede pedir una kata anterior.",
+            "en": "Mandatory. If needed, the examiner may ask for an earlier kata."
+          }
+        },
+        {
+          "elementId": "kosa-dachi",
+          "note": {
+            "es": "Regla de asignación: primera kata del programa que la usa (tekki shodan, movimiento 1). Solo estudio: la cámara no la evalúa.",
+            "en": "Assignment rule: first kata of the program that uses it (tekki shodan, movement 1). Study only: the camera does not evaluate it."
+          }
+        },
+        {
+          "elementId": "kihon-examen-07-1"
+        },
+        {
+          "elementId": "kihon-examen-07-2"
+        },
+        {
+          "elementId": "kihon-examen-07-3"
+        },
+        {
+          "elementId": "kihon-examen-07-4"
+        },
+        {
+          "elementId": "kihon-examen-07-5"
+        },
+        {
+          "elementId": "kihon-examen-07-6"
+        },
+        {
+          "elementId": "kihon-examen-07-7"
+        },
+        {
+          "elementId": "kihon-examen-07-8"
+        },
+        {
+          "elementId": "kihon-examen-07-9"
+        },
+        {
+          "elementId": "kihon-examen-07-10"
+        },
+        {
+          "elementId": "kihon-examen-07-11"
+        },
+        {
+          "elementId": "kihon-examen-07-12"
+        },
+        {
+          "elementId": "kihon-ippon-kumite",
+          "note": {
+            "es": "Combate básico a 1 paso; a discreción del evaluador, contando o sin contar. Aplicación de los ejercicios básicos de kihon según indique el examinador. Técnicas y zonas de ataque: tsuki jodan, tsuki chudan, mae geri keage chudan, yoko geri kekomi chudan y ushiro geri chudan.",
+            "en": "Basic 1-step sparring; at the examiner's discretion, counting or without counting. Application of the basic kihon exercises as the examiner indicates. Techniques and attack zones: tsuki jodan, tsuki chudan, mae geri keage chudan, yoko geri kekomi chudan and ushiro geri chudan."
+          }
+        }
+      ]
+    },
+    {
+      "id": "examen-08",
+      "order": 8,
+      "name": {
+        "es": "Cinturón marrón intermedio — 2.º kyu (una barra negra)",
+        "en": "Intermediate brown belt — 2nd kyu (one black stripe)"
+      },
+      "beltColor": "#6D4C41",
+      "requirements": [
+        {
+          "elementId": "bassai-dai",
+          "note": {
+            "es": "Una a elegir entre Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu y Gankaku. El evaluador, de ser necesario, puede pedir una kata de Heian o Tekki.",
+            "en": "One to choose among Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu and Gankaku. If needed, the examiner may ask for a Heian or Tekki kata."
+          }
+        },
+        {
+          "elementId": "jion",
+          "note": {
+            "es": "Una a elegir entre Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu y Gankaku. El evaluador, de ser necesario, puede pedir una kata de Heian o Tekki.",
+            "en": "One to choose among Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu and Gankaku. If needed, the examiner may ask for a Heian or Tekki kata."
+          }
+        },
+        {
+          "elementId": "empi",
+          "note": {
+            "es": "Una a elegir entre Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu y Gankaku. El evaluador, de ser necesario, puede pedir una kata de Heian o Tekki.",
+            "en": "One to choose among Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu and Gankaku. If needed, the examiner may ask for a Heian or Tekki kata."
+          }
+        },
+        {
+          "elementId": "kanku-dai",
+          "note": {
+            "es": "Una a elegir entre Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu y Gankaku. El evaluador, de ser necesario, puede pedir una kata de Heian o Tekki.",
+            "en": "One to choose among Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu and Gankaku. If needed, the examiner may ask for a Heian or Tekki kata."
+          }
+        },
+        {
+          "elementId": "jutte",
+          "note": {
+            "es": "Una a elegir entre Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu y Gankaku. El evaluador, de ser necesario, puede pedir una kata de Heian o Tekki.",
+            "en": "One to choose among Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu and Gankaku. If needed, the examiner may ask for a Heian or Tekki kata."
+          }
+        },
+        {
+          "elementId": "hangetsu",
+          "note": {
+            "es": "Una a elegir entre Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu y Gankaku. El evaluador, de ser necesario, puede pedir una kata de Heian o Tekki.",
+            "en": "One to choose among Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu and Gankaku. If needed, the examiner may ask for a Heian or Tekki kata."
+          }
+        },
+        {
+          "elementId": "gankaku",
+          "note": {
+            "es": "Una a elegir entre Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu y Gankaku. El evaluador, de ser necesario, puede pedir una kata de Heian o Tekki.",
+            "en": "One to choose among Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu and Gankaku. If needed, the examiner may ask for a Heian or Tekki kata."
+          }
+        },
+        {
+          "elementId": "heisoku-dachi",
+          "note": {
+            "es": "Regla de asignación: Ninguna guía local dice en qué kata del programa se usa: asignada al primer examen con kata superior a elegir; por validar con un sensei.",
+            "en": "Assignment rule: No local guide says which kata of the program uses it: assigned to the first exam with a senior kata to choose; to be validated with a sensei."
+          }
+        },
+        {
+          "elementId": "fudo-dachi",
+          "note": {
+            "es": "Regla de asignación: Ninguna guía local dice en qué kata del programa se usa: asignada al primer examen con kata superior a elegir; por validar con un sensei.",
+            "en": "Assignment rule: No local guide says which kata of the program uses it: assigned to the first exam with a senior kata to choose; to be validated with a sensei."
+          }
+        },
+        {
+          "elementId": "neko-ashi-dachi",
+          "note": {
+            "es": "Regla de asignación: Ninguna guía local dice en qué kata del programa se usa: asignada al primer examen con kata superior a elegir; por validar con un sensei.",
+            "en": "Assignment rule: No local guide says which kata of the program uses it: assigned to the first exam with a senior kata to choose; to be validated with a sensei."
+          }
+        },
+        {
+          "elementId": "sanchin-dachi",
+          "note": {
+            "es": "Regla de asignación: Ninguna guía local dice en qué kata del programa se usa: asignada al primer examen con kata superior a elegir; por validar con un sensei.",
+            "en": "Assignment rule: No local guide says which kata of the program uses it: assigned to the first exam with a senior kata to choose; to be validated with a sensei."
+          }
+        },
+        {
+          "elementId": "kihon-examen-08-1"
+        },
+        {
+          "elementId": "kihon-examen-08-2"
+        },
+        {
+          "elementId": "kihon-examen-08-3"
+        },
+        {
+          "elementId": "kihon-examen-08-4"
+        },
+        {
+          "elementId": "kihon-examen-08-5"
+        },
+        {
+          "elementId": "kihon-examen-08-6"
+        },
+        {
+          "elementId": "kihon-examen-08-7"
+        },
+        {
+          "elementId": "kihon-examen-08-8"
+        },
+        {
+          "elementId": "kihon-examen-08-9"
+        },
+        {
+          "elementId": "kihon-examen-08-10"
+        },
+        {
+          "elementId": "kihon-examen-08-11"
+        },
+        {
+          "elementId": "kihon-examen-08-12"
+        },
+        {
+          "elementId": "kihon-ippon-kumite",
+          "note": {
+            "es": "Combate básico a 1 paso; a discreción del evaluador, contando o sin contar. Aplicación de los ejercicios básicos de kihon según indique el examinador. Técnicas y zonas de ataque: tsuki jodan, tsuki chudan, mae geri keage chudan, yoko geri kekomi chudan y ushiro geri chudan.",
+            "en": "Basic 1-step sparring; at the examiner's discretion, counting or without counting. Application of the basic kihon exercises as the examiner indicates. Techniques and attack zones: tsuki jodan, tsuki chudan, mae geri keage chudan, yoko geri kekomi chudan and ushiro geri chudan."
+          }
+        }
+      ]
+    },
+    {
+      "id": "examen-09",
+      "order": 9,
+      "name": {
+        "es": "Cinturón marrón avanzado — 1.er kyu (dos barras negras)",
+        "en": "Advanced brown belt — 1st kyu (two black stripes)"
+      },
+      "beltColor": "#6D4C41",
+      "requirements": [
+        {
+          "elementId": "bassai-dai",
+          "note": {
+            "es": "Una a elegir entre Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu y Gankaku. El evaluador, de ser necesario, puede pedir una kata de Heian o Tekki.",
+            "en": "One to choose among Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu and Gankaku. If needed, the examiner may ask for a Heian or Tekki kata."
+          }
+        },
+        {
+          "elementId": "jion",
+          "note": {
+            "es": "Una a elegir entre Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu y Gankaku. El evaluador, de ser necesario, puede pedir una kata de Heian o Tekki.",
+            "en": "One to choose among Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu and Gankaku. If needed, the examiner may ask for a Heian or Tekki kata."
+          }
+        },
+        {
+          "elementId": "empi",
+          "note": {
+            "es": "Una a elegir entre Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu y Gankaku. El evaluador, de ser necesario, puede pedir una kata de Heian o Tekki.",
+            "en": "One to choose among Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu and Gankaku. If needed, the examiner may ask for a Heian or Tekki kata."
+          }
+        },
+        {
+          "elementId": "kanku-dai",
+          "note": {
+            "es": "Una a elegir entre Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu y Gankaku. El evaluador, de ser necesario, puede pedir una kata de Heian o Tekki.",
+            "en": "One to choose among Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu and Gankaku. If needed, the examiner may ask for a Heian or Tekki kata."
+          }
+        },
+        {
+          "elementId": "jutte",
+          "note": {
+            "es": "Una a elegir entre Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu y Gankaku. El evaluador, de ser necesario, puede pedir una kata de Heian o Tekki.",
+            "en": "One to choose among Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu and Gankaku. If needed, the examiner may ask for a Heian or Tekki kata."
+          }
+        },
+        {
+          "elementId": "hangetsu",
+          "note": {
+            "es": "Una a elegir entre Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu y Gankaku. El evaluador, de ser necesario, puede pedir una kata de Heian o Tekki.",
+            "en": "One to choose among Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu and Gankaku. If needed, the examiner may ask for a Heian or Tekki kata."
+          }
+        },
+        {
+          "elementId": "gankaku",
+          "note": {
+            "es": "Una a elegir entre Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu y Gankaku. El evaluador, de ser necesario, puede pedir una kata de Heian o Tekki.",
+            "en": "One to choose among Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu and Gankaku. If needed, the examiner may ask for a Heian or Tekki kata."
+          }
+        },
+        {
+          "elementId": "kihon-examen-09-1"
+        },
+        {
+          "elementId": "kihon-examen-09-2"
+        },
+        {
+          "elementId": "kihon-examen-09-3"
+        },
+        {
+          "elementId": "kihon-examen-09-4"
+        },
+        {
+          "elementId": "kihon-examen-09-5"
+        },
+        {
+          "elementId": "kihon-examen-09-6"
+        },
+        {
+          "elementId": "kihon-examen-09-7"
+        },
+        {
+          "elementId": "kihon-examen-09-8"
+        },
+        {
+          "elementId": "kihon-examen-09-9"
+        },
+        {
+          "elementId": "kihon-examen-09-10"
+        },
+        {
+          "elementId": "kihon-examen-09-11"
+        },
+        {
+          "elementId": "kihon-examen-09-12"
+        },
+        {
+          "elementId": "kihon-ippon-kumite",
+          "note": {
+            "es": "Combate básico a 1 paso; a discreción del evaluador, contando o sin contar. Aplicación de los ejercicios básicos de kihon según indique el examinador. Técnicas y zonas de ataque: tsuki jodan, tsuki chudan, mae geri keage chudan, yoko geri kekomi chudan y ushiro geri chudan.",
+            "en": "Basic 1-step sparring; at the examiner's discretion, counting or without counting. Application of the basic kihon exercises as the examiner indicates. Techniques and attack zones: tsuki jodan, tsuki chudan, mae geri keage chudan, yoko geri kekomi chudan and ushiro geri chudan."
+          }
+        }
+      ]
+    },
+    {
+      "id": "examen-10",
+      "order": 10,
+      "name": {
+        "es": "Cinturón negro — 1.er dan",
+        "en": "Black belt — 1st dan"
+      },
+      "beltColor": "#000000",
+      "requirements": [
+        {
+          "elementId": "bassai-dai",
+          "note": {
+            "es": "El practicante escoge una a elegir entre Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu y Gankaku y hace la aplicación de los movimientos significativos de la kata (bunkai). El evaluador escoge otra kata básica superior y una kata básica de Heian o Tekki.",
+            "en": "The practitioner chooses one among Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu and Gankaku and performs the application of the kata's significant movements (bunkai). The examiner chooses another senior basic kata and a basic Heian or Tekki kata."
+          }
+        },
+        {
+          "elementId": "jion",
+          "note": {
+            "es": "El practicante escoge una a elegir entre Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu y Gankaku y hace la aplicación de los movimientos significativos de la kata (bunkai). El evaluador escoge otra kata básica superior y una kata básica de Heian o Tekki.",
+            "en": "The practitioner chooses one among Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu and Gankaku and performs the application of the kata's significant movements (bunkai). The examiner chooses another senior basic kata and a basic Heian or Tekki kata."
+          }
+        },
+        {
+          "elementId": "empi",
+          "note": {
+            "es": "El practicante escoge una a elegir entre Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu y Gankaku y hace la aplicación de los movimientos significativos de la kata (bunkai). El evaluador escoge otra kata básica superior y una kata básica de Heian o Tekki.",
+            "en": "The practitioner chooses one among Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu and Gankaku and performs the application of the kata's significant movements (bunkai). The examiner chooses another senior basic kata and a basic Heian or Tekki kata."
+          }
+        },
+        {
+          "elementId": "kanku-dai",
+          "note": {
+            "es": "El practicante escoge una a elegir entre Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu y Gankaku y hace la aplicación de los movimientos significativos de la kata (bunkai). El evaluador escoge otra kata básica superior y una kata básica de Heian o Tekki.",
+            "en": "The practitioner chooses one among Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu and Gankaku and performs the application of the kata's significant movements (bunkai). The examiner chooses another senior basic kata and a basic Heian or Tekki kata."
+          }
+        },
+        {
+          "elementId": "jutte",
+          "note": {
+            "es": "El practicante escoge una a elegir entre Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu y Gankaku y hace la aplicación de los movimientos significativos de la kata (bunkai). El evaluador escoge otra kata básica superior y una kata básica de Heian o Tekki.",
+            "en": "The practitioner chooses one among Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu and Gankaku and performs the application of the kata's significant movements (bunkai). The examiner chooses another senior basic kata and a basic Heian or Tekki kata."
+          }
+        },
+        {
+          "elementId": "hangetsu",
+          "note": {
+            "es": "El practicante escoge una a elegir entre Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu y Gankaku y hace la aplicación de los movimientos significativos de la kata (bunkai). El evaluador escoge otra kata básica superior y una kata básica de Heian o Tekki.",
+            "en": "The practitioner chooses one among Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu and Gankaku and performs the application of the kata's significant movements (bunkai). The examiner chooses another senior basic kata and a basic Heian or Tekki kata."
+          }
+        },
+        {
+          "elementId": "gankaku",
+          "note": {
+            "es": "El practicante escoge una a elegir entre Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu y Gankaku y hace la aplicación de los movimientos significativos de la kata (bunkai). El evaluador escoge otra kata básica superior y una kata básica de Heian o Tekki.",
+            "en": "The practitioner chooses one among Bassai Dai, Jion, Empi, Kanku Dai, Jutte, Hangetsu and Gankaku and performs the application of the kata's significant movements (bunkai). The examiner chooses another senior basic kata and a basic Heian or Tekki kata."
+          }
+        },
+        {
+          "elementId": "kihon-examen-10-1"
+        },
+        {
+          "elementId": "kihon-examen-10-2"
+        },
+        {
+          "elementId": "kihon-examen-10-3"
+        },
+        {
+          "elementId": "kihon-examen-10-4"
+        },
+        {
+          "elementId": "kihon-examen-10-5"
+        },
+        {
+          "elementId": "kihon-examen-10-6"
+        },
+        {
+          "elementId": "kihon-examen-10-7"
+        },
+        {
+          "elementId": "kihon-examen-10-8"
+        },
+        {
+          "elementId": "kihon-examen-10-9"
+        },
+        {
+          "elementId": "kihon-examen-10-10"
+        },
+        {
+          "elementId": "kihon-examen-10-11"
+        },
+        {
+          "elementId": "kihon-examen-10-12"
+        },
+        {
+          "elementId": "kihon-examen-10-13"
+        },
+        {
+          "elementId": "kihon-examen-10-14"
+        },
+        {
+          "elementId": "kihon-examen-10-15"
+        },
+        {
+          "elementId": "jiyu-ippon-kumite",
+          "note": {
+            "es": "Combate semilibre. Aplicación de los ejercicios básicos de kihon, por derecha e izquierda, en situación ofensiva o defensiva según indique el examinador. Técnicas y zonas de ataque: tsuki jodan, tsuki chudan, mae geri keage chudan, yoko geri kekomi chudan y ushiro geri chudan.",
+            "en": "Semi-free sparring. Application of the basic kihon exercises, on the right and the left, in an offensive or defensive situation as the examiner indicates. Techniques and attack zones: tsuki jodan, tsuki chudan, mae geri keage chudan, yoko geri kekomi chudan and ushiro geri chudan."
+          }
         }
       ]
     }
@@ -1159,6 +1952,3957 @@
       "sources": [
         "Karate p. 2",
         "Camino p. 6, 11, 26–30"
+      ]
+    },
+    "gedan-barai": {
+      "id": "gedan-barai",
+      "kind": "technique",
+      "japaneseName": "Gedan-barai",
+      "name": {
+        "es": "Bloqueo bajo",
+        "en": "Low block"
+      },
+      "description": {
+        "es": "Bloqueo hacia abajo con el antebrazo, para defender la zona baja (gedan).",
+        "en": "Downward forearm block that defends the lower level (gedan)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "age-uke": {
+      "id": "age-uke",
+      "kind": "technique",
+      "japaneseName": "Age-uke",
+      "name": {
+        "es": "Bloqueo alto ascendente",
+        "en": "Rising block"
+      },
+      "description": {
+        "es": "Bloqueo con el antebrazo que sube para defender la cabeza (jodan).",
+        "en": "Forearm block that rises to defend the head (jodan)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "soto-uke": {
+      "id": "soto-uke",
+      "kind": "technique",
+      "japaneseName": "Soto-uke",
+      "name": {
+        "es": "Bloqueo de afuera hacia adentro",
+        "en": "Outside-to-inside block"
+      },
+      "description": {
+        "es": "Bloqueo con el antebrazo que va de afuera hacia el centro del cuerpo (chudan).",
+        "en": "Forearm block that travels from the outside toward the centre of the body (chudan)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "uchi-uke": {
+      "id": "uchi-uke",
+      "kind": "technique",
+      "japaneseName": "Uchi-uke",
+      "name": {
+        "es": "Bloqueo de adentro hacia afuera",
+        "en": "Inside-to-outside block"
+      },
+      "description": {
+        "es": "Bloqueo con el antebrazo que va del centro del cuerpo hacia afuera (chudan). La guía de la Liga lo escribe «Uchiu uke».",
+        "en": "Forearm block that travels from the centre of the body outward (chudan). The League guide spells it \"Uchiu uke\"."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "shuto-uke": {
+      "id": "shuto-uke",
+      "kind": "technique",
+      "japaneseName": "Shuto-uke",
+      "name": {
+        "es": "Bloqueo con el canto de la mano",
+        "en": "Knife-hand block"
+      },
+      "description": {
+        "es": "Bloqueo con el borde de la mano abierta, normalmente desde kokutsu dachi.",
+        "en": "Block with the edge of the open hand, usually from kokutsu dachi."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "oi-zuki": {
+      "id": "oi-zuki",
+      "kind": "technique",
+      "japaneseName": "Oi-zuki",
+      "name": {
+        "es": "Golpe de puño avanzando",
+        "en": "Lunge punch"
+      },
+      "description": {
+        "es": "Golpe de puño con el brazo del mismo lado de la pierna que avanza.",
+        "en": "Punch with the arm on the same side as the advancing leg."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "gyaku-zuki": {
+      "id": "gyaku-zuki",
+      "kind": "technique",
+      "japaneseName": "Gyaku-zuki",
+      "name": {
+        "es": "Golpe de puño inverso",
+        "en": "Reverse punch"
+      },
+      "description": {
+        "es": "Golpe de puño con el brazo contrario a la pierna que está adelante.",
+        "en": "Punch with the arm opposite to the front leg."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "sanbon-zuki": {
+      "id": "sanbon-zuki",
+      "kind": "technique",
+      "japaneseName": "Sanbon-zuki",
+      "name": {
+        "es": "Tres golpes de puño seguidos",
+        "en": "Three consecutive punches"
+      },
+      "description": {
+        "es": "Serie de tres golpes de puño al avanzar; el examen pide uno en jodan y dos en chudan.",
+        "en": "Series of three punches while advancing; the exam asks for one jodan and two chudan."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kizami-zuki": {
+      "id": "kizami-zuki",
+      "kind": "technique",
+      "japaneseName": "Kizami-zuki",
+      "name": {
+        "es": "Golpe de puño con el brazo adelantado",
+        "en": "Lead-hand punch"
+      },
+      "description": {
+        "es": "Golpe corto de puño con el brazo del lado de la pierna delantera.",
+        "en": "Short punch with the arm on the side of the front leg."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "empi-uchi": {
+      "id": "empi-uchi",
+      "kind": "technique",
+      "japaneseName": "Empi-uchi",
+      "name": {
+        "es": "Golpe de codo",
+        "en": "Elbow strike"
+      },
+      "description": {
+        "es": "Golpe con el codo. La guía de la Liga lo escribe «Enpiuchi».",
+        "en": "Strike with the elbow. The League guide spells it \"Enpiuchi\"."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "nukite": {
+      "id": "nukite",
+      "kind": "technique",
+      "japaneseName": "Nukite",
+      "name": {
+        "es": "Mano de lanza",
+        "en": "Spear hand"
+      },
+      "description": {
+        "es": "Golpe con la punta de los dedos de la mano extendida.",
+        "en": "Thrust with the fingertips of the extended hand."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "tate-uraken": {
+      "id": "tate-uraken",
+      "kind": "technique",
+      "japaneseName": "Tate-uraken",
+      "name": {
+        "es": "Golpe vertical con el dorso del puño",
+        "en": "Vertical back-fist strike"
+      },
+      "description": {
+        "es": "Golpe con el dorso del puño que sube en vertical.",
+        "en": "Back-fist strike that travels upward in a vertical line."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "mae-geri": {
+      "id": "mae-geri",
+      "kind": "technique",
+      "japaneseName": "Mae-geri",
+      "name": {
+        "es": "Patada frontal",
+        "en": "Front kick"
+      },
+      "description": {
+        "es": "Patada hacia adelante con la rodilla levantada.",
+        "en": "Kick forward with the knee raised."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "mae-geri-keage": {
+      "id": "mae-geri-keage",
+      "kind": "technique",
+      "japaneseName": "Mae-geri-keage",
+      "name": {
+        "es": "Patada frontal de latigazo",
+        "en": "Front snap kick"
+      },
+      "description": {
+        "es": "Patada frontal que golpea con el empeine o la punta del pie y se recoge de inmediato.",
+        "en": "Front kick that strikes with the instep or the ball of the foot and snaps back at once."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kizami-mae-geri": {
+      "id": "kizami-mae-geri",
+      "kind": "technique",
+      "japaneseName": "Kizami-mae-geri",
+      "name": {
+        "es": "Patada frontal con la pierna delantera",
+        "en": "Lead-leg front kick"
+      },
+      "description": {
+        "es": "Patada frontal con la pierna que está adelante, sin cambiar de posición.",
+        "en": "Front kick with the leg that is in front, without changing stance."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "yoko-geri-keage": {
+      "id": "yoko-geri-keage",
+      "kind": "technique",
+      "japaneseName": "Yoko-geri-keage",
+      "name": {
+        "es": "Patada lateral de latigazo",
+        "en": "Side snap kick"
+      },
+      "description": {
+        "es": "Patada lateral que sube con el canto del pie y se recoge de inmediato.",
+        "en": "Side kick that rises with the edge of the foot and snaps back at once."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "yoko-geri-kekomi": {
+      "id": "yoko-geri-kekomi",
+      "kind": "technique",
+      "japaneseName": "Yoko-geri-kekomi",
+      "name": {
+        "es": "Patada lateral de empuje",
+        "en": "Side thrust kick"
+      },
+      "description": {
+        "es": "Patada lateral con empuje de la cadera y penetración. La guía de la Liga lo escribe «Kecomi».",
+        "en": "Side kick driven by the hips with penetration. The League guide spells it \"Kecomi\"."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kizami-yoko-geri-kekomi": {
+      "id": "kizami-yoko-geri-kekomi",
+      "kind": "technique",
+      "japaneseName": "Kizami-yoko-geri-kekomi",
+      "name": {
+        "es": "Patada lateral de empuje con la pierna delantera",
+        "en": "Lead-leg side thrust kick"
+      },
+      "description": {
+        "es": "Yoko geri kekomi hecho con la pierna que está adelante.",
+        "en": "Yoko geri kekomi done with the leg that is in front."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "mawashi-geri": {
+      "id": "mawashi-geri",
+      "kind": "technique",
+      "japaneseName": "Mawashi-geri",
+      "name": {
+        "es": "Patada circular",
+        "en": "Roundhouse kick"
+      },
+      "description": {
+        "es": "Patada que describe un arco y golpea con el empeine.",
+        "en": "Kick that travels in an arc and strikes with the instep."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kizami-mawashi-geri": {
+      "id": "kizami-mawashi-geri",
+      "kind": "technique",
+      "japaneseName": "Kizami-mawashi-geri",
+      "name": {
+        "es": "Patada circular con la pierna delantera",
+        "en": "Lead-leg roundhouse kick"
+      },
+      "description": {
+        "es": "Mawashi geri hecho con la pierna que está adelante.",
+        "en": "Mawashi geri done with the leg that is in front."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "ushiro-geri": {
+      "id": "ushiro-geri",
+      "kind": "technique",
+      "japaneseName": "Ushiro-geri",
+      "name": {
+        "es": "Patada hacia atrás",
+        "en": "Back kick"
+      },
+      "description": {
+        "es": "Patada hacia atrás con el talón, mirando por encima del hombro.",
+        "en": "Kick backward with the heel while looking over the shoulder."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "rengeri": {
+      "id": "rengeri",
+      "kind": "technique",
+      "japaneseName": "Rengeri",
+      "name": {
+        "es": "Patadas consecutivas",
+        "en": "Consecutive kicks"
+      },
+      "description": {
+        "es": "Varias patadas seguidas con la misma pierna sin apoyarla; el examen indica cuántas. La guía de la Liga lo escribe «Rengeri».",
+        "en": "Several kicks in a row with the same leg without putting it down; the exam says how many. The League guide spells it \"Rengeri\"."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kamae": {
+      "id": "kamae",
+      "kind": "technique",
+      "japaneseName": "Kamae",
+      "name": {
+        "es": "Guardia",
+        "en": "Guard"
+      },
+      "description": {
+        "es": "Postura de preparación con los brazos listos para atacar o defender.",
+        "en": "Ready posture with the arms prepared to attack or defend."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "taikyoku-shodan": {
+      "id": "taikyoku-shodan",
+      "kind": "kata",
+      "japaneseName": "Taikyoku Shodan",
+      "name": {
+        "es": "Taikyoku shodan",
+        "en": "Taikyoku shodan"
+      },
+      "description": {
+        "es": "Primer kata: 20 movimientos con recorrido en forma de I, solo gedan barai y oi zuki en zenkutsu dachi.",
+        "en": "First kata: 20 movements along an I-shaped line, only gedan barai and oi zuki in zenkutsu dachi."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "oi-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)",
+        "GKata p. 35–38",
+        "KT p. 2"
+      ]
+    },
+    "taikyoku-nidan": {
+      "id": "taikyoku-nidan",
+      "kind": "kata",
+      "japaneseName": "Taikyoku Nidan",
+      "name": {
+        "es": "Taikyoku nidan",
+        "en": "Taikyoku nidan"
+      },
+      "description": {
+        "es": "Segundo kata de la serie Taikyoku: 20 movimientos con el mismo recorrido en I que shodan.",
+        "en": "Second kata of the Taikyoku series: 20 movements along the same I-shaped line as shodan."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)",
+        "KT p. 3"
+      ]
+    },
+    "taikyoku-sandan": {
+      "id": "taikyoku-sandan",
+      "kind": "kata",
+      "japaneseName": "Taikyoku Sandan",
+      "name": {
+        "es": "Taikyoku sandan",
+        "en": "Taikyoku sandan"
+      },
+      "description": {
+        "es": "Tercer kata de la serie Taikyoku: 20 movimientos en I con uchi uke en kokutsu dachi y oi zuki en zenkutsu dachi.",
+        "en": "Third kata of the Taikyoku series: 20 movements along an I with uchi uke in kokutsu dachi and oi zuki in zenkutsu dachi."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "kokutsu-dachi",
+        "uchi-uke",
+        "oi-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)",
+        "GKata p. 40–43",
+        "KT p. 4"
+      ]
+    },
+    "heian-shodan": {
+      "id": "heian-shodan",
+      "kind": "kata",
+      "japaneseName": "Heian Shodan",
+      "name": {
+        "es": "Heian shodan",
+        "en": "Heian shodan"
+      },
+      "description": {
+        "es": "Primer kata Heian: gedan barai, oi zuki, age uke y shuto uke en zenkutsu y kokutsu dachi.",
+        "en": "First Heian kata: gedan barai, oi zuki, age uke and shuto uke in zenkutsu and kokutsu dachi."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "kokutsu-dachi",
+        "gedan-barai",
+        "oi-zuki",
+        "age-uke",
+        "shuto-uke"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)",
+        "GKata p. 43–46",
+        "KB p. 2"
+      ]
+    },
+    "heian-nidan": {
+      "id": "heian-nidan",
+      "kind": "kata",
+      "japaneseName": "Heian Nidan",
+      "name": {
+        "es": "Heian nidan",
+        "en": "Heian nidan"
+      },
+      "description": {
+        "es": "Segundo kata Heian: shuto uke, uchi uke, mae geri y gyaku zuki, con dos kiai.",
+        "en": "Second Heian kata: shuto uke, uchi uke, mae geri and gyaku zuki, with two kiai."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "shuto-uke",
+        "uchi-uke",
+        "mae-geri",
+        "gyaku-zuki",
+        "gedan-barai",
+        "age-uke"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)",
+        "KB p. 3"
+      ]
+    },
+    "heian-sandan": {
+      "id": "heian-sandan",
+      "kind": "kata",
+      "japaneseName": "Heian Sandan",
+      "name": {
+        "es": "Heian sandan",
+        "en": "Heian sandan"
+      },
+      "description": {
+        "es": "Tercer kata Heian: uchi uke y gedan barai alternados, con kiba dachi cerca del final.",
+        "en": "Third Heian kata: alternating uchi uke and gedan barai, with kiba dachi near the end."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "uchi-uke",
+        "gedan-barai",
+        "oi-zuki",
+        "kiba-dachi"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)",
+        "KB p. 4"
+      ]
+    },
+    "heian-yondan": {
+      "id": "heian-yondan",
+      "kind": "kata",
+      "japaneseName": "Heian Yondan",
+      "name": {
+        "es": "Heian yondan",
+        "en": "Heian yondan"
+      },
+      "description": {
+        "es": "Cuarto kata Heian: bloqueos con ambas manos, patadas frontales y golpes de puño.",
+        "en": "Fourth Heian kata: two-handed blocks, front kicks and punches."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "mae-geri",
+        "oi-zuki",
+        "gyaku-zuki",
+        "shuto-uke",
+        "tate-uraken"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)",
+        "KB p. 5"
+      ]
+    },
+    "heian-godan": {
+      "id": "heian-godan",
+      "kind": "kata",
+      "japaneseName": "Heian Godan",
+      "name": {
+        "es": "Heian godan",
+        "en": "Heian godan"
+      },
+      "description": {
+        "es": "Quinto kata Heian: uchi uke, gyaku zuki y gedan barai, con un salto.",
+        "en": "Fifth Heian kata: uchi uke, gyaku zuki and gedan barai, with a jump."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "uchi-uke",
+        "gyaku-zuki",
+        "gedan-barai",
+        "oi-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)",
+        "KB p. 6"
+      ]
+    },
+    "tekki-shodan": {
+      "id": "tekki-shodan",
+      "kind": "kata",
+      "japaneseName": "Tekki Shodan",
+      "name": {
+        "es": "Tekki shodan",
+        "en": "Tekki shodan"
+      },
+      "description": {
+        "es": "Kata de recorrido en línea recta lateral, con kosa dachi al inicio y dos kiai.",
+        "en": "Kata along a straight sideways line, with kosa dachi at the start and two kiai."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "kosa-dachi",
+        "gedan-barai",
+        "uchi-uke",
+        "empi-uchi"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)",
+        "KB p. 7"
+      ]
+    },
+    "bassai-dai": {
+      "id": "bassai-dai",
+      "kind": "kata",
+      "japaneseName": "Bassai Dai",
+      "name": {
+        "es": "Bassai dai",
+        "en": "Bassai dai"
+      },
+      "description": {
+        "es": "Kata básico superior que el programa de la Liga ofrece como opción desde el 2.º kyu. Sus movimientos aún no están descritos en las guías locales del proyecto.",
+        "en": "Senior basic kata that the League program offers as an option from 2nd kyu. Its movements are not described yet in the project's local guides."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "jion": {
+      "id": "jion",
+      "kind": "kata",
+      "japaneseName": "Jion",
+      "name": {
+        "es": "Jion",
+        "en": "Jion"
+      },
+      "description": {
+        "es": "Kata básico superior que el programa de la Liga ofrece como opción desde el 2.º kyu. Sus movimientos aún no están descritos en las guías locales del proyecto.",
+        "en": "Senior basic kata that the League program offers as an option from 2nd kyu. Its movements are not described yet in the project's local guides."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "empi": {
+      "id": "empi",
+      "kind": "kata",
+      "japaneseName": "Empi",
+      "name": {
+        "es": "Empi",
+        "en": "Empi"
+      },
+      "description": {
+        "es": "Kata básico superior que el programa de la Liga ofrece como opción desde el 2.º kyu. Sus movimientos aún no están descritos en las guías locales del proyecto.",
+        "en": "Senior basic kata that the League program offers as an option from 2nd kyu. Its movements are not described yet in the project's local guides."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kanku-dai": {
+      "id": "kanku-dai",
+      "kind": "kata",
+      "japaneseName": "Kanku Dai",
+      "name": {
+        "es": "Kanku dai",
+        "en": "Kanku dai"
+      },
+      "description": {
+        "es": "Kata básico superior que el programa de la Liga ofrece como opción desde el 2.º kyu. Sus movimientos aún no están descritos en las guías locales del proyecto.",
+        "en": "Senior basic kata that the League program offers as an option from 2nd kyu. Its movements are not described yet in the project's local guides."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "jutte": {
+      "id": "jutte",
+      "kind": "kata",
+      "japaneseName": "Jutte",
+      "name": {
+        "es": "Jutte",
+        "en": "Jutte"
+      },
+      "description": {
+        "es": "Kata básico superior que el programa de la Liga ofrece como opción desde el 2.º kyu. Sus movimientos aún no están descritos en las guías locales del proyecto.",
+        "en": "Senior basic kata that the League program offers as an option from 2nd kyu. Its movements are not described yet in the project's local guides."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "hangetsu": {
+      "id": "hangetsu",
+      "kind": "kata",
+      "japaneseName": "Hangetsu",
+      "name": {
+        "es": "Hangetsu",
+        "en": "Hangetsu"
+      },
+      "description": {
+        "es": "Kata básico superior que el programa de la Liga ofrece como opción desde el 2.º kyu. Sus movimientos aún no están descritos en las guías locales del proyecto.",
+        "en": "Senior basic kata that the League program offers as an option from 2nd kyu. Its movements are not described yet in the project's local guides."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "gankaku": {
+      "id": "gankaku",
+      "kind": "kata",
+      "japaneseName": "Gankaku",
+      "name": {
+        "es": "Gankaku",
+        "en": "Gankaku"
+      },
+      "description": {
+        "es": "Kata básico superior que el programa de la Liga ofrece como opción desde el 2.º kyu. Sus movimientos aún no están descritos en las guías locales del proyecto.",
+        "en": "Senior basic kata that the League program offers as an option from 2nd kyu. Its movements are not described yet in the project's local guides."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "gohon-kumite": {
+      "id": "gohon-kumite",
+      "kind": "kumite",
+      "japaneseName": "Gohon-kumite",
+      "name": {
+        "es": "Combate básico a cinco pasos",
+        "en": "Five-step basic sparring"
+      },
+      "description": {
+        "es": "Combate pactado: el atacante avanza cinco veces con un ataque y el defensor retrocede bloqueando; en el quinto contraataca.",
+        "en": "Agreed sparring: the attacker advances five times with an attack and the defender retreats blocking; on the fifth the defender counterattacks."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "sanbon-kumite": {
+      "id": "sanbon-kumite",
+      "kind": "kumite",
+      "japaneseName": "Sanbon-kumite",
+      "name": {
+        "es": "Combate básico a tres pasos",
+        "en": "Three-step basic sparring"
+      },
+      "description": {
+        "es": "Igual que gohon kumite, pero con tres ataques y un contraataque al tercero.",
+        "en": "Like gohon kumite, but with three attacks and a counterattack on the third."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-ippon-kumite": {
+      "id": "kihon-ippon-kumite",
+      "kind": "kumite",
+      "japaneseName": "Kihon-ippon-kumite",
+      "name": {
+        "es": "Combate básico a un paso",
+        "en": "One-step basic sparring"
+      },
+      "description": {
+        "es": "Combate pactado con un solo ataque: el defensor bloquea y contraataca.",
+        "en": "Agreed sparring with a single attack: the defender blocks and counterattacks."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "jiyu-ippon-kumite": {
+      "id": "jiyu-ippon-kumite",
+      "kind": "kumite",
+      "japaneseName": "Jiyu-ippon-kumite",
+      "name": {
+        "es": "Combate semilibre a un paso",
+        "en": "One-step semi-free sparring"
+      },
+      "description": {
+        "es": "Combate semilibre: el ataque de un paso se anuncia pero se hace con libertad de distancia y movimiento.",
+        "en": "Semi-free sparring: the one-step attack is announced but done with freedom of distance and movement."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-01-1": {
+      "id": "kihon-examen-01-1",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 1, línea 1",
+        "en": "Exam 1 kihon, line 1"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con oi zuki chudan (C) y retrocede con age uke.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with oi zuki chudan (C) and retreats with age uke."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "oi-zuki",
+        "age-uke"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-01-2": {
+      "id": "kihon-examen-01-2",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 1, línea 2",
+        "en": "Exam 1 kihon, line 2"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con soto uke chudan (C) y retrocede con uchi uke chudan (C).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with soto uke chudan (C) and retreats with uchi uke chudan (C)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "soto-uke",
+        "uchi-uke"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-01-3": {
+      "id": "kihon-examen-01-3",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 1, línea 3",
+        "en": "Exam 1 kihon, line 3"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con gedan barai y retrocede con oi zuki chudan (C).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with gedan barai and retreats with oi zuki chudan (C)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "oi-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-01-4": {
+      "id": "kihon-examen-01-4",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 1, línea 4",
+        "en": "Exam 1 kihon, line 4"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con mae geri keage chudan (C), gira y repite lo mismo.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with mae geri keage chudan (C), turns and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mae-geri-keage"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-01-5": {
+      "id": "kihon-examen-01-5",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 1, línea 5",
+        "en": "Exam 1 kihon, line 5"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde kiba dachi (KI): avanza 6 pasos con yoko geri keage chudan (C), cambia de lado y repite lo mismo.",
+        "en": "Starts with gedan barai from kiba dachi (KI): advances 6 steps with yoko geri keage chudan (C), changes sides and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "kiba-dachi",
+        "gedan-barai",
+        "yoko-geri-keage"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-02-1": {
+      "id": "kihon-examen-02-1",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 2, línea 1",
+        "en": "Exam 2 kihon, line 1"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con oi zuki chudan (C) y retrocede con age uke.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with oi zuki chudan (C) and retreats with age uke."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "oi-zuki",
+        "age-uke"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-02-2": {
+      "id": "kihon-examen-02-2",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 2, línea 2",
+        "en": "Exam 2 kihon, line 2"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con soto uke chudan (C) y retrocede con uchi uke chudan (C).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with soto uke chudan (C) and retreats with uchi uke chudan (C)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "soto-uke",
+        "uchi-uke"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-02-3": {
+      "id": "kihon-examen-02-3",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 2, línea 3",
+        "en": "Exam 2 kihon, line 3"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con gedan barai y retrocede con oi zuki chudan (C).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with gedan barai and retreats with oi zuki chudan (C)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "oi-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-02-4": {
+      "id": "kihon-examen-02-4",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 2, línea 4",
+        "en": "Exam 2 kihon, line 4"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza y retrocede 6 pasos en kokutsu dachi (KO) con shuto uke.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances and retreats 6 steps in kokutsu dachi (KO) with shuto uke."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "kokutsu-dachi",
+        "gedan-barai",
+        "shuto-uke"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-02-5": {
+      "id": "kihon-examen-02-5",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 2, línea 5",
+        "en": "Exam 2 kihon, line 5"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con mae geri keage chudan (C), gira y repite lo mismo.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with mae geri keage chudan (C), turns and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mae-geri-keage"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-02-6": {
+      "id": "kihon-examen-02-6",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 2, línea 6",
+        "en": "Exam 2 kihon, line 6"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde kiba dachi (KI): avanza 6 pasos con yoko geri keage chudan (C), cambia de lado y repite lo mismo.",
+        "en": "Starts with gedan barai from kiba dachi (KI): advances 6 steps with yoko geri keage chudan (C), changes sides and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "kiba-dachi",
+        "gedan-barai",
+        "yoko-geri-keage"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-02-7": {
+      "id": "kihon-examen-02-7",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 2, línea 7",
+        "en": "Exam 2 kihon, line 7"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con mawashi geri chudan (C), gira y repite lo mismo.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with mawashi geri chudan (C), turns and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mawashi-geri"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-03-1": {
+      "id": "kihon-examen-03-1",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 3, línea 1",
+        "en": "Exam 3 kihon, line 1"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 5 pasos con oi zuki chudan (C) y retrocede con age uke y gyaku zuki.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 5 steps with oi zuki chudan (C) and retreats with age uke and gyaku zuki."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "oi-zuki",
+        "age-uke",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-03-2": {
+      "id": "kihon-examen-03-2",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 3, línea 2",
+        "en": "Exam 3 kihon, line 2"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 5 pasos con soto uke y gyaku zuki y retrocede con uchi uke y gyaku zuki chudan (C).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 5 steps with soto uke and gyaku zuki and retreats with uchi uke and gyaku zuki chudan (C)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "soto-uke",
+        "uchi-uke",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-03-3": {
+      "id": "kihon-examen-03-3",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 3, línea 3",
+        "en": "Exam 3 kihon, line 3"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza y retrocede 5 pasos en kokutsu dachi (KO) con shuto uke.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances and retreats 5 steps in kokutsu dachi (KO) with shuto uke."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "kokutsu-dachi",
+        "gedan-barai",
+        "shuto-uke"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-03-4": {
+      "id": "kihon-examen-03-4",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 3, línea 4",
+        "en": "Exam 3 kihon, line 4"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con mae geri keage chudan (C), gira y repite lo mismo.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with mae geri keage chudan (C), turns and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mae-geri-keage"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-03-5": {
+      "id": "kihon-examen-03-5",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 3, línea 5",
+        "en": "Exam 3 kihon, line 5"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde kiba dachi (KI): avanza 6 pasos con yoko geri keage chudan (C), cambia de lado y repite lo mismo.",
+        "en": "Starts with gedan barai from kiba dachi (KI): advances 6 steps with yoko geri keage chudan (C), changes sides and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "kiba-dachi",
+        "gedan-barai",
+        "yoko-geri-keage"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-03-6": {
+      "id": "kihon-examen-03-6",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 3, línea 6",
+        "en": "Exam 3 kihon, line 6"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde kiba dachi (KI): avanza 6 pasos con yoko geri kekomi chudan (C), cambia de lado y repite lo mismo.",
+        "en": "Starts with gedan barai from kiba dachi (KI): advances 6 steps with yoko geri kekomi chudan (C), changes sides and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "kiba-dachi",
+        "gedan-barai",
+        "yoko-geri-kekomi"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-03-7": {
+      "id": "kihon-examen-03-7",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 3, línea 7",
+        "en": "Exam 3 kihon, line 7"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con mawashi geri chudan (C), gira y repite lo mismo.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with mawashi geri chudan (C), turns and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mawashi-geri"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-03-8": {
+      "id": "kihon-examen-03-8",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 3, línea 8",
+        "en": "Exam 3 kihon, line 8"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con mae geri keage chudan (C) y oi zuki chudan (C), gira y repite lo mismo.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with mae geri keage chudan (C) and oi zuki chudan (C), turns and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mae-geri-keage",
+        "oi-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-04-1": {
+      "id": "kihon-examen-04-1",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 4, línea 1",
+        "en": "Exam 4 kihon, line 1"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 5 pasos con sanbon zuki (uno jodan (J) y dos chudan (C)) y retrocede con age uke y gyaku zuki.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 5 steps with sanbon zuki (one jodan (J) and two chudan (C)) and retreats with age uke and gyaku zuki."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "sanbon-zuki",
+        "age-uke",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-04-2": {
+      "id": "kihon-examen-04-2",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 4, línea 2",
+        "en": "Exam 4 kihon, line 2"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 5 pasos con soto uke y cambia a empi uchi en kiba dachi (KI). Retrocede con shuto uke en kokutsu dachi (KO) y cambia a nukite en zenkutsu dachi (ZE).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 5 steps with soto uke and changes to empi uchi in kiba dachi (KI). Retreats with shuto uke in kokutsu dachi (KO) and changes to nukite in zenkutsu dachi (ZE)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "kiba-dachi",
+        "kokutsu-dachi",
+        "gedan-barai",
+        "soto-uke",
+        "empi-uchi",
+        "shuto-uke",
+        "nukite"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-04-3": {
+      "id": "kihon-examen-04-3",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 4, línea 3",
+        "en": "Exam 4 kihon, line 3"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 5 pasos con uchi uke y gyaku zuki chudan (C) y retrocede con gedan barai y gyaku zuki chudan (C).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 5 steps with uchi uke and gyaku zuki chudan (C) and retreats with gedan barai and gyaku zuki chudan (C)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "uchi-uke",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-04-4": {
+      "id": "kihon-examen-04-4",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 4, línea 4",
+        "en": "Exam 4 kihon, line 4"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con mae geri keage y rengeri (2), uno chudan (C) y uno jodan (J). Gira y repite lo mismo.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with mae geri keage and rengeri (2), one chudan (C) and one jodan (J). Turns and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mae-geri-keage",
+        "rengeri"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-04-5": {
+      "id": "kihon-examen-04-5",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 4, línea 5",
+        "en": "Exam 4 kihon, line 5"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde kiba dachi (KI): avanza 6 pasos con yoko geri keage chudan (C) cruzando los pies (X), cambia de lado y repite lo mismo.",
+        "en": "Starts with gedan barai from kiba dachi (KI): advances 6 steps with yoko geri keage chudan (C) crossing the feet (X), changes sides and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "kiba-dachi",
+        "gedan-barai",
+        "yoko-geri-keage"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-04-6": {
+      "id": "kihon-examen-04-6",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 4, línea 6",
+        "en": "Exam 4 kihon, line 6"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde kiba dachi (KI): avanza 6 pasos con yoko geri kekomi chudan (C) cruzando los pies (X), cambia de lado y repite lo mismo. Se puede pedir rengeri (2), keage–kekomi.",
+        "en": "Starts with gedan barai from kiba dachi (KI): advances 6 steps with yoko geri kekomi chudan (C) crossing the feet (X), changes sides and repeats. Rengeri (2), keage–kekomi may be requested."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "kiba-dachi",
+        "gedan-barai",
+        "yoko-geri-kekomi",
+        "rengeri",
+        "yoko-geri-keage"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-04-7": {
+      "id": "kihon-examen-04-7",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 4, línea 7",
+        "en": "Exam 4 kihon, line 7"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con mawashi geri y rengeri (2), uno chudan (C) y uno jodan (J). Gira y repite lo mismo.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with mawashi geri and rengeri (2), one chudan (C) and one jodan (J). Turns and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mawashi-geri",
+        "rengeri"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-04-8": {
+      "id": "kihon-examen-04-8",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 4, línea 8",
+        "en": "Exam 4 kihon, line 8"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con mae geri keage chudan (C) y oi zuki chudan (C), gira y repite lo mismo.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with mae geri keage chudan (C) and oi zuki chudan (C), turns and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mae-geri-keage",
+        "oi-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-05-1": {
+      "id": "kihon-examen-05-1",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 5, línea 1",
+        "en": "Exam 5 kihon, line 1"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 5 pasos con sanbon zuki (uno jodan (J) y dos chudan (C)) y retrocede con age uke y gyaku zuki.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 5 steps with sanbon zuki (one jodan (J) and two chudan (C)) and retreats with age uke and gyaku zuki."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "sanbon-zuki",
+        "age-uke",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-05-2": {
+      "id": "kihon-examen-05-2",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 5, línea 2",
+        "en": "Exam 5 kihon, line 2"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 5 pasos con soto uke y cambia a empi uchi en kiba dachi (KI). Retrocede con shuto uke en kokutsu dachi (KO), kizami mae geri y cambia a nukite en zenkutsu dachi (ZE).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 5 steps with soto uke and changes to empi uchi in kiba dachi (KI). Retreats with shuto uke in kokutsu dachi (KO), kizami mae geri and changes to nukite in zenkutsu dachi (ZE)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "kiba-dachi",
+        "kokutsu-dachi",
+        "gedan-barai",
+        "soto-uke",
+        "empi-uchi",
+        "shuto-uke",
+        "nukite",
+        "kizami-mae-geri"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-05-3": {
+      "id": "kihon-examen-05-3",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 5, línea 3",
+        "en": "Exam 5 kihon, line 3"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 5 pasos con uchi uke y gyaku zuki chudan (C) y retrocede con gedan barai y gyaku zuki chudan (C).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 5 steps with uchi uke and gyaku zuki chudan (C) and retreats with gedan barai and gyaku zuki chudan (C)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "uchi-uke",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-05-4": {
+      "id": "kihon-examen-05-4",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 5, línea 4",
+        "en": "Exam 5 kihon, line 4"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con mae geri keage y rengeri (2), uno chudan (C) y uno jodan (J). Gira y repite lo mismo.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with mae geri keage and rengeri (2), one chudan (C) and one jodan (J). Turns and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mae-geri-keage",
+        "rengeri"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-05-5": {
+      "id": "kihon-examen-05-5",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 5, línea 5",
+        "en": "Exam 5 kihon, line 5"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde kiba dachi (KI): avanza 6 pasos con yoko geri keage chudan (C) cruzando los pies (X), cambia de lado y repite lo mismo.",
+        "en": "Starts with gedan barai from kiba dachi (KI): advances 6 steps with yoko geri keage chudan (C) crossing the feet (X), changes sides and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "kiba-dachi",
+        "gedan-barai",
+        "yoko-geri-keage"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-05-6": {
+      "id": "kihon-examen-05-6",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 5, línea 6",
+        "en": "Exam 5 kihon, line 6"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde kiba dachi (KI): avanza 6 pasos con yoko geri kekomi chudan (C) cruzando los pies (X), cambia de lado y repite lo mismo. Se puede pedir rengeri (2), keage–kekomi.",
+        "en": "Starts with gedan barai from kiba dachi (KI): advances 6 steps with yoko geri kekomi chudan (C) crossing the feet (X), changes sides and repeats. Rengeri (2), keage–kekomi may be requested."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "kiba-dachi",
+        "gedan-barai",
+        "yoko-geri-kekomi",
+        "rengeri",
+        "yoko-geri-keage"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-05-7": {
+      "id": "kihon-examen-05-7",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 5, línea 7",
+        "en": "Exam 5 kihon, line 7"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con mawashi geri y rengeri (2), uno chudan (C) y uno jodan (J). Gira y repite lo mismo.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with mawashi geri and rengeri (2), one chudan (C) and one jodan (J). Turns and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mawashi-geri",
+        "rengeri"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-05-8": {
+      "id": "kihon-examen-05-8",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 5, línea 8",
+        "en": "Exam 5 kihon, line 8"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con mae geri keage chudan (C), mawashi geri chudan (C) y gyaku zuki chudan (C). Gira y repite lo mismo.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with mae geri keage chudan (C), mawashi geri chudan (C) and gyaku zuki chudan (C). Turns and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mae-geri-keage",
+        "mawashi-geri",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-06-1": {
+      "id": "kihon-examen-06-1",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 6, línea 1",
+        "en": "Exam 6 kihon, line 1"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 5 pasos con sanbon zuki (uno jodan (J) y dos chudan (C)) y retrocede con age uke y gyaku zuki.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 5 steps with sanbon zuki (one jodan (J) and two chudan (C)) and retreats with age uke and gyaku zuki."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "sanbon-zuki",
+        "age-uke",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-06-2": {
+      "id": "kihon-examen-06-2",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 6, línea 2",
+        "en": "Exam 6 kihon, line 2"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 5 pasos con soto uke y cambia a empi uchi en kiba dachi (KI) y agrega tate uraken jodan (J). Retrocede con shuto uke en kokutsu dachi (KO), kizami mae geri y cambia a nukite en zenkutsu dachi (ZE).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 5 steps with soto uke and changes to empi uchi in kiba dachi (KI) and adds tate uraken jodan (J). Retreats with shuto uke in kokutsu dachi (KO), kizami mae geri and changes to nukite in zenkutsu dachi (ZE)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "kiba-dachi",
+        "kokutsu-dachi",
+        "gedan-barai",
+        "soto-uke",
+        "empi-uchi",
+        "shuto-uke",
+        "nukite",
+        "kizami-mae-geri",
+        "tate-uraken"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-06-3": {
+      "id": "kihon-examen-06-3",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 6, línea 3",
+        "en": "Exam 6 kihon, line 3"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 5 pasos con uchi uke y gyaku zuki chudan (C) y retrocede con gedan barai y gyaku zuki chudan (C).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 5 steps with uchi uke and gyaku zuki chudan (C) and retreats with gedan barai and gyaku zuki chudan (C)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "uchi-uke",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-06-4": {
+      "id": "kihon-examen-06-4",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 6, línea 4",
+        "en": "Exam 6 kihon, line 4"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con mae geri keage y rengeri (2), uno chudan (C) y uno jodan (J). Gira y repite lo mismo.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with mae geri keage and rengeri (2), one chudan (C) and one jodan (J). Turns and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mae-geri-keage",
+        "rengeri"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-06-5": {
+      "id": "kihon-examen-06-5",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 6, línea 5",
+        "en": "Exam 6 kihon, line 5"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde kiba dachi (KI): avanza 6 pasos con yoko geri keage chudan (C) cruzando los pies (X), cambia de lado y repite lo mismo.",
+        "en": "Starts with gedan barai from kiba dachi (KI): advances 6 steps with yoko geri keage chudan (C) crossing the feet (X), changes sides and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "kiba-dachi",
+        "gedan-barai",
+        "yoko-geri-keage"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-06-6": {
+      "id": "kihon-examen-06-6",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 6, línea 6",
+        "en": "Exam 6 kihon, line 6"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde kiba dachi (KI): avanza 6 pasos con yoko geri kekomi chudan (C) cruzando los pies (X), cambia de lado y repite lo mismo. Se puede pedir rengeri (2), keage–kekomi.",
+        "en": "Starts with gedan barai from kiba dachi (KI): advances 6 steps with yoko geri kekomi chudan (C) crossing the feet (X), changes sides and repeats. Rengeri (2), keage–kekomi may be requested."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "kiba-dachi",
+        "gedan-barai",
+        "yoko-geri-kekomi",
+        "rengeri",
+        "yoko-geri-keage"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-06-7": {
+      "id": "kihon-examen-06-7",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 6, línea 7",
+        "en": "Exam 6 kihon, line 7"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con mawashi geri y rengeri (2), uno chudan (C) y uno jodan (J). Gira y repite lo mismo.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with mawashi geri and rengeri (2), one chudan (C) and one jodan (J). Turns and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mawashi-geri",
+        "rengeri"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-06-8": {
+      "id": "kihon-examen-06-8",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 6, línea 8",
+        "en": "Exam 6 kihon, line 8"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con mae geri keage chudan (C), yoko geri kekomi chudan (C) y gyaku zuki chudan (C). Gira y repite lo mismo.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with mae geri keage chudan (C), yoko geri kekomi chudan (C) and gyaku zuki chudan (C). Turns and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mae-geri-keage",
+        "yoko-geri-kekomi",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-06-9": {
+      "id": "kihon-examen-06-9",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 6, línea 9",
+        "en": "Exam 6 kihon, line 9"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con mae geri keage chudan (C), mawashi geri chudan (C) y gyaku zuki chudan (C). Gira y repite lo mismo.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with mae geri keage chudan (C), mawashi geri chudan (C) and gyaku zuki chudan (C). Turns and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mae-geri-keage",
+        "mawashi-geri",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-07-1": {
+      "id": "kihon-examen-07-1",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 7, línea 1",
+        "en": "Exam 7 kihon, line 1"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 5 pasos con sanbon zuki (uno jodan (J) y dos chudan (C)) y retrocede con age uke y gyaku zuki.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 5 steps with sanbon zuki (one jodan (J) and two chudan (C)) and retreats with age uke and gyaku zuki."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "sanbon-zuki",
+        "age-uke",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-07-2": {
+      "id": "kihon-examen-07-2",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 7, línea 2",
+        "en": "Exam 7 kihon, line 2"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 5 pasos con soto uke y cambia a empi uchi en kiba dachi (KI) y agrega tate uraken jodan (J). Retrocede con shuto uke en kokutsu dachi (KO), kizami mae geri y cambia a nukite en zenkutsu dachi (ZE).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 5 steps with soto uke and changes to empi uchi in kiba dachi (KI) and adds tate uraken jodan (J). Retreats with shuto uke in kokutsu dachi (KO), kizami mae geri and changes to nukite in zenkutsu dachi (ZE)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "kiba-dachi",
+        "kokutsu-dachi",
+        "gedan-barai",
+        "soto-uke",
+        "empi-uchi",
+        "shuto-uke",
+        "nukite",
+        "kizami-mae-geri",
+        "tate-uraken"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-07-3": {
+      "id": "kihon-examen-07-3",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 7, línea 3",
+        "en": "Exam 7 kihon, line 3"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 5 pasos con uchi uke y gyaku zuki chudan (C) y retrocede con gedan barai y gyaku zuki chudan (C).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 5 steps with uchi uke and gyaku zuki chudan (C) and retreats with gedan barai and gyaku zuki chudan (C)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "uchi-uke",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-07-4": {
+      "id": "kihon-examen-07-4",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 7, línea 4",
+        "en": "Exam 7 kihon, line 4"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con mae geri y rengeri (6), uno chudan (C) y uno jodan (J). Gira con kizami mae geri y agrega mae geri keage (6 pasos).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with mae geri and rengeri (6), one chudan (C) and one jodan (J). Turns with kizami mae geri and adds mae geri keage (6 steps)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mae-geri",
+        "rengeri",
+        "kizami-mae-geri",
+        "mae-geri-keage"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-07-5": {
+      "id": "kihon-examen-07-5",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 7, línea 5",
+        "en": "Exam 7 kihon, line 5"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con mawashi geri y rengeri (6), uno chudan (C) y uno jodan (J). Gira con kizami mawashi geri y agrega mawashi geri (6 pasos).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with mawashi geri and rengeri (6), one chudan (C) and one jodan (J). Turns with kizami mawashi geri and adds mawashi geri (6 steps)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mawashi-geri",
+        "rengeri",
+        "kizami-mawashi-geri"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-07-6": {
+      "id": "kihon-examen-07-6",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 7, línea 6",
+        "en": "Exam 7 kihon, line 6"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde kiba dachi (KI): cruzando 6 pasos (X) con yoko geri keage chudan (C), cambia de lado y repite lo mismo.",
+        "en": "Starts with gedan barai from kiba dachi (KI): 6 crossing steps (X) with yoko geri keage chudan (C), changes sides and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "kiba-dachi",
+        "gedan-barai",
+        "yoko-geri-keage"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-07-7": {
+      "id": "kihon-examen-07-7",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 7, línea 7",
+        "en": "Exam 7 kihon, line 7"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde kiba dachi (KI): cruzando 6 pasos (X) con yoko geri kekomi chudan (C), cambia de lado y repite lo mismo. Se puede pedir rengeri (6), keage–kekomi.",
+        "en": "Starts with gedan barai from kiba dachi (KI): 6 crossing steps (X) with yoko geri kekomi chudan (C), changes sides and repeats. Rengeri (6), keage–kekomi may be requested."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "kiba-dachi",
+        "gedan-barai",
+        "yoko-geri-kekomi",
+        "rengeri",
+        "yoko-geri-keage"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-07-8": {
+      "id": "kihon-examen-07-8",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 7, línea 8",
+        "en": "Exam 7 kihon, line 8"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con yoko geri kekomi chudan (C), mawashi geri chudan (C) y gyaku zuki chudan (C). Gira y repite lo mismo.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with yoko geri kekomi chudan (C), mawashi geri chudan (C) and gyaku zuki chudan (C). Turns and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "yoko-geri-kekomi",
+        "mawashi-geri",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-07-9": {
+      "id": "kihon-examen-07-9",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 7, línea 9",
+        "en": "Exam 7 kihon, line 9"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con mawashi geri chudan (C), yoko geri kekomi chudan (C) y gyaku zuki chudan (C). Gira y repite lo mismo.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with mawashi geri chudan (C), yoko geri kekomi chudan (C) and gyaku zuki chudan (C). Turns and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mawashi-geri",
+        "yoko-geri-kekomi",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-07-10": {
+      "id": "kihon-examen-07-10",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 7, línea 10",
+        "en": "Exam 7 kihon, line 10"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): en el puesto, al frente mae geri keage chudan (C) y al lado yoko geri keage chudan (C). Las patadas se hacen sin bajar la pierna al piso. Tres series completas por izquierda y derecha.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): in place, mae geri keage chudan (C) to the front and yoko geri keage chudan (C) to the side. The kicks are done without putting the leg down. Three complete series on the left and the right."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mae-geri-keage",
+        "yoko-geri-keage"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-07-11": {
+      "id": "kihon-examen-07-11",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 7, línea 11",
+        "en": "Exam 7 kihon, line 11"
+      },
+      "description": {
+        "es": "Ejercicio básico complementario, shi hon zuki: en zenkutsu dachi (ZE), gyaku zuki chudan (C) 4 x 2 girando 360 grados. Tres series completas por izquierda y derecha.",
+        "en": "Complementary basic exercise, shi hon zuki: in zenkutsu dachi (ZE), gyaku zuki chudan (C) 4 x 2 turning 360 degrees. Three complete series on the left and the right."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-07-12": {
+      "id": "kihon-examen-07-12",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 7, línea 12",
+        "en": "Exam 7 kihon, line 12"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con ushiro geri chudan (C). Gira y repite lo mismo.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with ushiro geri chudan (C). Turns and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "ushiro-geri"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-08-1": {
+      "id": "kihon-examen-08-1",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 8, línea 1",
+        "en": "Exam 8 kihon, line 1"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 5 pasos con sanbon zuki (uno jodan (J) y dos chudan (C)) y retrocede con age uke y gyaku zuki.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 5 steps with sanbon zuki (one jodan (J) and two chudan (C)) and retreats with age uke and gyaku zuki."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "sanbon-zuki",
+        "age-uke",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-08-2": {
+      "id": "kihon-examen-08-2",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 8, línea 2",
+        "en": "Exam 8 kihon, line 2"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 5 pasos con soto uke y cambia a empi uchi en kiba dachi (KI) y agrega tate uraken jodan (J). Retrocede con shuto uke en kokutsu dachi (KO), kizami mae geri y cambia a nukite en zenkutsu dachi (ZE).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 5 steps with soto uke and changes to empi uchi in kiba dachi (KI) and adds tate uraken jodan (J). Retreats with shuto uke in kokutsu dachi (KO), kizami mae geri and changes to nukite in zenkutsu dachi (ZE)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "kiba-dachi",
+        "kokutsu-dachi",
+        "gedan-barai",
+        "soto-uke",
+        "empi-uchi",
+        "shuto-uke",
+        "nukite",
+        "kizami-mae-geri",
+        "tate-uraken"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-08-3": {
+      "id": "kihon-examen-08-3",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 8, línea 3",
+        "en": "Exam 8 kihon, line 3"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 5 pasos con uchi uke y gyaku zuki chudan (C) y retrocede con gedan barai y gyaku zuki chudan (C).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 5 steps with uchi uke and gyaku zuki chudan (C) and retreats with gedan barai and gyaku zuki chudan (C)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "uchi-uke",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-08-4": {
+      "id": "kihon-examen-08-4",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 8, línea 4",
+        "en": "Exam 8 kihon, line 4"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con mae geri y rengeri (6), uno chudan (C) y uno jodan (J). Gira con kizami mae geri y agrega mae geri keage (6 pasos).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with mae geri and rengeri (6), one chudan (C) and one jodan (J). Turns with kizami mae geri and adds mae geri keage (6 steps)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mae-geri",
+        "rengeri",
+        "kizami-mae-geri",
+        "mae-geri-keage"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-08-5": {
+      "id": "kihon-examen-08-5",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 8, línea 5",
+        "en": "Exam 8 kihon, line 5"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con mawashi geri y rengeri (6), uno chudan (C) y uno jodan (J). Gira con kizami mawashi geri y agrega mawashi geri (6 pasos).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with mawashi geri and rengeri (6), one chudan (C) and one jodan (J). Turns with kizami mawashi geri and adds mawashi geri (6 steps)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mawashi-geri",
+        "rengeri",
+        "kizami-mawashi-geri"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-08-6": {
+      "id": "kihon-examen-08-6",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 8, línea 6",
+        "en": "Exam 8 kihon, line 6"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde kiba dachi (KI): cruzando 6 pasos (X) con yoko geri keage chudan (C), cambia de lado y repite lo mismo.",
+        "en": "Starts with gedan barai from kiba dachi (KI): 6 crossing steps (X) with yoko geri keage chudan (C), changes sides and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "kiba-dachi",
+        "gedan-barai",
+        "yoko-geri-keage"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-08-7": {
+      "id": "kihon-examen-08-7",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 8, línea 7",
+        "en": "Exam 8 kihon, line 7"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde kiba dachi (KI): cruzando 6 pasos (X) con yoko geri kekomi chudan (C), cambia de lado y repite lo mismo. Se puede pedir rengeri (6), keage–kekomi.",
+        "en": "Starts with gedan barai from kiba dachi (KI): 6 crossing steps (X) with yoko geri kekomi chudan (C), changes sides and repeats. Rengeri (6), keage–kekomi may be requested."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "kiba-dachi",
+        "gedan-barai",
+        "yoko-geri-kekomi",
+        "rengeri",
+        "yoko-geri-keage"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-08-8": {
+      "id": "kihon-examen-08-8",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 8, línea 8",
+        "en": "Exam 8 kihon, line 8"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con yoko geri kekomi chudan (C), mawashi geri chudan (C) y gyaku zuki chudan (C). Gira y repite lo mismo.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with yoko geri kekomi chudan (C), mawashi geri chudan (C) and gyaku zuki chudan (C). Turns and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "yoko-geri-kekomi",
+        "mawashi-geri",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-08-9": {
+      "id": "kihon-examen-08-9",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 8, línea 9",
+        "en": "Exam 8 kihon, line 9"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con mawashi geri chudan (C), yoko geri kekomi chudan (C) y gyaku zuki chudan (C). Gira y repite lo mismo.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with mawashi geri chudan (C), yoko geri kekomi chudan (C) and gyaku zuki chudan (C). Turns and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mawashi-geri",
+        "yoko-geri-kekomi",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-08-10": {
+      "id": "kihon-examen-08-10",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 8, línea 10",
+        "en": "Exam 8 kihon, line 10"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): en el puesto, al frente mae geri keage chudan (C) y al lado yoko geri kekomi chudan (C). Las patadas se hacen sin bajar la pierna al piso. Tres series completas por izquierda y derecha.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): in place, mae geri keage chudan (C) to the front and yoko geri kekomi chudan (C) to the side. The kicks are done without putting the leg down. Three complete series on the left and the right."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mae-geri-keage",
+        "yoko-geri-kekomi"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-08-11": {
+      "id": "kihon-examen-08-11",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 8, línea 11",
+        "en": "Exam 8 kihon, line 11"
+      },
+      "description": {
+        "es": "Ejercicio básico complementario, shi hon zuki: en zenkutsu dachi (ZE), gyaku zuki chudan (C) 4 x 2 girando 360 grados. Tres series completas por izquierda y derecha.",
+        "en": "Complementary basic exercise, shi hon zuki: in zenkutsu dachi (ZE), gyaku zuki chudan (C) 4 x 2 turning 360 degrees. Three complete series on the left and the right."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-08-12": {
+      "id": "kihon-examen-08-12",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 8, línea 12",
+        "en": "Exam 8 kihon, line 12"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con rengeri (2), mae geri keage chudan (C) y ushiro geri chudan (C). Gira y repite lo mismo.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with rengeri (2), mae geri keage chudan (C) and ushiro geri chudan (C). Turns and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "rengeri",
+        "mae-geri-keage",
+        "ushiro-geri"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-09-1": {
+      "id": "kihon-examen-09-1",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 9, línea 1",
+        "en": "Exam 9 kihon, line 1"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 5 pasos con sanbon zuki (uno jodan (J) y dos chudan (C)) y retrocede con age uke y gyaku zuki.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 5 steps with sanbon zuki (one jodan (J) and two chudan (C)) and retreats with age uke and gyaku zuki."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "sanbon-zuki",
+        "age-uke",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-09-2": {
+      "id": "kihon-examen-09-2",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 9, línea 2",
+        "en": "Exam 9 kihon, line 2"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 5 pasos con soto uke y cambia a empi uchi en kiba dachi (KI) y tate uraken jodan (J), y agrega gyaku zuki chudan (C) en zenkutsu dachi (ZE). Retrocede con shuto uke en kokutsu dachi (KO), kizami mae geri y cambia a nukite en zenkutsu dachi (ZE).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 5 steps with soto uke and changes to empi uchi in kiba dachi (KI) and tate uraken jodan (J), and adds gyaku zuki chudan (C) in zenkutsu dachi (ZE). Retreats with shuto uke in kokutsu dachi (KO), kizami mae geri and changes to nukite in zenkutsu dachi (ZE)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "kiba-dachi",
+        "kokutsu-dachi",
+        "gedan-barai",
+        "soto-uke",
+        "empi-uchi",
+        "shuto-uke",
+        "nukite",
+        "kizami-mae-geri",
+        "tate-uraken"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-09-3": {
+      "id": "kihon-examen-09-3",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 9, línea 3",
+        "en": "Exam 9 kihon, line 3"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 5 pasos con uchi uke y gyaku zuki chudan (C) y retrocede con gedan barai y gyaku zuki chudan (C).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 5 steps with uchi uke and gyaku zuki chudan (C) and retreats with gedan barai and gyaku zuki chudan (C)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "uchi-uke",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-09-4": {
+      "id": "kihon-examen-09-4",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 9, línea 4",
+        "en": "Exam 9 kihon, line 4"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con mae geri y rengeri (6), uno chudan (C) y uno jodan (J). Gira (6 pasos) con kizami mae geri y agrega mae geri keage y gyaku zuki chudan (C).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with mae geri and rengeri (6), one chudan (C) and one jodan (J). Turns (6 steps) with kizami mae geri and adds mae geri keage and gyaku zuki chudan (C)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mae-geri",
+        "rengeri",
+        "kizami-mae-geri",
+        "mae-geri-keage",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-09-5": {
+      "id": "kihon-examen-09-5",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 9, línea 5",
+        "en": "Exam 9 kihon, line 5"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con mawashi geri y rengeri (6), uno chudan (C) y uno jodan (J). Gira (6 pasos) con kizami mawashi geri y agrega mawashi geri y gyaku zuki chudan (C).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with mawashi geri and rengeri (6), one chudan (C) and one jodan (J). Turns (6 steps) with kizami mawashi geri and adds mawashi geri and gyaku zuki chudan (C)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mawashi-geri",
+        "rengeri",
+        "kizami-mawashi-geri",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-09-6": {
+      "id": "kihon-examen-09-6",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 9, línea 6",
+        "en": "Exam 9 kihon, line 6"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde kiba dachi (KI): cruzando 6 pasos (X) con yoko geri keage chudan (C), cambia de lado y repite lo mismo.",
+        "en": "Starts with gedan barai from kiba dachi (KI): 6 crossing steps (X) with yoko geri keage chudan (C), changes sides and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "kiba-dachi",
+        "gedan-barai",
+        "yoko-geri-keage"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-09-7": {
+      "id": "kihon-examen-09-7",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 9, línea 7",
+        "en": "Exam 9 kihon, line 7"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde kiba dachi (KI): cruzando 6 pasos (X) con yoko geri kekomi chudan (C), cambia de lado y repite lo mismo. Se puede pedir rengeri (6), keage–kekomi.",
+        "en": "Starts with gedan barai from kiba dachi (KI): 6 crossing steps (X) with yoko geri kekomi chudan (C), changes sides and repeats. Rengeri (6), keage–kekomi may be requested."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "kiba-dachi",
+        "gedan-barai",
+        "yoko-geri-kekomi",
+        "rengeri",
+        "yoko-geri-keage"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-09-8": {
+      "id": "kihon-examen-09-8",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 9, línea 8",
+        "en": "Exam 9 kihon, line 8"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con yoko geri kekomi chudan (C), mawashi geri chudan (C) y gyaku zuki chudan (C). Gira, repite gedan barai desde zenkutsu dachi (ZE) y avanza 6 pasos con mawashi geri chudan (C), yoko geri kekomi chudan (C) y gyaku zuki chudan (C).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with yoko geri kekomi chudan (C), mawashi geri chudan (C) and gyaku zuki chudan (C). Turns, repeats gedan barai from zenkutsu dachi (ZE) and advances 6 steps with mawashi geri chudan (C), yoko geri kekomi chudan (C) and gyaku zuki chudan (C)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "yoko-geri-kekomi",
+        "mawashi-geri",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-09-9": {
+      "id": "kihon-examen-09-9",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 9, línea 9",
+        "en": "Exam 9 kihon, line 9"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): en el puesto, al frente mae geri keage chudan (C), al lado yoko geri keage chudan (C) y yoko geri kekomi chudan (C) y al frente mawashi geri chudan (C). Las patadas se hacen sin bajar la pierna al piso. Tres series completas por izquierda y derecha.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): in place, mae geri keage chudan (C) to the front, yoko geri keage chudan (C) and yoko geri kekomi chudan (C) to the side, and mawashi geri chudan (C) to the front. The kicks are done without putting the leg down. Three complete series on the left and the right."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mae-geri-keage",
+        "yoko-geri-keage",
+        "yoko-geri-kekomi",
+        "mawashi-geri"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-09-10": {
+      "id": "kihon-examen-09-10",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 9, línea 10",
+        "en": "Exam 9 kihon, line 10"
+      },
+      "description": {
+        "es": "Ejercicio básico complementario, shi hon zuki: en zenkutsu dachi (ZE), gyaku zuki chudan (C) 4 x 2 girando 360 grados. Tres series completas por izquierda y derecha.",
+        "en": "Complementary basic exercise, shi hon zuki: in zenkutsu dachi (ZE), gyaku zuki chudan (C) 4 x 2 turning 360 degrees. Three complete series on the left and the right."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-09-11": {
+      "id": "kihon-examen-09-11",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 9, línea 11",
+        "en": "Exam 9 kihon, line 11"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): retrocede con age uke y agrega kizami mae geri, avanza con mawashi geri chudan (C), cae en tate uraken y avanza 5 pasos con oi zuki chudan (C).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): retreats with age uke and adds kizami mae geri, advances with mawashi geri chudan (C), lands with tate uraken and advances 5 steps with oi zuki chudan (C)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "age-uke",
+        "kizami-mae-geri",
+        "mawashi-geri",
+        "tate-uraken",
+        "oi-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-09-12": {
+      "id": "kihon-examen-09-12",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 9, línea 12",
+        "en": "Exam 9 kihon, line 12"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con rengeri (2), mawashi geri chudan (C) y ushiro geri chudan (C). Gira y repite lo mismo.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with rengeri (2), mawashi geri chudan (C) and ushiro geri chudan (C). Turns and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "rengeri",
+        "mawashi-geri",
+        "ushiro-geri"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-10-1": {
+      "id": "kihon-examen-10-1",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 10, línea 1",
+        "en": "Exam 10 kihon, line 1"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 5 pasos con sanbon zuki (uno jodan (J) y dos chudan (C)). Retrocede con age uke, kizami mae geri y agrega gyaku zuki chudan (C).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 5 steps with sanbon zuki (one jodan (J) and two chudan (C)). Retreats with age uke, kizami mae geri and adds gyaku zuki chudan (C)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "sanbon-zuki",
+        "age-uke",
+        "gyaku-zuki",
+        "kizami-mae-geri"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-10-2": {
+      "id": "kihon-examen-10-2",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 10, línea 2",
+        "en": "Exam 10 kihon, line 2"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 5 pasos con soto uke y cambia a empi uchi en kiba dachi (KI), tate uraken jodan (J) en kiba dachi (KI) y agrega gyaku zuki chudan (C) en zenkutsu dachi (ZE). Retrocede con shuto uke en kokutsu dachi (KO), kizami mae geri y cambia a nukite en zenkutsu dachi (ZE).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 5 steps with soto uke and changes to empi uchi in kiba dachi (KI), tate uraken jodan (J) in kiba dachi (KI) and adds gyaku zuki chudan (C) in zenkutsu dachi (ZE). Retreats with shuto uke in kokutsu dachi (KO), kizami mae geri and changes to nukite in zenkutsu dachi (ZE)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "kiba-dachi",
+        "kokutsu-dachi",
+        "gedan-barai",
+        "soto-uke",
+        "empi-uchi",
+        "tate-uraken",
+        "gyaku-zuki",
+        "shuto-uke",
+        "kizami-mae-geri",
+        "nukite"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-10-3": {
+      "id": "kihon-examen-10-3",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 10, línea 3",
+        "en": "Exam 10 kihon, line 3"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 5 pasos con uchi uke en zenkutsu dachi (ZE) y ataca a la vez con el mismo brazo y pierna: kizami zuki jodan (J) y kizami mae geri chudan (C); agrega gyaku zuki chudan (C).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 5 steps with uchi uke in zenkutsu dachi (ZE) and attacks at the same time with the same arm and leg: kizami zuki jodan (J) and kizami mae geri chudan (C); adds gyaku zuki chudan (C)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "uchi-uke",
+        "kizami-zuki",
+        "kizami-mae-geri",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-10-4": {
+      "id": "kihon-examen-10-4",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 10, línea 4",
+        "en": "Exam 10 kihon, line 4"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): kamae, ataca en yoriashi con kizami zuki jodan (J), avanza con mae geri keage chudan (C) y agrega gyaku zuki chudan (C) en zenkutsu dachi (ZE), kamae (5 pasos). Gira y repite lo mismo.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): kamae, attacks in yoriashi with kizami zuki jodan (J), advances with mae geri keage chudan (C) and adds gyaku zuki chudan (C) in zenkutsu dachi (ZE), kamae (5 steps). Turns and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "kamae",
+        "kizami-zuki",
+        "mae-geri-keage",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-10-5": {
+      "id": "kihon-examen-10-5",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 10, línea 5",
+        "en": "Exam 10 kihon, line 5"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con mae geri y rengeri (6), uno chudan (C) y uno jodan (J). Gira con kizami mae geri y agrega mae geri keage y gyaku zuki chudan (C) (6 pasos).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with mae geri and rengeri (6), one chudan (C) and one jodan (J). Turns with kizami mae geri and adds mae geri keage and gyaku zuki chudan (C) (6 steps)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mae-geri",
+        "rengeri",
+        "kizami-mae-geri",
+        "mae-geri-keage",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-10-6": {
+      "id": "kihon-examen-10-6",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 10, línea 6",
+        "en": "Exam 10 kihon, line 6"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con mawashi geri y rengeri (6), uno chudan (C) y uno jodan (J). Gira con kizami mawashi geri y agrega mawashi geri y gyaku zuki chudan (C) (6 pasos).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with mawashi geri and rengeri (6), one chudan (C) and one jodan (J). Turns with kizami mawashi geri and adds mawashi geri and gyaku zuki chudan (C) (6 steps)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mawashi-geri",
+        "rengeri",
+        "kizami-mawashi-geri",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-10-7": {
+      "id": "kihon-examen-10-7",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 10, línea 7",
+        "en": "Exam 10 kihon, line 7"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde kiba dachi (KI): avanza 6 pasos cruzando (X) con yoko geri keage chudan (C), cambia de lado y repite lo mismo.",
+        "en": "Starts with gedan barai from kiba dachi (KI): advances 6 steps crossing (X) with yoko geri keage chudan (C), changes sides and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "kiba-dachi",
+        "gedan-barai",
+        "yoko-geri-keage"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-10-8": {
+      "id": "kihon-examen-10-8",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 10, línea 8",
+        "en": "Exam 10 kihon, line 8"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde kiba dachi (KI): avanza 6 pasos cruzando (X) con yoko geri kekomi chudan (C), cambia de lado y repite lo mismo. Se puede pedir rengeri (6), keage–kekomi.",
+        "en": "Starts with gedan barai from kiba dachi (KI): advances 6 steps crossing (X) with yoko geri kekomi chudan (C), changes sides and repeats. Rengeri (6), keage–kekomi may be requested."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "kiba-dachi",
+        "gedan-barai",
+        "yoko-geri-kekomi",
+        "rengeri",
+        "yoko-geri-keage"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-10-9": {
+      "id": "kihon-examen-10-9",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 10, línea 9",
+        "en": "Exam 10 kihon, line 9"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con kizami yoko geri kekomi chudan (C), mawashi geri chudan (C) y gyaku zuki chudan (C). Gira, repite gedan barai desde zenkutsu dachi (ZE) y avanza 6 pasos con kizami mawashi geri chudan (C), yoko geri kekomi chudan (C) y gyaku zuki chudan (C).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with kizami yoko geri kekomi chudan (C), mawashi geri chudan (C) and gyaku zuki chudan (C). Turns, repeats gedan barai from zenkutsu dachi (ZE) and advances 6 steps with kizami mawashi geri chudan (C), yoko geri kekomi chudan (C) and gyaku zuki chudan (C)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "kizami-yoko-geri-kekomi",
+        "mawashi-geri",
+        "gyaku-zuki",
+        "kizami-mawashi-geri",
+        "yoko-geri-kekomi"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-10-10": {
+      "id": "kihon-examen-10-10",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 10, línea 10",
+        "en": "Exam 10 kihon, line 10"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 6 pasos con kizami yoko geri kekomi chudan (C), kizami mawashi geri chudan (C) y avanza en zenkutsu dachi (ZE) con oi zuki jodan (J). Gira y repite con kizami mawashi geri chudan (C), kizami yoko geri kekomi chudan (C) y avanza en zenkutsu dachi (ZE) con oi zuki jodan (J).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 6 steps with kizami yoko geri kekomi chudan (C), kizami mawashi geri chudan (C) and advances in zenkutsu dachi (ZE) with oi zuki jodan (J). Turns and repeats with kizami mawashi geri chudan (C), kizami yoko geri kekomi chudan (C) and advances in zenkutsu dachi (ZE) with oi zuki jodan (J)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "kizami-yoko-geri-kekomi",
+        "kizami-mawashi-geri",
+        "oi-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-10-11": {
+      "id": "kihon-examen-10-11",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 10, línea 11",
+        "en": "Exam 10 kihon, line 11"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): en el puesto, al frente mae geri keage chudan (C), al lado yoko geri keage chudan (C) y yoko geri kekomi chudan (C), al frente mawashi geri chudan (C) y atrás ushiro geri chudan (C). Las patadas se hacen sin bajar la pierna al piso. Tres series completas por izquierda y derecha.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): in place, mae geri keage chudan (C) to the front, yoko geri keage chudan (C) and yoko geri kekomi chudan (C) to the side, mawashi geri chudan (C) to the front and ushiro geri chudan (C) to the back. The kicks are done without putting the leg down. Three complete series on the left and the right."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "mae-geri-keage",
+        "yoko-geri-keage",
+        "yoko-geri-kekomi",
+        "mawashi-geri",
+        "ushiro-geri"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-10-12": {
+      "id": "kihon-examen-10-12",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 10, línea 12",
+        "en": "Exam 10 kihon, line 12"
+      },
+      "description": {
+        "es": "Ejercicio básico complementario, shi hon zuki: en zenkutsu dachi (ZE), gyaku zuki chudan (C) 4 x 2 girando 360 grados. Tres series completas por izquierda y derecha.",
+        "en": "Complementary basic exercise, shi hon zuki: in zenkutsu dachi (ZE), gyaku zuki chudan (C) 4 x 2 turning 360 degrees. Three complete series on the left and the right."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-10-13": {
+      "id": "kihon-examen-10-13",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 10, línea 13",
+        "en": "Exam 10 kihon, line 13"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): retrocede con age uke y agrega kizami mae geri, avanza con mawashi geri chudan (C), cae en tate uraken y avanza 5 pasos con oi zuki chudan (C).",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): retreats with age uke and adds kizami mae geri, advances with mawashi geri chudan (C), lands with tate uraken and advances 5 steps with oi zuki chudan (C)."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "age-uke",
+        "kizami-mae-geri",
+        "mawashi-geri",
+        "tate-uraken",
+        "oi-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-10-14": {
+      "id": "kihon-examen-10-14",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 10, línea 14",
+        "en": "Exam 10 kihon, line 14"
+      },
+      "description": {
+        "es": "Sale en gedan barai desde zenkutsu dachi (ZE): avanza 4 pasos con rengeri (4), mae geri keage chudan (C), yoko geri keage chudan (C), mawashi geri chudan (C) y ushiro geri chudan (C), y agrega gyaku zuki chudan (C) en zenkutsu dachi (ZE). Gira y repite lo mismo.",
+        "en": "Starts with gedan barai from zenkutsu dachi (ZE): advances 4 steps with rengeri (4), mae geri keage chudan (C), yoko geri keage chudan (C), mawashi geri chudan (C) and ushiro geri chudan (C), and adds gyaku zuki chudan (C) in zenkutsu dachi (ZE). Turns and repeats."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gedan-barai",
+        "rengeri",
+        "mae-geri-keage",
+        "yoko-geri-keage",
+        "mawashi-geri",
+        "ushiro-geri",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
+      ]
+    },
+    "kihon-examen-10-15": {
+      "id": "kihon-examen-10-15",
+      "kind": "kihon",
+      "japaneseName": "Kihon",
+      "name": {
+        "es": "Kihon del examen 10, línea 15",
+        "en": "Exam 10 kihon, line 15"
+      },
+      "description": {
+        "es": "Prueba de control: en zenkutsu dachi (ZE), el examinado hace gyaku zuki al blanco que sostiene el examinador, quien lo mueve en distintas direcciones. Se hace a la máxima velocidad, lo más cerca posible del blanco y sin tocarlo.",
+        "en": "Control test: in zenkutsu dachi (ZE), the examinee does gyaku zuki to the target held by the examiner, who moves it in different directions. It is done at maximum speed, as close to the target as possible without touching it."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "Solo estudio: la app todavía no evalúa este elemento con la cámara.",
+          "en": "Study only: the app does not evaluate this element with the camera yet."
+        }
+      ],
+      "components": [
+        "zenkutsu-dachi",
+        "gyaku-zuki"
+      ],
+      "sources": [
+        "Liga Distrital de Karate Do de Bogotá — Guía de exámenes para cambio de grado, estilo Shotokan (2012–2014)"
       ]
     }
   }

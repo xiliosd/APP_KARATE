@@ -396,13 +396,17 @@ void main() {
     expect(program.version, '0.1.0');
     expect(program.author, isNotEmpty);
     expect(program.sources, isNotEmpty);
-    // Task 7 replaces this placeholder with the real exam grades.
-    expect(program.grades.map((grade) => grade.id), ['temporal']);
+    expect(program.grades, isNotEmpty);
   });
 
   test('catalog has every dachi with its evaluation mode', () {
     final evaluable = [for (final item in _cases) item.id];
-    expect(program.catalog.keys, unorderedEquals([...evaluable, 'kosa-dachi']));
+    // The catalog also holds the study-only kata, kihon, techniques and kumite
+    // of the exams; the dachi among them are the nine evaluable ones plus kosa.
+    final dachiIds = program.catalog.values
+        .where((element) => element.kind == ElementKind.dachi)
+        .map((element) => element.id);
+    expect(dachiIds, unorderedEquals([...evaluable, 'kosa-dachi']));
     for (final id in evaluable) {
       final element = program.catalog[id]!;
       expect(element.kind, ElementKind.dachi, reason: id);
