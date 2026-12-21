@@ -1,16 +1,34 @@
 import 'package:flutter/widgets.dart';
 
 import 'data/pose/pose_camera.dart';
+import 'data/program/program_repository.dart';
+import 'data/progress/progress_repository.dart';
 import 'data/recording/recording_repository.dart';
+import 'data/settings/settings_repository.dart';
+import 'data/voice/voice_service.dart';
+import 'domain/evaluation/posture_evaluator.dart';
 
 /// Services the screens need; built once in `main` and replaced with fakes
 /// in widget tests.
 class AppDependencies {
-  AppDependencies({required this.createPoseCamera, required this.recordings});
+  AppDependencies({
+    required this.createPoseCamera,
+    required this.recordings,
+    required this.programRepository,
+    required this.progressRepository,
+    required this.settingsRepository,
+    required this.voiceService,
+    this.evaluator = const PostureEvaluator(),
+  });
 
   /// Each screen that shows the camera owns its own instance.
   final PoseCamera Function() createPoseCamera;
   final RecordingRepository recordings;
+  final ProgramRepository programRepository;
+  final ProgressRepository progressRepository;
+  final SettingsRepository settingsRepository;
+  final VoiceService voiceService;
+  final PostureEvaluator evaluator;
 }
 
 /// Makes [AppDependencies] available to the widget tree.

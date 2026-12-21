@@ -2,9 +2,12 @@ import 'localized_text.dart';
 
 /// Thrown when the program JSON has a missing or mistyped field.
 class ProgramFormatException implements Exception {
-  const ProgramFormatException(this.message);
+  const ProgramFormatException(this.message, {this.errors = const []});
 
   final String message;
+
+  /// Every consistency problem found when validating a whole program.
+  final List<String> errors;
 
   @override
   String toString() => 'ProgramFormatException: $message';

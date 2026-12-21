@@ -10,6 +10,7 @@ import 'package:app_karate/presentation/screens/recording_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../support/fake_data_services.dart';
 import '../../support/fake_pose_camera.dart';
 import '../../support/synthetic_pose.dart';
 
@@ -31,6 +32,10 @@ void main() {
       dependencies: AppDependencies(
         createPoseCamera: () => camera,
         recordings: repository,
+        programRepository: FakeProgramRepository(),
+        progressRepository: FakeProgressRepository(),
+        settingsRepository: FakeSettingsRepository(),
+        voiceService: FakeVoiceService(),
       ),
       child: child,
     );
