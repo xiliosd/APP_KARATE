@@ -26,6 +26,9 @@ class FakePoseCamera implements PoseCamera {
 
   int captureCount = 0;
 
+  /// When set, [dispose] throws it without releasing anything.
+  Object? disposeError;
+
   /// Called when [captureCurrentJpeg] is requested, before it answers.
   void Function()? onCapture;
 
@@ -52,6 +55,10 @@ class FakePoseCamera implements PoseCamera {
 
   @override
   Future<void> dispose() async {
+    final failure = disposeError;
+    if (failure != null) {
+      throw failure;
+    }
     if (isDisposed) {
       return;
     }

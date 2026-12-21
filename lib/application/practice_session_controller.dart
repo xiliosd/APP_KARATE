@@ -283,10 +283,21 @@ class PracticeSessionController extends ChangeNotifier {
     // Not awaited: a broadcast subscription's cancel completes in the root
     // zone, and nothing below depends on it.
     unawaited(subscription?.cancel());
-    if (stopVoice && _settings.voiceEnabled) {
-      await _voice.stop();
+    // Last-resort cleanup: the camera is released whatever the voice does,
+    // and no error escapes (callers include dispose and the failure path).
+    try {
+      if (stopVoice && _settings.voiceEnabled) {
+        await _voice.stop();
+      }
+    } on Object {
+      // Silence is not worth keeping the camera on.
+    } finally {
+      try {
+        await _camera.dispose();
+      } on Object {
+        // Nothing more can be done; the session is already finished.
+      }
     }
-    await _camera.dispose();
   }
 
   void _onFrame(PoseFrame frame) {

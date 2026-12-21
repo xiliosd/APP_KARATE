@@ -125,6 +125,7 @@ class _Harness {
     PracticeVoiceTexts? texts,
     InMemoryProgressRepository? progress,
     Duration savePhotoDelay = Duration.zero,
+    Object? discardError,
   }) : progress = progress ?? InMemoryProgressRepository() {
     controller = PracticeSessionController(
       camera: camera,
@@ -142,7 +143,12 @@ class _Harness {
         savedPhotos.add(jpeg);
         return 'photos/temp-$number.jpg';
       },
-      discardPhoto: (path) async => discarded.add(path),
+      discardPhoto: (path) async {
+        discarded.add(path);
+        if (discardError != null) {
+          throw discardError;
+        }
+      },
       clock: () => _performedAt,
     )..addListener(_recordPhase);
     camera.jpeg = _jpeg;
@@ -759,6 +765,54 @@ void main() {
       expect(harness.camera.isDisposed, isTrue);
       async.elapse(const Duration(seconds: 10));
       expect(harness.progress.saved, isEmpty);
+    });
+  });
+
+  test('a failing voice engine still finishes and frees the camera', () {
+    fakeAsync((async) {
+      final harness = _Harness(async)..start();
+      harness.voice.error = StateError('engine gone');
+
+      harness.place();
+
+      expect(harness.controller.phase, PracticePhase.finished);
+      expect(harness.controller.failure, isStateError);
+      expect(harness.voice.stopCount, 1);
+      expect(harness.camera.isRunning, isFalse);
+      expect(harness.camera.isDisposed, isTrue);
+    });
+  });
+
+  test('a camera that fails to dispose does not break cancel or dispose', () {
+    fakeAsync((async) {
+      final harness = _Harness(async)..start();
+      harness.camera.disposeError = StateError('dispose failed');
+      harness.voice.error = StateError('engine gone');
+
+      Object? error;
+      harness.controller.cancel().catchError((Object e) => error = e);
+      async.flushMicrotasks();
+
+      expect(error, isNull);
+      expect(harness.controller.phase, PracticePhase.finished);
+
+      final other = _Harness(async)..start();
+      other.camera.disposeError = StateError('dispose failed');
+      other.controller.dispose();
+      async.flushMicrotasks();
+    });
+  });
+
+  test('a failing discardPhoto does not stop the session', () {
+    fakeAsync((async) {
+      final harness = _Harness(async, discardError: StateError('busy file'))
+        ..start()
+        ..place()
+        ..countdownAndHold(_defaultSide);
+
+      expect(harness.progress.saved, hasLength(1));
+      expect(harness.controller.phase, PracticePhase.review);
+      expect(harness.controller.failure, isNull);
     });
   });
 

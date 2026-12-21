@@ -6,6 +6,10 @@ class FakeVoiceService implements VoiceService {
   final List<String> languageCodes = [];
   int stopCount = 0;
 
+  /// When set, [speak] and [stop] throw it (after recording the call),
+  /// like a broken engine that slipped past the real service's guards.
+  Object? error;
+
   /// Every call to [speak] or [stop], in order.
   int get callCount => spoken.length + stopCount;
 
@@ -13,10 +17,18 @@ class FakeVoiceService implements VoiceService {
   Future<void> speak(String text, {required String languageCode}) async {
     spoken.add(text);
     languageCodes.add(languageCode);
+    final failure = error;
+    if (failure != null) {
+      throw failure;
+    }
   }
 
   @override
   Future<void> stop() async {
     stopCount++;
+    final failure = error;
+    if (failure != null) {
+      throw failure;
+    }
   }
 }
