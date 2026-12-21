@@ -1,0 +1,1233 @@
+{
+  "id": "liga-bogota",
+  "name": {
+    "es": "Programa de exámenes de la Liga de Karate de Bogotá",
+    "en": "Bogotá Karate League exam program"
+  },
+  "version": "0.1.0",
+  "author": "APP_KARATE, a partir del programa de la Liga de Karate de Bogotá",
+  "defaultLanguage": "es",
+  "sources": [
+    "GKata: guía Karate-Do módulo Kata (Coldeportes / FCK, 2008)",
+    "Karate: Karate Shotokán – Técnica (autor no indicado)",
+    "Camino: El camino invisible. Apuntes sobre Karate Do (M. Arosemena R.)",
+    "Guía de exámenes LKB (Liga de Karate de Bogotá)",
+    "Valores numéricos estimados, por validar con grabaciones: docs/referencias/criterios-dachi.md"
+  ],
+  "grades": [
+    {
+      "id": "temporal",
+      "order": 0,
+      "name": {
+        "es": "Temporal: se reemplaza por los grados reales",
+        "en": "Temporary: replaced by the real grades"
+      },
+      "beltColor": "#FFFFFF",
+      "requirements": [
+        {
+          "elementId": "zenkutsu-dachi"
+        },
+        {
+          "elementId": "kiba-dachi"
+        },
+        {
+          "elementId": "kokutsu-dachi"
+        }
+      ]
+    }
+  ],
+  "catalog": {
+    "zenkutsu-dachi": {
+      "id": "zenkutsu-dachi",
+      "kind": "dachi",
+      "japaneseName": "Zenkutsu-dachi",
+      "name": {
+        "es": "Posición adelantada",
+        "en": "Front stance"
+      },
+      "description": {
+        "es": "Posición larga y baja hacia adelante: rodilla delantera flexionada, pierna de atrás extendida con el talón apoyado y el tronco erguido. El peso va más sobre la pierna delantera.",
+        "en": "Long, low forward stance: front knee bent, back leg straight with the heel down and the trunk upright. Most of the weight rests on the front leg."
+      },
+      "cameraView": "side",
+      "evaluation": "criteria",
+      "criteria": [
+        {
+          "id": "front-knee",
+          "metric": {
+            "type": "jointAngle",
+            "a": "front.hip",
+            "vertex": "front.knee",
+            "c": "front.ankle"
+          },
+          "target": 95,
+          "tolerance": 10,
+          "weight": 3,
+          "label": {
+            "es": "Flexión de la rodilla delantera",
+            "en": "Front knee bend"
+          },
+          "correctionWhenLow": {
+            "es": "No flexiones tanto la rodilla delantera: que no pase la punta del pie.",
+            "en": "Bend your front knee a little less: keep it behind your toes."
+          },
+          "correctionWhenHigh": {
+            "es": "Flexiona más la rodilla delantera y baja la cadera.",
+            "en": "Bend your front knee more and lower your hips."
+          }
+        },
+        {
+          "id": "back-knee",
+          "metric": {
+            "type": "jointAngle",
+            "a": "back.hip",
+            "vertex": "back.knee",
+            "c": "back.ankle"
+          },
+          "target": 175,
+          "tolerance": 8,
+          "weight": 3,
+          "label": {
+            "es": "Pierna de atrás extendida",
+            "en": "Straight back leg"
+          },
+          "correctionWhenLow": {
+            "es": "Estira por completo la pierna de atrás.",
+            "en": "Straighten your back leg fully."
+          },
+          "correctionWhenHigh": {
+            "es": "Mantén la pierna de atrás extendida, sin forzar la rodilla.",
+            "en": "Keep your back leg straight without forcing the knee."
+          }
+        },
+        {
+          "id": "length",
+          "metric": {
+            "type": "normalizedOffset",
+            "a": "front.ankle",
+            "b": "back.ankle",
+            "axis": "horizontal",
+            "referenceFrom": "mid.shoulder",
+            "referenceTo": "mid.hip"
+          },
+          "target": 1.56,
+          "tolerance": 0.25,
+          "weight": 2,
+          "label": {
+            "es": "Largo de la posición",
+            "en": "Stance length"
+          },
+          "correctionWhenLow": {
+            "es": "Alarga la posición: lleva el pie delantero más lejos.",
+            "en": "Lengthen your stance: step your front foot further out."
+          },
+          "correctionWhenHigh": {
+            "es": "Acorta un poco la posición.",
+            "en": "Shorten your stance a little."
+          }
+        },
+        {
+          "id": "trunk",
+          "metric": {
+            "type": "segmentTilt",
+            "from": "mid.hip",
+            "to": "mid.shoulder"
+          },
+          "target": 0,
+          "tolerance": 10,
+          "weight": 2,
+          "label": {
+            "es": "Tronco vertical",
+            "en": "Upright trunk"
+          },
+          "correctionWhenLow": {
+            "es": "No te inclines hacia atrás: mantén el tronco vertical.",
+            "en": "Don't lean back: keep your trunk upright."
+          },
+          "correctionWhenHigh": {
+            "es": "No te inclines hacia adelante: mantén el tronco vertical.",
+            "en": "Don't lean forward: keep your trunk upright."
+          }
+        }
+      ],
+      "notChecked": [
+        {
+          "es": "El reparto del peso (70 % adelante, 30 % atrás).",
+          "en": "The weight distribution (70 % front, 30 % back)."
+        },
+        {
+          "es": "La separación lateral de los pies (al ancho de la cadera): no se ve de perfil.",
+          "en": "The side-to-side gap between the feet (hip width): not visible in profile."
+        },
+        {
+          "es": "El pie de atrás girado unos 60° hacia adentro y con el talón apoyado.",
+          "en": "The back foot turned about 60° inward with the heel down."
+        },
+        {
+          "es": "Que la rodilla delantera no pase la punta del pie: solo se revisa a través de la flexión de la rodilla.",
+          "en": "That the front knee stays behind the toes: only checked through the knee bend."
+        },
+        {
+          "es": "El giro de la cadera (de frente o de lado según la técnica).",
+          "en": "The hip rotation (square or half-facing, depending on the technique)."
+        }
+      ],
+      "sources": [
+        "GKata p. 15–17, 22",
+        "Karate p. 4, 15",
+        "Camino p. 6, 11",
+        "Valores numéricos estimados, por validar con grabaciones: docs/referencias/criterios-dachi.md"
+      ]
+    },
+    "kiba-dachi": {
+      "id": "kiba-dachi",
+      "kind": "dachi",
+      "japaneseName": "Kiba-dachi",
+      "name": {
+        "es": "Posición del jinete",
+        "en": "Horse-riding stance"
+      },
+      "description": {
+        "es": "Posición ancha con los pies paralelos, las rodillas flexionadas y empujadas hacia afuera y el peso repartido por igual entre las dos piernas; tronco recto.",
+        "en": "Wide stance with parallel feet, knees bent and pushed outward and the weight shared equally by both legs; trunk upright."
+      },
+      "cameraView": "front",
+      "evaluation": "criteria",
+      "criteria": [
+        {
+          "id": "knee-bend",
+          "metric": {
+            "type": "jointAngle",
+            "a": "each.hip",
+            "vertex": "each.knee",
+            "c": "each.ankle"
+          },
+          "target": 130,
+          "tolerance": 15,
+          "weight": 3,
+          "label": {
+            "es": "Flexión de las rodillas",
+            "en": "Knee bend"
+          },
+          "correctionWhenLow": {
+            "es": "No flexiones tanto las rodillas: sube un poco la cadera.",
+            "en": "Bend your knees a little less: raise your hips slightly."
+          },
+          "correctionWhenHigh": {
+            "es": "Flexiona más las rodillas, empujándolas hacia afuera, y baja la cadera.",
+            "en": "Bend your knees more, pushing them outward, and lower your hips."
+          }
+        },
+        {
+          "id": "feet-width",
+          "metric": {
+            "type": "jointAngle",
+            "a": "left.ankle",
+            "vertex": "mid.hip",
+            "c": "right.ankle"
+          },
+          "target": 56,
+          "tolerance": 10,
+          "weight": 2,
+          "label": {
+            "es": "Separación de los pies",
+            "en": "Feet width"
+          },
+          "correctionWhenLow": {
+            "es": "Separa más los pies (unos dos anchos de hombros).",
+            "en": "Open your feet wider (about two shoulder widths)."
+          },
+          "correctionWhenHigh": {
+            "es": "Junta un poco los pies.",
+            "en": "Bring your feet a little closer."
+          }
+        },
+        {
+          "id": "centered",
+          "metric": {
+            "type": "normalizedOffset",
+            "a": "mid.hip",
+            "b": "mid.ankle",
+            "axis": "horizontal",
+            "referenceFrom": "left.shoulder",
+            "referenceTo": "right.shoulder"
+          },
+          "target": 0,
+          "tolerance": 0.15,
+          "weight": 1,
+          "label": {
+            "es": "Cadera centrada entre los pies",
+            "en": "Hips centred between the feet"
+          },
+          "correctionWhenLow": {
+            "es": "Centra la cadera entre los pies para repartir el peso por igual.",
+            "en": "Centre your hips between your feet to share the weight equally."
+          },
+          "correctionWhenHigh": {
+            "es": "Centra la cadera entre los pies para repartir el peso por igual.",
+            "en": "Centre your hips between your feet to share the weight equally."
+          }
+        },
+        {
+          "id": "trunk",
+          "metric": {
+            "type": "segmentTilt",
+            "from": "mid.hip",
+            "to": "mid.shoulder"
+          },
+          "target": 0,
+          "tolerance": 10,
+          "weight": 2,
+          "label": {
+            "es": "Tronco vertical",
+            "en": "Upright trunk"
+          },
+          "correctionWhenLow": {
+            "es": "No inclines el tronco hacia un lado: mantenlo vertical.",
+            "en": "Don't lean your trunk to one side: keep it upright."
+          },
+          "correctionWhenHigh": {
+            "es": "No inclines el tronco hacia un lado: mantenlo vertical.",
+            "en": "Don't lean your trunk to one side: keep it upright."
+          }
+        }
+      ],
+      "notChecked": [
+        {
+          "es": "Que los pies estén paralelos con las puntas al frente.",
+          "en": "That the feet are parallel with the toes pointing forward."
+        },
+        {
+          "es": "Hacia dónde empujan las rodillas (afuera); solo se mide cuánto se flexionan.",
+          "en": "Where the knees push (outward); only how much they bend is measured."
+        },
+        {
+          "es": "La cadera conectada hacia adelante y el abdomen contraído.",
+          "en": "The hips tucked forward and the abdomen tight."
+        },
+        {
+          "es": "La altura de la cadera respecto a la longitud de la pierna.",
+          "en": "The hip height relative to leg length."
+        }
+      ],
+      "sources": [
+        "GKata p. 21",
+        "Karate p. 3",
+        "Camino p. 6, 11, 28",
+        "Valores numéricos estimados, por validar con grabaciones: docs/referencias/criterios-dachi.md"
+      ]
+    },
+    "kokutsu-dachi": {
+      "id": "kokutsu-dachi",
+      "kind": "dachi",
+      "japaneseName": "Kokutsu-dachi",
+      "name": {
+        "es": "Posición atrasada",
+        "en": "Back stance"
+      },
+      "description": {
+        "es": "Posición defensiva con la mayor parte del peso sobre la pierna de atrás: rodilla trasera muy flexionada, pierna delantera ligeramente flexionada, cadera baja y atrás, tronco erguido.",
+        "en": "Defensive stance with most of the weight on the back leg: back knee deeply bent, front leg slightly bent, hips low and back, trunk upright."
+      },
+      "cameraView": "side",
+      "evaluation": "criteria",
+      "criteria": [
+        {
+          "id": "back-knee",
+          "metric": {
+            "type": "jointAngle",
+            "a": "back.hip",
+            "vertex": "back.knee",
+            "c": "back.ankle"
+          },
+          "target": 110,
+          "tolerance": 12,
+          "weight": 3,
+          "label": {
+            "es": "Flexión de la rodilla de atrás",
+            "en": "Back knee bend"
+          },
+          "correctionWhenLow": {
+            "es": "No flexiones tanto la rodilla de atrás.",
+            "en": "Bend your back knee a little less."
+          },
+          "correctionWhenHigh": {
+            "es": "Flexiona más la rodilla de atrás y baja la cadera sobre ella.",
+            "en": "Bend your back knee more and lower your hips over it."
+          }
+        },
+        {
+          "id": "front-knee",
+          "metric": {
+            "type": "jointAngle",
+            "a": "front.hip",
+            "vertex": "front.knee",
+            "c": "front.ankle"
+          },
+          "target": 155,
+          "tolerance": 12,
+          "weight": 2,
+          "label": {
+            "es": "Flexión de la rodilla delantera",
+            "en": "Front knee bend"
+          },
+          "correctionWhenLow": {
+            "es": "Estira un poco la pierna delantera: solo va ligeramente flexionada.",
+            "en": "Straighten your front leg a little: it is only slightly bent."
+          },
+          "correctionWhenHigh": {
+            "es": "Flexiona ligeramente la rodilla delantera, sin bloquearla.",
+            "en": "Bend your front knee slightly, without locking it."
+          }
+        },
+        {
+          "id": "length",
+          "metric": {
+            "type": "normalizedOffset",
+            "a": "front.ankle",
+            "b": "back.ankle",
+            "axis": "horizontal",
+            "referenceFrom": "mid.shoulder",
+            "referenceTo": "mid.hip"
+          },
+          "target": 1.4,
+          "tolerance": 0.25,
+          "weight": 2,
+          "label": {
+            "es": "Largo de la posición",
+            "en": "Stance length"
+          },
+          "correctionWhenLow": {
+            "es": "Alarga la posición: lleva el pie delantero más lejos.",
+            "en": "Lengthen your stance: step your front foot further out."
+          },
+          "correctionWhenHigh": {
+            "es": "Acorta un poco la posición.",
+            "en": "Shorten your stance a little."
+          }
+        },
+        {
+          "id": "hips",
+          "metric": {
+            "type": "normalizedOffset",
+            "a": "mid.hip",
+            "b": "back.ankle",
+            "axis": "horizontal",
+            "referenceFrom": "back.ankle",
+            "referenceTo": "front.ankle"
+          },
+          "target": 0.27,
+          "tolerance": 0.1,
+          "weight": 1,
+          "label": {
+            "es": "Cadera sobre la pierna de atrás",
+            "en": "Hips over the back leg"
+          },
+          "correctionWhenLow": {
+            "es": "Adelanta un poco la cadera.",
+            "en": "Move your hips slightly forward."
+          },
+          "correctionWhenHigh": {
+            "es": "Lleva la cadera y el peso hacia la pierna de atrás.",
+            "en": "Shift your hips and weight toward your back leg."
+          }
+        },
+        {
+          "id": "trunk",
+          "metric": {
+            "type": "segmentTilt",
+            "from": "mid.hip",
+            "to": "mid.shoulder"
+          },
+          "target": 0,
+          "tolerance": 10,
+          "weight": 2,
+          "label": {
+            "es": "Tronco vertical",
+            "en": "Upright trunk"
+          },
+          "correctionWhenLow": {
+            "es": "No te inclines hacia atrás: mantén el tronco vertical.",
+            "en": "Don't lean back: keep your trunk upright."
+          },
+          "correctionWhenHigh": {
+            "es": "No te inclines hacia adelante: mantén el tronco vertical.",
+            "en": "Don't lean forward: keep your trunk upright."
+          }
+        }
+      ],
+      "notChecked": [
+        {
+          "es": "El reparto real del peso (solo se estima por la posición de la cadera).",
+          "en": "The actual weight distribution (only estimated from the hip position)."
+        },
+        {
+          "es": "Los talones en la misma línea.",
+          "en": "The heels on the same line."
+        },
+        {
+          "es": "El pie de atrás perpendicular y la rodilla de atrás abierta hacia el costado.",
+          "en": "The back foot perpendicular and the back knee opened to the side."
+        },
+        {
+          "es": "La cadera a 45° (de lado).",
+          "en": "The hips at 45° (half-facing)."
+        },
+        {
+          "es": "El pie delantero apoyado en talón y punta.",
+          "en": "The front foot resting on heel and toes."
+        }
+      ],
+      "sources": [
+        "GKata p. 18–20, 32",
+        "Karate p. 4",
+        "Camino p. 6, 11, 20",
+        "Valores numéricos estimados, por validar con grabaciones: docs/referencias/criterios-dachi.md"
+      ]
+    },
+    "fudo-dachi": {
+      "id": "fudo-dachi",
+      "kind": "dachi",
+      "japaneseName": "Fudo-dachi",
+      "name": {
+        "es": "Posición inamovible",
+        "en": "Rooted stance"
+      },
+      "description": {
+        "es": "Posición intermedia entre zenkutsu y kiba (también llamada sochin): las dos rodillas flexionadas, el peso repartido entre las dos piernas y el tronco erguido.",
+        "en": "Stance halfway between zenkutsu and kiba (also called sochin): both knees bent, the weight shared by both legs and the trunk upright."
+      },
+      "cameraView": "side",
+      "evaluation": "criteria",
+      "criteria": [
+        {
+          "id": "front-knee",
+          "metric": {
+            "type": "jointAngle",
+            "a": "front.hip",
+            "vertex": "front.knee",
+            "c": "front.ankle"
+          },
+          "target": 115,
+          "tolerance": 12,
+          "weight": 2,
+          "label": {
+            "es": "Flexión de la rodilla delantera",
+            "en": "Front knee bend"
+          },
+          "correctionWhenLow": {
+            "es": "No flexiones tanto la rodilla delantera.",
+            "en": "Bend your front knee a little less."
+          },
+          "correctionWhenHigh": {
+            "es": "Flexiona más la rodilla delantera.",
+            "en": "Bend your front knee more."
+          }
+        },
+        {
+          "id": "back-knee",
+          "metric": {
+            "type": "jointAngle",
+            "a": "back.hip",
+            "vertex": "back.knee",
+            "c": "back.ankle"
+          },
+          "target": 120,
+          "tolerance": 12,
+          "weight": 3,
+          "label": {
+            "es": "Flexión de la rodilla de atrás",
+            "en": "Back knee bend"
+          },
+          "correctionWhenLow": {
+            "es": "No flexiones tanto la rodilla de atrás.",
+            "en": "Bend your back knee a little less."
+          },
+          "correctionWhenHigh": {
+            "es": "Flexiona la rodilla de atrás: en fudo las dos piernas van flexionadas.",
+            "en": "Bend your back knee: in fudo both legs are bent."
+          }
+        },
+        {
+          "id": "length",
+          "metric": {
+            "type": "normalizedOffset",
+            "a": "front.ankle",
+            "b": "back.ankle",
+            "axis": "horizontal",
+            "referenceFrom": "mid.shoulder",
+            "referenceTo": "mid.hip"
+          },
+          "target": 1.48,
+          "tolerance": 0.25,
+          "weight": 2,
+          "label": {
+            "es": "Largo de la posición",
+            "en": "Stance length"
+          },
+          "correctionWhenLow": {
+            "es": "Alarga la posición: lleva el pie delantero más lejos.",
+            "en": "Lengthen your stance: step your front foot further out."
+          },
+          "correctionWhenHigh": {
+            "es": "Acorta un poco la posición.",
+            "en": "Shorten your stance a little."
+          }
+        },
+        {
+          "id": "hips",
+          "metric": {
+            "type": "normalizedOffset",
+            "a": "mid.hip",
+            "b": "back.ankle",
+            "axis": "horizontal",
+            "referenceFrom": "back.ankle",
+            "referenceTo": "front.ankle"
+          },
+          "target": 0.5,
+          "tolerance": 0.1,
+          "weight": 1,
+          "label": {
+            "es": "Cadera centrada entre los pies",
+            "en": "Hips centred between the feet"
+          },
+          "correctionWhenLow": {
+            "es": "Adelanta un poco la cadera para repartir el peso.",
+            "en": "Move your hips slightly forward to share the weight."
+          },
+          "correctionWhenHigh": {
+            "es": "Lleva un poco la cadera hacia atrás para repartir el peso.",
+            "en": "Move your hips slightly back to share the weight."
+          }
+        },
+        {
+          "id": "trunk",
+          "metric": {
+            "type": "segmentTilt",
+            "from": "mid.hip",
+            "to": "mid.shoulder"
+          },
+          "target": 0,
+          "tolerance": 10,
+          "weight": 1,
+          "label": {
+            "es": "Tronco vertical",
+            "en": "Upright trunk"
+          },
+          "correctionWhenLow": {
+            "es": "No te inclines hacia atrás: mantén el tronco vertical.",
+            "en": "Don't lean back: keep your trunk upright."
+          },
+          "correctionWhenHigh": {
+            "es": "No te inclines hacia adelante: mantén el tronco vertical.",
+            "en": "Don't lean forward: keep your trunk upright."
+          }
+        }
+      ],
+      "notChecked": [
+        {
+          "es": "El reparto real del peso (50 % / 50 %).",
+          "en": "The actual weight distribution (50 % / 50 %)."
+        },
+        {
+          "es": "La posición en diagonal de pies y cadera: si la cadera gira mucho, la cámara deja de ver un perfil y la medida no se hace.",
+          "en": "The diagonal placement of feet and hips: if the hips turn a lot, the camera no longer sees a profile and the stance is not measured."
+        },
+        {
+          "es": "Hacia dónde empujan las rodillas.",
+          "en": "Where the knees push."
+        },
+        {
+          "es": "El giro del pie delantero hacia adentro.",
+          "en": "The inward turn of the front foot."
+        }
+      ],
+      "sources": [
+        "Karate p. 4",
+        "Camino p. 6, 11",
+        "Valores numéricos estimados, por validar con grabaciones: docs/referencias/criterios-dachi.md"
+      ]
+    },
+    "neko-ashi-dachi": {
+      "id": "neko-ashi-dachi",
+      "kind": "dachi",
+      "japaneseName": "Neko-ashi-dachi",
+      "name": {
+        "es": "Posición del gato",
+        "en": "Cat stance"
+      },
+      "description": {
+        "es": "Posición corta con casi todo el peso sobre la pierna de atrás, muy flexionada; el pie delantero toca el suelo solo con la parte de adelante.",
+        "en": "Short stance with almost all the weight on the deeply bent back leg; the front foot touches the floor only with the ball of the foot."
+      },
+      "cameraView": "side",
+      "evaluation": "criteria",
+      "criteria": [
+        {
+          "id": "back-knee",
+          "metric": {
+            "type": "jointAngle",
+            "a": "back.hip",
+            "vertex": "back.knee",
+            "c": "back.ankle"
+          },
+          "target": 105,
+          "tolerance": 12,
+          "weight": 3,
+          "label": {
+            "es": "Flexión de la rodilla de atrás",
+            "en": "Back knee bend"
+          },
+          "correctionWhenLow": {
+            "es": "No flexiones tanto la rodilla de atrás.",
+            "en": "Bend your back knee a little less."
+          },
+          "correctionWhenHigh": {
+            "es": "Flexiona más la rodilla de atrás y baja la cadera sobre ella.",
+            "en": "Bend your back knee more and lower your hips over it."
+          }
+        },
+        {
+          "id": "length",
+          "metric": {
+            "type": "normalizedOffset",
+            "a": "front.ankle",
+            "b": "back.ankle",
+            "axis": "horizontal",
+            "referenceFrom": "mid.shoulder",
+            "referenceTo": "mid.hip"
+          },
+          "target": 0.62,
+          "tolerance": 0.2,
+          "weight": 2,
+          "label": {
+            "es": "Largo de la posición",
+            "en": "Stance length"
+          },
+          "correctionWhenLow": {
+            "es": "Alarga la posición: lleva el pie delantero más lejos.",
+            "en": "Lengthen your stance: step your front foot further out."
+          },
+          "correctionWhenHigh": {
+            "es": "Acorta un poco la posición.",
+            "en": "Shorten your stance a little."
+          }
+        },
+        {
+          "id": "hips",
+          "metric": {
+            "type": "normalizedOffset",
+            "a": "mid.hip",
+            "b": "back.ankle",
+            "axis": "horizontal",
+            "referenceFrom": "mid.shoulder",
+            "referenceTo": "mid.hip"
+          },
+          "target": 0,
+          "tolerance": 0.2,
+          "weight": 2,
+          "label": {
+            "es": "Cadera sobre el pie de atrás",
+            "en": "Hips over the back foot"
+          },
+          "correctionWhenLow": {
+            "es": "Adelanta un poco la cadera: debe quedar sobre el pie de atrás.",
+            "en": "Move your hips slightly forward: they belong over your back foot."
+          },
+          "correctionWhenHigh": {
+            "es": "Lleva la cadera atrás, sobre el pie de atrás: el peso va casi todo en esa pierna.",
+            "en": "Move your hips back over your back foot: almost all the weight goes on that leg."
+          }
+        },
+        {
+          "id": "trunk",
+          "metric": {
+            "type": "segmentTilt",
+            "from": "mid.hip",
+            "to": "mid.shoulder"
+          },
+          "target": 0,
+          "tolerance": 10,
+          "weight": 1,
+          "label": {
+            "es": "Tronco vertical",
+            "en": "Upright trunk"
+          },
+          "correctionWhenLow": {
+            "es": "No te inclines hacia atrás: mantén el tronco vertical.",
+            "en": "Don't lean back: keep your trunk upright."
+          },
+          "correctionWhenHigh": {
+            "es": "No te inclines hacia adelante: mantén el tronco vertical.",
+            "en": "Don't lean forward: keep your trunk upright."
+          }
+        }
+      ],
+      "notChecked": [
+        {
+          "es": "El reparto real del peso (solo se estima por la posición de la cadera).",
+          "en": "The actual weight distribution (only estimated from the hip position)."
+        },
+        {
+          "es": "Que el pie delantero apoye solo la parte de adelante (talón levantado).",
+          "en": "That the front foot rests only on the ball (heel raised)."
+        },
+        {
+          "es": "La posición de la rodilla delantera.",
+          "en": "The position of the front knee."
+        },
+        {
+          "es": "El ángulo del pie de atrás.",
+          "en": "The angle of the back foot."
+        }
+      ],
+      "sources": [
+        "Karate p. 3",
+        "Camino p. 6, 11",
+        "Valores numéricos estimados, por validar con grabaciones: docs/referencias/criterios-dachi.md"
+      ]
+    },
+    "sanchin-dachi": {
+      "id": "sanchin-dachi",
+      "kind": "dachi",
+      "japaneseName": "Sanchin-dachi",
+      "name": {
+        "es": "Posición del reloj de arena",
+        "en": "Hourglass stance"
+      },
+      "description": {
+        "es": "Posición corta, con los pies separados más o menos al ancho de la cadera y un pie algo adelantado, puntas y rodillas hacia adentro y el peso en el centro.",
+        "en": "Short stance with the feet about hip width apart and one foot slightly ahead, toes and knees turned inward and the weight in the centre."
+      },
+      "cameraView": "front",
+      "evaluation": "criteria",
+      "criteria": [
+        {
+          "id": "knee-bend",
+          "metric": {
+            "type": "jointAngle",
+            "a": "each.hip",
+            "vertex": "each.knee",
+            "c": "each.ankle"
+          },
+          "target": 160,
+          "tolerance": 10,
+          "weight": 3,
+          "label": {
+            "es": "Flexión de las rodillas",
+            "en": "Knee bend"
+          },
+          "correctionWhenLow": {
+            "es": "No flexiones tanto las rodillas.",
+            "en": "Bend your knees a little less."
+          },
+          "correctionWhenHigh": {
+            "es": "Flexiona ligeramente las rodillas, sin bloquearlas.",
+            "en": "Bend your knees slightly, without locking them."
+          }
+        },
+        {
+          "id": "feet-width",
+          "metric": {
+            "type": "jointAngle",
+            "a": "left.ankle",
+            "vertex": "mid.hip",
+            "c": "right.ankle"
+          },
+          "target": 22,
+          "tolerance": 8,
+          "weight": 2,
+          "label": {
+            "es": "Separación de los pies",
+            "en": "Feet width"
+          },
+          "correctionWhenLow": {
+            "es": "Separa un poco más los pies (entre el ancho de la cadera y el de los hombros).",
+            "en": "Open your feet a little more (between hip and shoulder width)."
+          },
+          "correctionWhenHigh": {
+            "es": "Junta un poco los pies (entre el ancho de la cadera y el de los hombros).",
+            "en": "Bring your feet a little closer (between hip and shoulder width)."
+          }
+        },
+        {
+          "id": "trunk",
+          "metric": {
+            "type": "segmentTilt",
+            "from": "mid.hip",
+            "to": "mid.shoulder"
+          },
+          "target": 0,
+          "tolerance": 10,
+          "weight": 1,
+          "label": {
+            "es": "Tronco vertical",
+            "en": "Upright trunk"
+          },
+          "correctionWhenLow": {
+            "es": "No inclines el tronco hacia un lado: mantenlo vertical.",
+            "en": "Don't lean your trunk to one side: keep it upright."
+          },
+          "correctionWhenHigh": {
+            "es": "No inclines el tronco hacia un lado: mantenlo vertical.",
+            "en": "Don't lean your trunk to one side: keep it upright."
+          }
+        }
+      ],
+      "notChecked": [
+        {
+          "es": "La rotación de las rodillas y las puntas de los pies hacia adentro.",
+          "en": "The inward rotation of the knees and toes."
+        },
+        {
+          "es": "Cuánto se adelanta un pie: de frente no se ve la profundidad.",
+          "en": "How far one foot is ahead: depth is not visible from the front."
+        },
+        {
+          "es": "La tensión del cuerpo y la respiración.",
+          "en": "Body tension and breathing."
+        }
+      ],
+      "sources": [
+        "Karate p. 2, 17",
+        "Camino p. 6, 11",
+        "GKata p. 5",
+        "Valores numéricos estimados, por validar con grabaciones: docs/referencias/criterios-dachi.md"
+      ]
+    },
+    "hachiji-dachi": {
+      "id": "hachiji-dachi",
+      "kind": "dachi",
+      "japaneseName": "Hachiji-dachi",
+      "name": {
+        "es": "Posición natural abierta",
+        "en": "Open natural stance"
+      },
+      "description": {
+        "es": "Posición natural: pies separados entre el ancho de la cadera y el de los hombros, talones hacia adentro y puntas hacia afuera, piernas extendidas y peso en el centro.",
+        "en": "Natural stance: feet between hip and shoulder width apart, heels in and toes out, legs straight and the weight in the centre."
+      },
+      "cameraView": "front",
+      "evaluation": "criteria",
+      "criteria": [
+        {
+          "id": "straight-knees",
+          "metric": {
+            "type": "jointAngle",
+            "a": "each.hip",
+            "vertex": "each.knee",
+            "c": "each.ankle"
+          },
+          "target": 175,
+          "tolerance": 8,
+          "weight": 3,
+          "label": {
+            "es": "Piernas extendidas",
+            "en": "Straight legs"
+          },
+          "correctionWhenLow": {
+            "es": "Estira las rodillas, sin bloquearlas con fuerza.",
+            "en": "Straighten your knees without locking them hard."
+          },
+          "correctionWhenHigh": {
+            "es": "Mantén las piernas extendidas.",
+            "en": "Keep your legs straight."
+          }
+        },
+        {
+          "id": "feet-width",
+          "metric": {
+            "type": "jointAngle",
+            "a": "left.ankle",
+            "vertex": "mid.hip",
+            "c": "right.ankle"
+          },
+          "target": 22,
+          "tolerance": 8,
+          "weight": 2,
+          "label": {
+            "es": "Separación de los pies",
+            "en": "Feet width"
+          },
+          "correctionWhenLow": {
+            "es": "Separa un poco más los pies (entre el ancho de la cadera y el de los hombros).",
+            "en": "Open your feet a little more (between hip and shoulder width)."
+          },
+          "correctionWhenHigh": {
+            "es": "Junta un poco los pies (entre el ancho de la cadera y el de los hombros).",
+            "en": "Bring your feet a little closer (between hip and shoulder width)."
+          }
+        },
+        {
+          "id": "trunk",
+          "metric": {
+            "type": "segmentTilt",
+            "from": "mid.hip",
+            "to": "mid.shoulder"
+          },
+          "target": 0,
+          "tolerance": 10,
+          "weight": 1,
+          "label": {
+            "es": "Tronco vertical",
+            "en": "Upright trunk"
+          },
+          "correctionWhenLow": {
+            "es": "No inclines el tronco hacia un lado: mantenlo vertical.",
+            "en": "Don't lean your trunk to one side: keep it upright."
+          },
+          "correctionWhenHigh": {
+            "es": "No inclines el tronco hacia un lado: mantenlo vertical.",
+            "en": "Don't lean your trunk to one side: keep it upright."
+          }
+        }
+      ],
+      "notChecked": [
+        {
+          "es": "El ángulo de las puntas de los pies hacia afuera.",
+          "en": "The outward angle of the toes."
+        },
+        {
+          "es": "La relajación y la atención (yoi).",
+          "en": "Relaxation and readiness (yoi)."
+        }
+      ],
+      "sources": [
+        "Karate p. 1–2",
+        "Camino p. 6, 11",
+        "GKata p. 15",
+        "Valores numéricos estimados, por validar con grabaciones: docs/referencias/criterios-dachi.md"
+      ]
+    },
+    "heisoku-dachi": {
+      "id": "heisoku-dachi",
+      "kind": "dachi",
+      "japaneseName": "Heisoku-dachi",
+      "name": {
+        "es": "Pies juntos",
+        "en": "Feet-together stance"
+      },
+      "description": {
+        "es": "Posición natural con los pies juntos y paralelos, piernas extendidas y peso entre los dos pies.",
+        "en": "Natural stance with the feet together and parallel, legs straight and the weight between both feet."
+      },
+      "cameraView": "front",
+      "evaluation": "criteria",
+      "criteria": [
+        {
+          "id": "straight-knees",
+          "metric": {
+            "type": "jointAngle",
+            "a": "each.hip",
+            "vertex": "each.knee",
+            "c": "each.ankle"
+          },
+          "target": 175,
+          "tolerance": 8,
+          "weight": 3,
+          "label": {
+            "es": "Piernas extendidas",
+            "en": "Straight legs"
+          },
+          "correctionWhenLow": {
+            "es": "Estira las rodillas, sin bloquearlas con fuerza.",
+            "en": "Straighten your knees without locking them hard."
+          },
+          "correctionWhenHigh": {
+            "es": "Mantén las piernas extendidas.",
+            "en": "Keep your legs straight."
+          }
+        },
+        {
+          "id": "feet-width",
+          "metric": {
+            "type": "jointAngle",
+            "a": "left.ankle",
+            "vertex": "mid.hip",
+            "c": "right.ankle"
+          },
+          "target": 6,
+          "tolerance": 5,
+          "weight": 3,
+          "label": {
+            "es": "Separación de los pies",
+            "en": "Feet width"
+          },
+          "correctionWhenLow": {
+            "es": "Mantén los pies juntos, sin cruzarlos.",
+            "en": "Keep your feet together, without crossing them."
+          },
+          "correctionWhenHigh": {
+            "es": "Junta los pies.",
+            "en": "Bring your feet together."
+          }
+        },
+        {
+          "id": "trunk",
+          "metric": {
+            "type": "segmentTilt",
+            "from": "mid.hip",
+            "to": "mid.shoulder"
+          },
+          "target": 0,
+          "tolerance": 10,
+          "weight": 1,
+          "label": {
+            "es": "Tronco vertical",
+            "en": "Upright trunk"
+          },
+          "correctionWhenLow": {
+            "es": "No inclines el tronco hacia un lado: mantenlo vertical.",
+            "en": "Don't lean your trunk to one side: keep it upright."
+          },
+          "correctionWhenHigh": {
+            "es": "No inclines el tronco hacia un lado: mantenlo vertical.",
+            "en": "Don't lean your trunk to one side: keep it upright."
+          }
+        }
+      ],
+      "notChecked": [
+        {
+          "es": "Que los pies estén paralelos (de frente no se distingue de musubi).",
+          "en": "That the feet are parallel (from the front it looks like musubi)."
+        },
+        {
+          "es": "El reparto del peso entre los dos pies.",
+          "en": "How the weight is shared between both feet."
+        }
+      ],
+      "sources": [
+        "Karate p. 1",
+        "Camino p. 11",
+        "Valores numéricos estimados, por validar con grabaciones: docs/referencias/criterios-dachi.md"
+      ]
+    },
+    "musubi-dachi": {
+      "id": "musubi-dachi",
+      "kind": "dachi",
+      "japaneseName": "Musubi-dachi",
+      "name": {
+        "es": "Talones juntos",
+        "en": "Heels-together stance"
+      },
+      "description": {
+        "es": "Posición de atención y saludo: talones juntos, puntas abiertas en \"V\", piernas extendidas y peso entre los dos pies.",
+        "en": "Attention and bowing stance: heels together, toes open in a \"V\", legs straight and the weight between both feet."
+      },
+      "cameraView": "front",
+      "evaluation": "criteria",
+      "criteria": [
+        {
+          "id": "straight-knees",
+          "metric": {
+            "type": "jointAngle",
+            "a": "each.hip",
+            "vertex": "each.knee",
+            "c": "each.ankle"
+          },
+          "target": 175,
+          "tolerance": 8,
+          "weight": 3,
+          "label": {
+            "es": "Piernas extendidas",
+            "en": "Straight legs"
+          },
+          "correctionWhenLow": {
+            "es": "Estira las rodillas, sin bloquearlas con fuerza.",
+            "en": "Straighten your knees without locking them hard."
+          },
+          "correctionWhenHigh": {
+            "es": "Mantén las piernas extendidas.",
+            "en": "Keep your legs straight."
+          }
+        },
+        {
+          "id": "feet-width",
+          "metric": {
+            "type": "jointAngle",
+            "a": "left.ankle",
+            "vertex": "mid.hip",
+            "c": "right.ankle"
+          },
+          "target": 6,
+          "tolerance": 5,
+          "weight": 3,
+          "label": {
+            "es": "Separación de los pies",
+            "en": "Feet width"
+          },
+          "correctionWhenLow": {
+            "es": "Mantén los pies juntos, sin cruzarlos.",
+            "en": "Keep your feet together, without crossing them."
+          },
+          "correctionWhenHigh": {
+            "es": "Junta los pies.",
+            "en": "Bring your feet together."
+          }
+        },
+        {
+          "id": "trunk",
+          "metric": {
+            "type": "segmentTilt",
+            "from": "mid.hip",
+            "to": "mid.shoulder"
+          },
+          "target": 0,
+          "tolerance": 10,
+          "weight": 1,
+          "label": {
+            "es": "Tronco vertical",
+            "en": "Upright trunk"
+          },
+          "correctionWhenLow": {
+            "es": "No inclines el tronco hacia un lado: mantenlo vertical.",
+            "en": "Don't lean your trunk to one side: keep it upright."
+          },
+          "correctionWhenHigh": {
+            "es": "No inclines el tronco hacia un lado: mantenlo vertical.",
+            "en": "Don't lean your trunk to one side: keep it upright."
+          }
+        }
+      ],
+      "notChecked": [
+        {
+          "es": "La apertura de las puntas en \"V\" (de frente no se distingue de heisoku).",
+          "en": "The \"V\" opening of the toes (from the front it looks like heisoku)."
+        },
+        {
+          "es": "El reparto del peso entre los dos pies.",
+          "en": "How the weight is shared between both feet."
+        }
+      ],
+      "sources": [
+        "Karate p. 1",
+        "Camino p. 11",
+        "Valores numéricos estimados, por validar con grabaciones: docs/referencias/criterios-dachi.md"
+      ]
+    },
+    "kosa-dachi": {
+      "id": "kosa-dachi",
+      "kind": "dachi",
+      "japaneseName": "Kosa-dachi",
+      "name": {
+        "es": "Posición cruzada",
+        "en": "Cross-legged stance"
+      },
+      "description": {
+        "es": "Posición de transición con las piernas cruzadas y flexionadas y los pies juntos; aparece en Heian Yondan, Heian Godan y Tekki. Solo para estudio: la cámara no la evalúa.",
+        "en": "Transition stance with the legs crossed and bent and the feet together; it appears in Heian Yondan, Heian Godan and Tekki. Study only: the camera does not evaluate it."
+      },
+      "evaluation": "none",
+      "notChecked": [
+        {
+          "es": "No se evalúa: las piernas cruzadas se tapan entre sí ante la cámara.",
+          "en": "Not evaluated: the crossed legs hide each other from the camera."
+        }
+      ],
+      "sources": [
+        "Karate p. 2",
+        "Camino p. 6, 11, 26–30"
+      ]
+    }
+  }
+}
