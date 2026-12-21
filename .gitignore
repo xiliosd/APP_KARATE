@@ -1,1 +1,5 @@
 .remember/
+
+# Material de referencia aportado (derechos de autor de terceros): no se versiona
+docs/*.pdf
+docs/*.docx
