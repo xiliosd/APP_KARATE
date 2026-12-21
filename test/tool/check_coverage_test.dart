@@ -49,4 +49,18 @@ void main() {
 
     expect(checkCoverage(lcov), hasLength(1));
   });
+
+  test('passes domain check when no domain files yet', () {
+    final lcov = _record('lib/presentation/y.dart', 10, 8);
+
+    expect(checkCoverage(lcov), isEmpty);
+  });
+
+  test('fails when lcov has no lib lines', () {
+    expect(checkCoverage(''), hasLength(1));
+    expect(
+      checkCoverage(_record('lib/l10n/app_localizations.dart', 10, 10)),
+      hasLength(1),
+    );
+  });
 }

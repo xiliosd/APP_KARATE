@@ -15,6 +15,7 @@ class KarateApp extends StatelessWidget {
       locale: locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
+      localeResolutionCallback: _resolveLocale,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.red.shade900),
         useMaterial3: true,
@@ -22,6 +23,18 @@ class KarateApp extends StatelessWidget {
       home: const _MainNavigation(),
     );
   }
+}
+
+/// Idioma por defecto de la app cuando el del teléfono no está soportado.
+const Locale _defaultLocale = Locale('es');
+
+Locale _resolveLocale(Locale? deviceLocale, Iterable<Locale> supportedLocales) {
+  for (final supported in supportedLocales) {
+    if (supported.languageCode == deviceLocale?.languageCode) {
+      return supported;
+    }
+  }
+  return _defaultLocale;
 }
 
 class _MainNavigation extends StatefulWidget {

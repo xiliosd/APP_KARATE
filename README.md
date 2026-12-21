@@ -72,7 +72,8 @@ flutter gen-l10n
 flutter run
 ```
 
-La interfaz usa el idioma del teléfono (español por defecto). Textos en `lib/l10n/app_es.arb` y
+La interfaz usa el idioma del teléfono si es español o inglés; con cualquier otro idioma usa
+español (idioma por defecto). Textos en `lib/l10n/app_es.arb` y
 `app_en.arb`.
 
 ## Notas de convenciones

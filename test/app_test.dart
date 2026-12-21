@@ -20,4 +20,17 @@ void main() {
     expect(find.text('Home'), findsWidgets);
     expect(find.text('Syllabus'), findsOneWidget);
   });
+
+  testWidgets('unsupported device locale falls back to Spanish', (
+    tester,
+  ) async {
+    tester.platformDispatcher.localesTestValue = const [Locale('fr')];
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+
+    await tester.pumpWidget(const KarateApp());
+    await tester.pumpAndSettle();
+
+    expect(find.text('Inicio'), findsWidgets);
+    expect(find.text('Home'), findsNothing);
+  });
 }

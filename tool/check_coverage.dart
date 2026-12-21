@@ -39,14 +39,23 @@ List<String> checkCoverage(String lcovContent) {
     }
   }
 
+  // Un informe sin líneas de lib/ (vacío o de otro proyecto) nunca debe pasar.
+  if (totalFound == 0) {
+    return ['El informe no contiene líneas de lib/ (excluyendo lib/l10n/)'];
+  }
+
   final errors = <String>[];
-  _verifyThreshold(
-    errors,
-    _domainPrefix,
-    domainHit,
-    domainFound,
-    domainMinimumPercent,
-  );
+  // Mientras no exista código en lib/domain/ no hay nada que exigir allí;
+  // en cuanto aparezca el primer archivo, se aplica el umbral completo.
+  if (domainFound > 0) {
+    _verifyThreshold(
+      errors,
+      _domainPrefix,
+      domainHit,
+      domainFound,
+      domainMinimumPercent,
+    );
+  }
   _verifyThreshold(errors, 'lib/', totalHit, totalFound, totalMinimumPercent);
   return errors;
 }
@@ -58,9 +67,6 @@ void _verifyThreshold(
   int found,
   double minimumPercent,
 ) {
-  if (found == 0) {
-    return;
-  }
   final percent = hit * 100 / found;
   if (percent < minimumPercent) {
     errors.add(
