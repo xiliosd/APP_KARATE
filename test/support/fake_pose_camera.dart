@@ -6,22 +6,40 @@ import 'package:app_karate/domain/pose/pose_frame.dart';
 import 'package:flutter/widgets.dart';
 
 /// In-memory [PoseCamera] for tests: frames are pushed with [emit].
+///
+/// Like the real camera, it only delivers frames while started, so tests
+/// catch consumers that keep listening after stopping it.
 class FakePoseCamera implements PoseCamera {
   final StreamController<PoseFrame> _frames =
       StreamController<PoseFrame>.broadcast(sync: true);
 
   bool isRunning = false;
+  bool isDisposed = false;
   int startCount = 0;
   int stopCount = 0;
 
   /// Returned by [captureCurrentJpeg].
   Uint8List? jpeg;
 
+  /// When set, [captureCurrentJpeg] throws it.
+  Object? captureError;
+
+  int captureCount = 0;
+
+  /// Called when [captureCurrentJpeg] is requested, before it answers.
+  void Function()? onCapture;
+
+  /// How long [captureCurrentJpeg] takes, like the real JPEG encoding.
+  Duration captureDelay = Duration.zero;
+
   @override
   Stream<PoseFrame> get frames => _frames.stream;
 
   @override
   Future<void> start() async {
+    if (isDisposed) {
+      throw StateError('Camera disposed');
+    }
     isRunning = true;
     startCount++;
   }
@@ -32,11 +50,44 @@ class FakePoseCamera implements PoseCamera {
     stopCount++;
   }
 
-  /// Delivers [frame] to listeners, as the real camera does after detection.
-  void emit(PoseFrame frame) => _frames.add(frame);
+  @override
+  Future<void> dispose() async {
+    if (isDisposed) {
+      return;
+    }
+    await stop();
+    isDisposed = true;
+    await _frames.close();
+  }
+
+  /// Delivers [frame] to listeners, as the real camera does after detection;
+  /// ignored while the camera is not running.
+  void emit(PoseFrame frame) {
+    if (isRunning) {
+      _frames.add(frame);
+    }
+  }
+
+  /// Delivers a detection error, as the real camera does for a failed image.
+  void emitError(Object error) {
+    if (isRunning) {
+      _frames.addError(error);
+    }
+  }
 
   @override
-  Future<Uint8List?> captureCurrentJpeg() async => jpeg;
+  Future<Uint8List?> captureCurrentJpeg() async {
+    captureCount++;
+    onCapture?.call();
+    if (captureDelay > Duration.zero) {
+      await Future<void>.delayed(captureDelay);
+    }
+    final error = captureError;
+    if (error != null) {
+      throw error;
+    }
+    return jpeg;
+  }
 
   @override
   Widget buildPreview() => const SizedBox.expand();

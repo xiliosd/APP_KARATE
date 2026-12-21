@@ -110,4 +110,27 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get startupErrorMessage =>
       'Close the app and open it again. If the problem continues, reinstall it or check the program content.';
+
+  @override
+  String get practiceVoiceReady => 'I can see you. Let\'s start.';
+
+  @override
+  String practiceVoiceAnnounce(String name) {
+    return '$name. Get ready.';
+  }
+
+  @override
+  String practiceVoiceCount(int count) {
+    return '$count';
+  }
+
+  @override
+  String get practiceVoiceHold => 'Hold';
+
+  @override
+  String get practiceVoiceStop => 'Yame';
+
+  @override
+  String get practiceVoiceNotEvaluable =>
+      'I couldn\'t evaluate this repetition.';
 }

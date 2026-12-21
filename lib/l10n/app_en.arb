@@ -27,5 +27,11 @@
   "recordingSaved": "Saved to {path}",
   "recordingSaveFailed": "The recording could not be saved.",
   "startupErrorTitle": "The app could not start",
-  "startupErrorMessage": "Close the app and open it again. If the problem continues, reinstall it or check the program content."
+  "startupErrorMessage": "Close the app and open it again. If the problem continues, reinstall it or check the program content.",
+  "practiceVoiceReady": "I can see you. Let's start.",
+  "practiceVoiceAnnounce": "{name}. Get ready.",
+  "practiceVoiceCount": "{count}",
+  "practiceVoiceHold": "Hold",
+  "practiceVoiceStop": "Yame",
+  "practiceVoiceNotEvaluable": "I couldn't evaluate this repetition."
 }

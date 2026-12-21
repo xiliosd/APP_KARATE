@@ -605,4 +605,39 @@ void main() {
     expect(Strictness.normal.toleranceFactor, 1.0);
     expect(Strictness.strict.toleranceFactor, 0.7);
   });
+
+  group('unseenJoints', () {
+    test('none when every required point is seen', () {
+      expect(_evaluator.unseenJoints(_stance(0), _zenkutsu), isEmpty);
+    });
+
+    test('front and back points need both ankles', () {
+      final element = _element([
+        _criterion('front-knee', _frontKnee, target: 90, tolerance: 10),
+      ]);
+      // The hidden ankle is the back one, yet the front leg cannot be told.
+      final frame = _stance(0, hidden: {LandmarkType.rightAnkle});
+
+      expect(_evaluator.unseenJoints(frame, element), {BodyJoint.ankle});
+    });
+
+    test('low points of each side are reported', () {
+      final element = _element([
+        _criterion('knees', _eachKnee, target: 130, tolerance: 10),
+      ], cameraView: CameraView.front);
+      final frame = buildFrontStance(
+        feetWidthInShoulderWidths: 2,
+        kneeAngle: 130,
+        hidden: {LandmarkType.rightKnee},
+      );
+
+      expect(_evaluator.unseenJoints(frame, element), {BodyJoint.knee});
+    });
+
+    test('points outside the criteria are not required', () {
+      final frame = _stance(0, hidden: {LandmarkType.leftWrist});
+
+      expect(_evaluator.unseenJoints(frame, _zenkutsu), isEmpty);
+    });
+  });
 }

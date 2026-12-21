@@ -265,6 +265,42 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Cierra la aplicación y vuelve a abrirla. Si el problema continúa, reinstálala o revisa el contenido del programa.'**
   String get startupErrorMessage;
+
+  /// Voz: el cuerpo entero está en cuadro y empieza la sesión
+  ///
+  /// In es, this message translates to:
+  /// **'Te veo. Empezamos.'**
+  String get practiceVoiceReady;
+
+  /// Voz: anuncia la técnica; name es el nombre japonés en romaji
+  ///
+  /// In es, this message translates to:
+  /// **'{name}. Prepárate.'**
+  String practiceVoiceAnnounce(String name);
+
+  /// Voz: número de la cuenta regresiva (3, 2, 1)
+  ///
+  /// In es, this message translates to:
+  /// **'{count}'**
+  String practiceVoiceCount(int count);
+
+  /// Voz: sostener la postura
+  ///
+  /// In es, this message translates to:
+  /// **'Mantén'**
+  String get practiceVoiceHold;
+
+  /// Voz: orden japonesa de parar; igual en todos los idiomas
+  ///
+  /// In es, this message translates to:
+  /// **'Yame'**
+  String get practiceVoiceStop;
+
+  /// Voz: la repetición no se pudo evaluar; el motivo se muestra en pantalla
+  ///
+  /// In es, this message translates to:
+  /// **'No pude evaluar esta repetición.'**
+  String get practiceVoiceNotEvaluable;
 }
 
 class _AppLocalizationsDelegate

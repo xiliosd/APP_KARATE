@@ -93,6 +93,26 @@ class PostureEvaluator {
     );
   }
 
+  /// Joints the [element]'s criteria need that [frame] does not show with
+  /// enough confidence, by the same rule [evaluate] uses; empty when the
+  /// whole posture can be measured. Lets the practice screen wait until the
+  /// body is in frame instead of recording a repetition it cannot judge.
+  Set<BodyJoint> unseenJoints(PoseFrame frame, KarateElement element) {
+    final facing = element.cameraView == CameraView.front
+        ? Facing.right
+        : detectFacing(frame);
+    final unseen = <BodyJoint>{};
+    for (final criterion in element.criteria) {
+      final sides = usesEachSide(criterion.metric)
+          ? const [BodySide.left, BodySide.right]
+          : const <BodySide?>[null];
+      for (final side in sides) {
+        unseen.addAll(_unseenJoints(criterion, frame, facing, side));
+      }
+    }
+    return unseen;
+  }
+
   bool _hasValidCriteria(KarateElement element) {
     return element.evaluation == EvaluationMode.criteria &&
         element.criteria.isNotEmpty &&

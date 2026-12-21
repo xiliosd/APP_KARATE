@@ -1,0 +1,478 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+
+import '../data/pose/pose_camera.dart';
+import '../data/progress/practice_attempt.dart';
+import '../data/progress/progress_repository.dart';
+import '../data/settings/app_settings.dart';
+import '../data/voice/voice_service.dart';
+import '../domain/evaluation/body_geometry.dart';
+import '../domain/evaluation/evaluation_result.dart';
+import '../domain/evaluation/posture_evaluator.dart';
+import '../domain/pose/pose_frame.dart';
+import '../domain/program/element.dart';
+import '../l10n/app_localizations.dart';
+
+/// Where a practice session is; see [PracticeSessionController].
+enum PracticePhase {
+  placement,
+  announcing,
+  countdown,
+  holding,
+  evaluating,
+  review,
+  finished,
+}
+
+/// What the session says aloud, in the app's language.
+class PracticeVoiceTexts {
+  const PracticeVoiceTexts({
+    required this.ready,
+    required this.hold,
+    required this.stop,
+    required this.announce,
+    required this.count,
+    required this.notEvaluable,
+  });
+
+  factory PracticeVoiceTexts.fromLocalizations(AppLocalizations strings) {
+    return PracticeVoiceTexts(
+      ready: strings.practiceVoiceReady,
+      hold: strings.practiceVoiceHold,
+      stop: strings.practiceVoiceStop,
+      announce: strings.practiceVoiceAnnounce,
+      count: strings.practiceVoiceCount,
+      notEvaluable: strings.practiceVoiceNotEvaluable,
+    );
+  }
+
+  final String ready;
+  final String hold;
+
+  /// "Yame": the dojo's command to stop.
+  final String stop;
+  final String Function(String japaneseName) announce;
+  final String Function(int n) count;
+
+  /// A fixed sentence; the screen shows the reason.
+  final String notEvaluable;
+}
+
+/// The result of one held repetition, for the review.
+class RepetitionOutcome {
+  const RepetitionOutcome({
+    required this.element,
+    required this.result,
+    this.frame,
+    this.photo,
+    this.saved = false,
+  });
+
+  final KarateElement element;
+  final EvaluationResult result;
+
+  /// The representative frame for an evaluated repetition; otherwise the
+  /// frame seen when the photo was taken, if any.
+  final PoseFrame? frame;
+
+  /// JPEG taken halfway through the hold; it never leaves the phone.
+  final Uint8List? photo;
+
+  /// Whether the attempt reached the progress history.
+  final bool saved;
+}
+
+/// Writes [jpeg] to a temporary file and returns its path; the progress
+/// repository then copies it to its own storage. [repetitionNumber] is
+/// unique within the session so files do not overwrite each other.
+typedef SavePhoto = Future<String> Function(
+  Uint8List jpeg,
+  int repetitionNumber,
+);
+
+/// Runs a hands-free practice session over a queue of stances:
+///
+/// `placement` (until the body is in frame) → `announcing` → `countdown`
+/// (3, 2, 1) → `holding` → `evaluating` → the next element's `announcing`,
+/// or `review` when the queue is done → `finished`. [cancel] reaches
+/// `finished` from any phase.
+///
+/// The practitioner stands meters away, so the phone is never touched
+/// between elements; the controller chains them by itself.
+class PracticeSessionController extends ChangeNotifier {
+  PracticeSessionController({
+    required this._camera,
+    required this._voice,
+    required this._evaluator,
+    required this._progress,
+    required this._settings,
+    required List<KarateElement> queue,
+    required this._texts,
+    required this._languageCode,
+    this._savePhoto,
+    DateTime Function()? clock,
+  }) : _queue = List.of(queue),
+       _clock = clock ?? DateTime.now {
+    if (_queue.isEmpty) {
+      throw ArgumentError.value(queue, 'queue', 'must not be empty');
+    }
+    for (final element in _queue) {
+      if (element.evaluation != EvaluationMode.criteria ||
+          element.cameraView == null ||
+          element.criteria.isEmpty) {
+        throw ArgumentError.value(
+          element.id,
+          'queue',
+          'only elements evaluated by criteria with a camera view',
+        );
+      }
+    }
+  }
+
+  /// Consecutive good frames (about half a second) before starting, so a
+  /// practitioner walking past the camera does not trigger the session.
+  static const int placementFrames = 15;
+
+  static const List<int> countdownNumbers = [3, 2, 1];
+  static const Duration countdownStep = Duration(seconds: 1);
+
+  final PoseCamera _camera;
+  final VoiceService _voice;
+  final PostureEvaluator _evaluator;
+  final ProgressRepository _progress;
+  final AppSettings _settings;
+  final List<KarateElement> _queue;
+  final PracticeVoiceTexts _texts;
+  final String _languageCode;
+  final SavePhoto? _savePhoto;
+  final DateTime Function() _clock;
+
+  final List<RepetitionOutcome> _outcomes = [];
+  final List<PoseFrame> _holdFrames = [];
+  final Set<Timer> _timers = {};
+  StreamSubscription<PoseFrame>? _subscription;
+  PracticePhase _phase = PracticePhase.placement;
+  int _index = 0;
+  int _countdownValue = 0;
+  int _goodFramesInARow = 0;
+  int _repetitionNumber = 0;
+  PoseFrame? _lastFrame;
+  bool _bodyInFrame = false;
+  bool _started = false;
+
+  /// Increased by [cancel]; an async step that sees a different value
+  /// belongs to a cancelled session and stops without side effects.
+  int _generation = 0;
+
+  PracticePhase get phase => _phase;
+
+  KarateElement get current => _queue[_index];
+
+  int get countdownValue => _countdownValue;
+
+  PoseFrame? get lastFrame => _lastFrame;
+
+  /// Whether the last frame shows [current] from its camera view with every
+  /// point its criteria need.
+  bool get bodyInFrame => _bodyInFrame;
+
+  List<RepetitionOutcome> get outcomes => List.unmodifiable(_outcomes);
+
+  bool get _isFinished => _phase == PracticePhase.finished;
+
+  /// Opens the camera and waits in `placement`. If the camera cannot open,
+  /// the session finishes and the error is rethrown for the screen to show.
+  Future<void> start() async {
+    if (_isFinished || _started) {
+      throw StateError('Session already started or finished');
+    }
+    _started = true;
+    final generation = _generation;
+    try {
+      await _camera.start();
+    } on Object {
+      if (generation == _generation) {
+        await cancel();
+      }
+      rethrow;
+    }
+    if (generation != _generation) {
+      return;
+    }
+    _subscription = _camera.frames.listen(
+      _onFrame,
+      // A frame the detector failed on is just a missing frame.
+      onError: (Object _) {},
+    );
+    _setPhase(PracticePhase.placement);
+  }
+
+  /// From `review`, runs [element] (by default [current]) once more and
+  /// returns to `review`. [element] must be one of the session's elements.
+  ///
+  /// Completes once the repetition has begun; follow [phase] for the rest.
+  /// Throws synchronously when called outside `review`.
+  Future<void> repeatCurrent({KarateElement? element}) {
+    _checkInReview();
+    final chosen = element ?? current;
+    if (!_queue.contains(chosen)) {
+      throw ArgumentError.value(chosen.id, 'element', 'not in this session');
+    }
+    _queue.add(chosen);
+    _index = _queue.length - 1;
+    unawaited(_runRepetitions(_generation, sayReady: false));
+    return Future<void>.value();
+  }
+
+  /// From `review`, ends the session and releases the camera. Throws
+  /// synchronously when called outside `review`.
+  Future<void> next() {
+    _checkInReview();
+    return _finish();
+  }
+
+  /// Ends the session from any phase: stops camera and voice and drops the
+  /// repetition in progress; attempts already saved stay saved.
+  Future<void> cancel() async {
+    if (_isFinished) {
+      return;
+    }
+    await _finish(stopVoice: true);
+  }
+
+  @override
+  void dispose() {
+    unawaited(cancel());
+    super.dispose();
+  }
+
+  void _checkInReview() {
+    if (_phase != PracticePhase.review) {
+      throw StateError('Only available in review, not in ${_phase.name}');
+    }
+  }
+
+  Future<void> _finish({bool stopVoice = false}) async {
+    _generation++;
+    for (final timer in _timers) {
+      timer.cancel();
+    }
+    _timers.clear();
+    _holdFrames.clear();
+    final subscription = _subscription;
+    _subscription = null;
+    _setPhase(PracticePhase.finished);
+    // Not awaited: a broadcast subscription's cancel completes in the root
+    // zone, and nothing below depends on it.
+    unawaited(subscription?.cancel());
+    if (stopVoice && _settings.voiceEnabled) {
+      await _voice.stop();
+    }
+    await _camera.dispose();
+  }
+
+  void _onFrame(PoseFrame frame) {
+    if (_isFinished) {
+      return;
+    }
+    _lastFrame = frame;
+    _bodyInFrame =
+        detectView(frame) == current.cameraView &&
+        _evaluator.unseenJoints(frame, current).isEmpty;
+    switch (_phase) {
+      case PracticePhase.placement:
+        _goodFramesInARow = _bodyInFrame ? _goodFramesInARow + 1 : 0;
+        if (_goodFramesInARow >= placementFrames) {
+          _goodFramesInARow = 0;
+          unawaited(_runRepetitions(_generation, sayReady: true));
+        }
+      case PracticePhase.holding:
+        _holdFrames.add(frame);
+      case _:
+        break;
+    }
+    notifyListeners();
+  }
+
+  /// Runs the current element and every one after it in the queue.
+  Future<void> _runRepetitions(int generation, {required bool sayReady}) async {
+    _setPhase(PracticePhase.announcing);
+    if (sayReady) {
+      await _say(_texts.ready);
+    }
+    while (generation == _generation) {
+      final done = await _runRepetition(generation);
+      if (!done) {
+        return;
+      }
+      if (_index == _queue.length - 1) {
+        _setPhase(PracticePhase.review);
+        return;
+      }
+      _index++;
+      _setPhase(PracticePhase.announcing);
+    }
+  }
+
+  /// One announce–countdown–hold–evaluate cycle; false if cancelled.
+  Future<bool> _runRepetition(int generation) async {
+    final element = current;
+    await _say(_texts.announce(element.japaneseName));
+    if (generation != _generation) {
+      return false;
+    }
+    _setPhase(PracticePhase.countdown);
+    for (final number in countdownNumbers) {
+      _countdownValue = number;
+      notifyListeners();
+      await Future.wait([_say(_texts.count(number)), _wait(countdownStep)]);
+      if (generation != _generation) {
+        return false;
+      }
+    }
+
+    _holdFrames.clear();
+    _setPhase(PracticePhase.holding);
+    // Not awaited: the hold time starts now, while the word is spoken.
+    unawaited(_say(_texts.hold));
+    final hold = Duration(seconds: _settings.holdSeconds);
+    final halfHold = hold ~/ 2;
+    await _wait(halfHold);
+    if (generation != _generation) {
+      return false;
+    }
+    final photoFrame = _lastFrame;
+    final photoFuture = _capturePhoto();
+    await _wait(hold - halfHold);
+    if (generation != _generation) {
+      return false;
+    }
+    final frames = List<PoseFrame>.of(_holdFrames);
+    _holdFrames.clear();
+    _setPhase(PracticePhase.evaluating);
+    await _say(_texts.stop);
+    final photo = await photoFuture;
+    if (generation != _generation) {
+      return false;
+    }
+
+    final result = _evaluator.evaluate(
+      frames,
+      element,
+      _settings.strictness,
+      representativeTimestampMs: photoFrame?.timestampMs,
+    );
+    final outcome = switch (result) {
+      Evaluated() => await _saveEvaluated(
+        generation,
+        element,
+        result,
+        frames[result.representativeFrameIndex],
+        photo,
+      ),
+      NotEvaluable() => RepetitionOutcome(
+        element: element,
+        result: result,
+        frame: photoFrame,
+        photo: photo,
+      ),
+    };
+    if (outcome == null || generation != _generation) {
+      return false;
+    }
+    _outcomes.add(outcome);
+    notifyListeners();
+    if (result is NotEvaluable) {
+      await _say(_texts.notEvaluable);
+    }
+    return generation == _generation;
+  }
+
+  /// Saves the attempt; null when the session was cancelled meanwhile.
+  Future<RepetitionOutcome?> _saveEvaluated(
+    int generation,
+    KarateElement element,
+    Evaluated result,
+    PoseFrame frame,
+    Uint8List? photo,
+  ) async {
+    final photoPath = await _storePhoto(photo);
+    if (generation != _generation) {
+      return null;
+    }
+    var saved = true;
+    try {
+      await _progress.saveAttempt(
+        PracticeAttempt(
+          elementId: element.id,
+          performedAt: _clock(),
+          score: result.score,
+          failedCriterionIds: [
+            for (final criterionResult in result.results)
+              if (criterionResult.deviation != Deviation.none)
+                criterionResult.criterion.id,
+          ],
+          photoPath: photoPath,
+        ),
+      );
+    } on Object {
+      // The practitioner still sees the result; only the history misses it.
+      saved = false;
+    }
+    return RepetitionOutcome(
+      element: element,
+      result: result,
+      frame: frame,
+      photo: photo,
+      saved: saved,
+    );
+  }
+
+  Future<String?> _storePhoto(Uint8List? photo) async {
+    final savePhoto = _savePhoto;
+    if (photo == null || savePhoto == null) {
+      return null;
+    }
+    _repetitionNumber++;
+    try {
+      return await savePhoto(photo, _repetitionNumber);
+    } on Object {
+      // The score matters more than the photo.
+      return null;
+    }
+  }
+
+  Future<Uint8List?> _capturePhoto() async {
+    try {
+      return await _camera.captureCurrentJpeg();
+    } on Object {
+      return null;
+    }
+  }
+
+  Future<void> _say(String text) async {
+    if (!_settings.voiceEnabled) {
+      return;
+    }
+    await _voice.speak(text, languageCode: _languageCode);
+  }
+
+  /// Completes after [duration]; never completes if the session is
+  /// cancelled first, so a cancelled step simply stops.
+  Future<void> _wait(Duration duration) {
+    final completer = Completer<void>();
+    late final Timer timer;
+    timer = Timer(duration, () {
+      _timers.remove(timer);
+      completer.complete();
+    });
+    _timers.add(timer);
+    return completer.future;
+  }
+
+  void _setPhase(PracticePhase phase) {
+    _phase = phase;
+    notifyListeners();
+  }
+}

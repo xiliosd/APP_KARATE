@@ -17,7 +17,13 @@ abstract class PoseCamera {
   /// Releases the camera. [start] may be called again afterwards.
   Future<void> stop();
 
-  /// Detected poses; a broadcast stream that only emits while started.
+  /// Stops the camera for good and closes [frames]; the instance cannot be
+  /// started again. Safe to call more than once.
+  Future<void> dispose();
+
+  /// Detected poses; a broadcast stream that only emits while started. A
+  /// frame whose detection failed arrives as an error event and the stream
+  /// stays open, so listeners must handle errors.
   Stream<PoseFrame> get frames;
 
   /// The latest camera image as an upright JPEG, or `null` if none yet.

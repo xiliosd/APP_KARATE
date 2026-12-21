@@ -93,7 +93,7 @@ class _RecordingScreenState extends State<RecordingScreen>
     _controller
       ?..removeListener(_refresh)
       ..dispose();
-    unawaited(_camera?.stop());
+    unawaited(_camera?.dispose());
     _elementText.dispose();
     _labelText.dispose();
     super.dispose();

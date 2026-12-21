@@ -57,5 +57,39 @@
   },
   "recordingSaveFailed": "No se pudo guardar la grabación.",
   "startupErrorTitle": "No se pudo iniciar la aplicación",
-  "startupErrorMessage": "Cierra la aplicación y vuelve a abrirla. Si el problema continúa, reinstálala o revisa el contenido del programa."
+  "startupErrorMessage": "Cierra la aplicación y vuelve a abrirla. Si el problema continúa, reinstálala o revisa el contenido del programa.",
+  "practiceVoiceReady": "Te veo. Empezamos.",
+  "@practiceVoiceReady": {
+    "description": "Voz: el cuerpo entero está en cuadro y empieza la sesión"
+  },
+  "practiceVoiceAnnounce": "{name}. Prepárate.",
+  "@practiceVoiceAnnounce": {
+    "description": "Voz: anuncia la técnica; name es el nombre japonés en romaji",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "practiceVoiceCount": "{count}",
+  "@practiceVoiceCount": {
+    "description": "Voz: número de la cuenta regresiva (3, 2, 1)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceVoiceHold": "Mantén",
+  "@practiceVoiceHold": {
+    "description": "Voz: sostener la postura"
+  },
+  "practiceVoiceStop": "Yame",
+  "@practiceVoiceStop": {
+    "description": "Voz: orden japonesa de parar; igual en todos los idiomas"
+  },
+  "practiceVoiceNotEvaluable": "No pude evaluar esta repetición.",
+  "@practiceVoiceNotEvaluable": {
+    "description": "Voz: la repetición no se pudo evaluar; el motivo se muestra en pantalla"
+  }
 }

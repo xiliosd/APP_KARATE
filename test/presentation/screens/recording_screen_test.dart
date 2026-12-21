@@ -33,7 +33,7 @@ void main() {
         createPoseCamera: () => camera,
         recordings: repository,
         programRepository: FakeProgramRepository(),
-        progressRepository: FakeProgressRepository(),
+        progressRepository: InMemoryProgressRepository(),
         settingsRepository: FakeSettingsRepository(),
         voiceService: FakeVoiceService(),
       ),

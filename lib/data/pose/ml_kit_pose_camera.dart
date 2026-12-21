@@ -40,6 +40,9 @@ class MlKitPoseCamera implements PoseCamera {
   @override
   Future<void> start() {
     return _runAfterPending(() async {
+      if (_frames.isClosed) {
+        throw StateError('MlKitPoseCamera disposed');
+      }
       if (_controller != null) {
         return;
       }
@@ -54,6 +57,16 @@ class MlKitPoseCamera implements PoseCamera {
 
   @override
   Future<void> stop() => _runAfterPending(_release);
+
+  @override
+  Future<void> dispose() {
+    return _runAfterPending(() async {
+      await _release();
+      if (!_frames.isClosed) {
+        await _frames.close();
+      }
+    });
+  }
 
   Future<void> _runAfterPending(Future<void> Function() operation) {
     final result = _pendingOperation.then((_) => operation());
@@ -182,8 +195,12 @@ class MlKitPoseCamera implements PoseCamera {
           ),
         );
       }
-    } on PlatformException catch (error) {
-      _frames.addError(error);
+    } on Object catch (error) {
+      // One failed image must not end the stream: the next image is tried
+      // as usual and listeners decide what to do with the error event.
+      if (!_frames.isClosed) {
+        _frames.addError(error);
+      }
     } finally {
       _isProcessing = false;
     }

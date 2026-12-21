@@ -24,9 +24,11 @@ void main() {
   late FakePoseCamera camera;
   late RecordingController controller;
 
-  setUp(() {
+  setUp(() async {
     temporaryDirectory = Directory.systemTemp.createTempSync('recording_ctl_');
+    // The screen owns the camera and keeps it running while recording.
     camera = FakePoseCamera();
+    await camera.start();
     controller = RecordingController(
       camera,
       RecordingRepository(temporaryDirectory),
