@@ -8,6 +8,7 @@ import 'package:app_karate/domain/pose/pose_sequence.dart';
 import 'package:app_karate/l10n/app_localizations.dart';
 import 'package:app_karate/presentation/screens/recording_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../support/fake_data_services.dart';
@@ -182,6 +183,37 @@ void main() {
 
     expect(find.text('Grabar'), findsOneWidget);
     expect(find.textContaining('Grabando'), findsNothing);
+  });
+
+  testWidgets('locks portrait while open and restores it on leaving', (
+    tester,
+  ) async {
+    final orientations = <Object?>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'SystemChrome.setPreferredOrientations') {
+          orientations.add(call.arguments);
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    usePhoneSize(tester);
+    await tester.pumpWidget(recordingApp());
+    await tester.pump();
+    expect(orientations, [
+      ['DeviceOrientation.portraitUp'],
+    ]);
+
+    await tester.pumpWidget(scoped(const SizedBox()));
+
+    expect(orientations.last, []);
   });
 
   testWidgets('leaving the screen stops the camera', (tester) async {

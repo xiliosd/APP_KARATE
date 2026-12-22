@@ -35,13 +35,30 @@ class FakePoseCamera implements PoseCamera {
   /// How long [captureCurrentJpeg] takes, like the real JPEG encoding.
   Duration captureDelay = Duration.zero;
 
+  /// When set, [start] throws it, like a camera another app holds.
+  Object? startError;
+
+  /// How long [start] takes, like opening the real camera.
+  Duration startDelay = Duration.zero;
+
+  /// Key of the live preview, which (like the real camera's) only exists
+  /// while the camera is running.
+  static const Key livePreviewKey = ValueKey('fake-live-preview');
+
   @override
   Stream<PoseFrame> get frames => _frames.stream;
 
   @override
   Future<void> start() async {
+    if (startDelay > Duration.zero) {
+      await Future<void>.delayed(startDelay);
+    }
     if (isDisposed) {
       throw StateError('Camera disposed');
+    }
+    final error = startError;
+    if (error != null) {
+      throw error;
     }
     isRunning = true;
     startCount++;
@@ -97,5 +114,7 @@ class FakePoseCamera implements PoseCamera {
   }
 
   @override
-  Widget buildPreview() => const SizedBox.expand();
+  Widget buildPreview() => isRunning
+      ? const SizedBox.expand(key: livePreviewKey)
+      : const SizedBox.expand();
 }

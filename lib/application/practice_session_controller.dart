@@ -72,8 +72,9 @@ class RepetitionOutcome {
   final KarateElement element;
   final EvaluationResult result;
 
-  /// The representative frame for an evaluated repetition; otherwise the
-  /// frame seen when the photo was taken, if any.
+  /// The representative frame for an evaluated repetition (the photo's own
+  /// frame whenever there is a photo); otherwise the frame seen when the
+  /// photo was taken, if any.
   final PoseFrame? frame;
 
   /// JPEG taken halfway through the hold; it never leaves the phone.
@@ -96,7 +97,8 @@ typedef SavePhoto = Future<String> Function(
 /// `placement` (until the body is in frame) → `announcing` → `countdown`
 /// (3, 2, 1) → `holding` → `evaluating` → the next element's `announcing`,
 /// or `review` when the queue is done → `finished`. [cancel] reaches
-/// `finished` from any phase.
+/// `finished` from any phase. The camera is off during `review` and comes
+/// back, in `placement`, for [repeatCurrent].
 ///
 /// The practitioner stands meters away, so the phone is never touched
 /// between elements; the controller chains them by itself.
@@ -112,6 +114,7 @@ class PracticeSessionController extends ChangeNotifier {
     required this._languageCode,
     this._savePhoto,
     this._discardPhoto,
+    this._onHoldEnd,
     DateTime Function()? clock,
   }) : _queue = List.of(queue),
        _clock = clock ?? DateTime.now {
@@ -131,7 +134,8 @@ class PracticeSessionController extends ChangeNotifier {
     }
   }
 
-  /// Consecutive good frames (about half a second) before starting, so a
+  /// Consecutive good frames before starting (about 1.5–3 s with the
+  /// accurate pose model, which detects 5–10 frames per second), so a
   /// practitioner walking past the camera does not trigger the session.
   static const int placementFrames = 15;
 
@@ -152,6 +156,9 @@ class PracticeSessionController extends ChangeNotifier {
   /// has copied it (or the attempt is not saved), so photos do not pile up.
   final Future<void> Function(String path)? _discardPhoto;
   final DateTime Function() _clock;
+
+  /// Marks the end of the hold without words (vibration, system sound).
+  final void Function()? _onHoldEnd;
 
   final List<RepetitionOutcome> _outcomes = [];
   final List<PoseFrame> _holdFrames = [];
@@ -221,8 +228,11 @@ class PracticeSessionController extends ChangeNotifier {
   /// From `review`, runs [element] (by default [current]) once more and
   /// returns to `review`. [element] must be one of the session's elements.
   ///
-  /// Completes once the repetition has begun; follow [phase] for the rest.
-  /// Throws synchronously when called outside `review`.
+  /// The practitioner has just touched the phone and must walk back, so the
+  /// camera reopens in `placement`: frames of them stepping in are never
+  /// judged. Completes once the camera is open (or the session finished
+  /// because it could not open, see [failure]); follow [phase] for the
+  /// rest. Throws synchronously when called outside `review`.
   Future<void> repeatCurrent({KarateElement? element}) {
     _checkInReview();
     final chosen = element ?? current;
@@ -231,8 +241,22 @@ class PracticeSessionController extends ChangeNotifier {
     }
     _queue.add(chosen);
     _index = _queue.length - 1;
-    unawaited(_runRepetitions(_generation, sayReady: false));
-    return Future<void>.value();
+    _goodFramesInARow = 0;
+    _bodyInFrame = false;
+    _lastFrame = null;
+    _setPhase(PracticePhase.placement);
+    return _reopenCamera(_generation);
+  }
+
+  Future<void> _reopenCamera(int generation) async {
+    try {
+      await _camera.start();
+    } on Object catch (error) {
+      if (generation == _generation) {
+        _failure = error;
+        await _finish(stopVoice: true);
+      }
+    }
   }
 
   /// From `review`, ends the session and releases the camera. Throws
@@ -348,7 +372,12 @@ class PracticeSessionController extends ChangeNotifier {
         return;
       }
       if (_index == _queue.length - 1) {
-        _setPhase(PracticePhase.review);
+        // Nobody performs while reading the summary: the camera is released
+        // and [repeatCurrent] opens it again.
+        await _stopCameraQuietly();
+        if (generation == _generation) {
+          _setPhase(PracticePhase.review);
+        }
         return;
       }
       final previousView = current.cameraView;
@@ -401,6 +430,9 @@ class PracticeSessionController extends ChangeNotifier {
     final frames = List<PoseFrame>.of(_holdFrames);
     _holdFrames.clear();
     _setPhase(PracticePhase.evaluating);
+    // Also with the voice off: the practitioner, meters away, must know the
+    // hold is over.
+    _signalHoldEnd();
     await _say(_texts.stop);
     final photo = await photoFuture;
     if (generation != _generation) {
@@ -419,7 +451,12 @@ class PracticeSessionController extends ChangeNotifier {
         element,
         result,
         frames[result.representativeFrameIndex],
-        photo,
+        // The photo is shown under the judged skeleton: when the engine could
+        // not use the photo's own frame (out of view, still settling), the
+        // two would show different instants, so only the skeleton is kept.
+        identical(frames[result.representativeFrameIndex], photoFrame)
+            ? photo
+            : null,
       ),
       NotEvaluable() => RepetitionOutcome(
         element: element,
@@ -507,6 +544,22 @@ class PracticeSessionController extends ChangeNotifier {
     } on Object {
       // A leftover temporary file is harmless; the session goes on.
       return;
+    }
+  }
+
+  Future<void> _stopCameraQuietly() async {
+    try {
+      await _camera.stop();
+    } on Object {
+      // The camera is disposed when the session finishes anyway.
+    }
+  }
+
+  void _signalHoldEnd() {
+    try {
+      _onHoldEnd?.call();
+    } on Object {
+      // A missing vibrator or sound must not cost the repetition.
     }
   }
 

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:app_karate/data/progress/temporary_photo_store.dart';
@@ -64,6 +65,7 @@ void main() {
     FakePoseCamera? cameraOverride,
     TemporaryPhotoStore? photoStore,
     String locale = 'es',
+    bool overGradePage = false,
   }) async {
     usePhoneSize(tester);
     final usedCamera = cameraOverride ?? camera;
@@ -87,12 +89,30 @@ void main() {
             builder: (context) => Scaffold(
               body: Center(
                 child: ElevatedButton(
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) =>
-                          PracticeScreen(queue: queue, photoStore: photoStore),
-                    ),
-                  ),
+                  onPressed: () {
+                    final navigator = Navigator.of(context);
+                    if (overGradePage) {
+                      // Like the grade page the practice is opened from.
+                      unawaited(
+                        navigator.push(
+                          MaterialPageRoute<void>(
+                            builder: (_) =>
+                                const Scaffold(body: Text('grade page')),
+                          ),
+                        ),
+                      );
+                    }
+                    unawaited(
+                      navigator.push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => PracticeScreen(
+                            queue: queue,
+                            photoStore: photoStore,
+                          ),
+                        ),
+                      ),
+                    );
+                  },
                   child: const Text('open'),
                 ),
               ),
@@ -198,10 +218,18 @@ void main() {
     await openPractice(tester, [zenkutsuElement]);
     await placeAndHold(tester, sideFrame);
     expect(find.byType(ResultCard), findsOneWidget);
+    expect(camera.isRunning, isFalse);
 
     await tester.tap(find.text('Repetir'));
     await tester.pump();
-    await play(tester, 60, sideFrame);
+    // Back to placement, with the live camera, while the practitioner walks
+    // back from the phone.
+    expect(
+      find.text('Ponte de lado a la cámara, cuerpo entero'),
+      findsOneWidget,
+    );
+    expect(find.byKey(FakePoseCamera.livePreviewKey), findsOneWidget);
+    await placeAndHold(tester, sideFrame);
     expect(find.byType(ResultCard), findsNWidgets(2));
 
     await tester.tap(find.text('Terminar'));
@@ -221,6 +249,73 @@ void main() {
       find.text('Ponte de frente a la cámara, cuerpo entero'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('shows the live camera preview once the camera has started', (
+    tester,
+  ) async {
+    await openPractice(tester, [zenkutsuElement]);
+
+    expect(camera.isRunning, isTrue);
+    expect(find.byKey(FakePoseCamera.livePreviewKey), findsOneWidget);
+  });
+
+  testWidgets('back during practice returns to the page it was opened from', (
+    tester,
+  ) async {
+    await openPractice(tester, [zenkutsuElement], overGradePage: true);
+    await play(tester, 20, sideFrame);
+    expect(camera.isRunning, isTrue);
+
+    await tester.state<NavigatorState>(find.byType(Navigator)).maybePop();
+    await tester.pumpAndSettle();
+
+    expect(find.byType(PracticeScreen), findsNothing);
+    expect(find.text('grade page'), findsOneWidget);
+    expect(camera.isRunning, isFalse);
+  });
+
+  testWidgets('locks portrait while open and signals the end of the hold', (
+    tester,
+  ) async {
+    final calls = <MethodCall>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        calls.add(call);
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    List<Object?> argumentsOf(String method) => [
+      for (final call in calls)
+        if (call.method == method) call.arguments,
+    ];
+
+    await openPractice(tester, [zenkutsuElement]);
+    expect(argumentsOf('SystemChrome.setPreferredOrientations'), [
+      ['DeviceOrientation.portraitUp'],
+    ]);
+
+    calls.clear();
+    // Voice is on in this harness; the signal does not depend on it.
+    await play(tester, 16, sideFrame);
+    await play(tester, 44, sideFrame);
+    expect(argumentsOf('HapticFeedback.vibrate'), isEmpty);
+    await play(tester, 16, sideFrame);
+    expect(argumentsOf('HapticFeedback.vibrate'), [
+      'HapticFeedbackType.heavyImpact',
+    ]);
+    expect(argumentsOf('SystemSound.play'), ['SystemSoundType.click']);
+
+    tester.state<NavigatorState>(find.byType(Navigator)).pop();
+    await tester.pumpAndSettle();
+    expect(argumentsOf('SystemChrome.setPreferredOrientations').last, []);
   });
 
   testWidgets('back button cancels session', (tester) async {
@@ -264,7 +359,8 @@ void main() {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pumpAndSettle();
 
-    expect(camera.isRunning, isTrue);
+    // The review never holds the camera; "Repetir" opens it again.
+    expect(camera.isRunning, isFalse);
     expect(find.byType(PracticeScreen), findsOneWidget);
     expect(find.byType(ResultCard), findsOneWidget);
     expect(find.text('Terminar'), findsOneWidget);

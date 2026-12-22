@@ -126,6 +126,7 @@ class _Harness {
     InMemoryProgressRepository? progress,
     Duration savePhotoDelay = Duration.zero,
     Object? discardError,
+    void Function()? onHoldEnd,
   }) : progress = progress ?? InMemoryProgressRepository() {
     controller = PracticeSessionController(
       camera: camera,
@@ -150,6 +151,7 @@ class _Harness {
         }
       },
       clock: () => _performedAt,
+      onHoldEnd: onHoldEnd,
     )..addListener(_recordPhase);
     camera.jpeg = _jpeg;
   }
@@ -394,7 +396,7 @@ void main() {
     });
   });
 
-  test('repeatCurrent from review runs the chosen element again', () {
+  test('review releases the camera and repeat goes back to placement', () {
     fakeAsync((async) {
       final harness = _Harness(async, queue: [_zenkutsu, _kiba])
         ..start()
@@ -404,15 +406,30 @@ void main() {
         ..countdownAndHold(_front);
       final controller = harness.controller;
       expect(controller.phase, PracticePhase.review);
+      // Nobody stands in front of the camera while reading the summary.
+      expect(harness.camera.isRunning, isFalse);
+      expect(harness.camera.isDisposed, isFalse);
 
       controller.repeatCurrent(element: _zenkutsu);
       async.flushMicrotasks();
+      // The practitioner touched the phone: they must walk back into frame
+      // before anything is judged.
       expect(controller.current, same(_zenkutsu));
+      expect(controller.phase, PracticePhase.placement);
+      expect(controller.bodyInFrame, isFalse);
+      expect(harness.camera.isRunning, isTrue);
+      expect(harness.camera.startCount, 2);
+      expect(harness.voice.spoken.last, isNot('count 3'));
+
+      // Stepping in: frames that are not yet the stance do not start it.
+      harness.play(5, _front);
+      expect(controller.phase, PracticePhase.placement);
+      harness.place();
       expect(controller.phase, PracticePhase.countdown);
-      expect(harness.voice.spoken.last, 'count 3');
       harness.countdownAndHold(_defaultSide);
 
       expect(controller.phase, PracticePhase.review);
+      expect(harness.camera.isRunning, isFalse);
       expect(controller.outcomes.map((outcome) => outcome.element.id), [
         'zenkutsu-dachi',
         'kiba-dachi',
@@ -423,7 +440,10 @@ void main() {
       // Without an element it repeats the current one.
       controller.repeatCurrent();
       async.flushMicrotasks();
-      harness.countdownAndHold(_defaultSide);
+      expect(controller.phase, PracticePhase.placement);
+      harness
+        ..place()
+        ..countdownAndHold(_defaultSide);
       expect(controller.outcomes.last.element, same(_zenkutsu));
 
       controller.next();
@@ -431,6 +451,40 @@ void main() {
       expect(controller.phase, PracticePhase.finished);
       expect(harness.camera.isRunning, isFalse);
       expect(harness.camera.isDisposed, isTrue);
+    });
+  });
+
+  test('repeat that cannot reopen the camera finishes with a failure', () {
+    fakeAsync((async) {
+      final harness = _Harness(async)
+        ..start()
+        ..place()
+        ..countdownAndHold(_defaultSide);
+      harness.camera.startError = StateError('camera busy');
+
+      harness.controller.repeatCurrent();
+      async.flushMicrotasks();
+
+      expect(harness.controller.phase, PracticePhase.finished);
+      expect(harness.controller.failure, isStateError);
+      expect(harness.camera.isDisposed, isTrue);
+    });
+  });
+
+  test('cancel while the camera reopens for a repeat stays finished', () {
+    fakeAsync((async) {
+      final harness = _Harness(async)
+        ..start()
+        ..place()
+        ..countdownAndHold(_defaultSide);
+      harness.camera.startDelay = const Duration(seconds: 1);
+
+      harness.controller.repeatCurrent();
+      harness.controller.cancel();
+      async.elapse(const Duration(seconds: 2));
+
+      expect(harness.controller.phase, PracticePhase.finished);
+      expect(harness.controller.failure, isNull);
     });
   });
 
@@ -584,6 +638,74 @@ void main() {
         harness.controller.outcomes.single.frame!.timestampMs,
         photoTimestamp,
       );
+      expect(harness.controller.outcomes.single.photo, _jpeg);
+    });
+  });
+
+  test('a photo taken out of view is dropped; the skeleton stays', () {
+    fakeAsync((async) {
+      final harness = _Harness(async)
+        ..start()
+        ..place();
+      final holdStart = async.elapsed.inMilliseconds + 3000;
+
+      // The last frame before the photo (half of a 2 s hold) is seen from
+      // the front: that picture would not match the judged skeleton.
+      harness.countdownAndHold(
+        (t) => t == holdStart + 900 ? _front(t) : _side(t),
+      );
+
+      final outcome = harness.controller.outcomes.single;
+      expect(outcome.result, isA<Evaluated>());
+      expect(outcome.photo, isNull);
+      expect(outcome.frame, isNotNull);
+      expect(outcome.frame!.timestampMs, isNot(holdStart + 900));
+      expect(harness.savedPhotos, isEmpty);
+      expect(harness.progress.saved.single.photoPath, isNull);
+    });
+  });
+
+  test('end of the hold is signalled even with the voice off', () {
+    fakeAsync((async) {
+      var signals = 0;
+      int? signalPhaseIndex;
+      late _Harness harness;
+      harness =
+          _Harness(
+              async,
+              settings: const AppSettings(
+                holdSeconds: _holdSeconds,
+                voiceEnabled: false,
+              ),
+              onHoldEnd: () {
+                signals++;
+                signalPhaseIndex = harness.phases.length;
+              },
+            )
+            ..start()
+            ..place();
+      async.elapse(const Duration(seconds: 3));
+      harness.play(_holdSeconds * 10 - 1, _defaultSide);
+      expect(signals, 0);
+
+      harness.play(2, _defaultSide);
+
+      expect(signals, 1);
+      expect(harness.phases[signalPhaseIndex! - 1], PracticePhase.evaluating);
+      expect(harness.voice.callCount, 0);
+    });
+  });
+
+  test('a failing end-of-hold signal does not stop the session', () {
+    fakeAsync((async) {
+      final harness =
+          _Harness(async, onHoldEnd: () => throw StateError('no vibrator'))
+            ..start()
+            ..place()
+            ..countdownAndHold(_defaultSide);
+
+      expect(harness.controller.phase, PracticePhase.review);
+      expect(harness.controller.failure, isNull);
     });
   });
 

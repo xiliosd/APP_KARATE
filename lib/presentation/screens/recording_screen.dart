@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../application/recording_controller.dart';
+import '../../data/platform/portrait_lock.dart';
 import '../../data/pose/pose_camera.dart';
 import '../../dependencies_scope.dart';
 import '../../domain/pose/pose_frame.dart';
@@ -50,6 +51,7 @@ class _RecordingScreenState extends State<RecordingScreen>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    unawaited(PortraitLock.lock());
   }
 
   @override
@@ -88,6 +90,7 @@ class _RecordingScreenState extends State<RecordingScreen>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    unawaited(PortraitLock.release());
     _countdownTimer?.cancel();
     unawaited(_frameSubscription?.cancel());
     _controller

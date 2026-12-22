@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../application/practice_session_controller.dart';
+import '../../data/platform/hold_end_signal.dart';
+import '../../data/platform/portrait_lock.dart';
 import '../../data/platform/screen_awake.dart';
 import '../../data/pose/pose_camera.dart';
 import '../../data/progress/temporary_photo_store.dart';
@@ -50,17 +52,17 @@ class _PracticeScreenState extends State<PracticeScreen>
   bool _starting = false;
   bool _leaving = false;
 
-  /// Built once from the camera the controller drives, so rebuilds do not
-  /// recreate the native preview.
-  Widget? _previewWidget;
+  /// The camera the controller drives. Its preview is asked for on every
+  /// build: it only exists once the camera is open (and again after the
+  /// review released it), and the native texture is not recreated.
   PoseCamera? _camera;
-  bool _cameraPausedInReview = false;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     unawaited(ScreenAwake.keepOn(true));
+    unawaited(PortraitLock.lock());
   }
 
   @override
@@ -84,7 +86,6 @@ class _PracticeScreenState extends State<PracticeScreen>
     final photoStore = widget.photoStore ?? TemporaryPhotoStore();
     final camera = dependencies.createPoseCamera();
     _camera = camera;
-    _previewWidget = camera.buildPreview();
     final controller = PracticeSessionController(
       camera: camera,
       voice: dependencies.voiceService,
@@ -96,6 +97,7 @@ class _PracticeScreenState extends State<PracticeScreen>
       languageCode: languageCode,
       savePhoto: photoStore.save,
       discardPhoto: photoStore.discard,
+      onHoldEnd: signalHoldEnd,
     )..addListener(_onControllerChanged);
     setState(() => _controller = controller);
     _starting = true;
@@ -124,12 +126,17 @@ class _PracticeScreenState extends State<PracticeScreen>
     }
   }
 
-  /// Closes the screen once, with a short message if there is one.
+  /// Closes the screen once, with a short message if there is one. When the
+  /// route is no longer on top (the back button already popped it), nothing
+  /// is popped: that would close the page underneath.
   void _leave({String? message}) {
     if (_leaving || !mounted) {
       return;
     }
     _leaving = true;
+    if (ModalRoute.of(context)?.isCurrent == false) {
+      return;
+    }
     final strings = AppLocalizations.of(context);
     // Never the error itself: it can carry paths from the device.
     final text =
@@ -147,36 +154,15 @@ class _PracticeScreenState extends State<PracticeScreen>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     // `inactive` alone happens with the permission dialog; only leaving the
     // foreground matters.
-    if (state == AppLifecycleState.resumed) {
-      unawaited(_restartCameraIfPaused());
-      return;
-    }
     if (state != AppLifecycleState.paused &&
         state != AppLifecycleState.hidden) {
       return;
     }
     final phase = _controller?.phase;
-    if (phase == PracticePhase.review) {
-      // The summary is kept (its attempts are saved); only the camera is
-      // released, and it comes back on resume for "Repetir".
-      _cameraPausedInReview = true;
-      unawaited(_camera?.stop());
-    } else if (phase != PracticePhase.finished) {
+    // The review keeps its summary (its attempts are saved) and has already
+    // released the camera; any other phase is a half-made repetition.
+    if (phase != PracticePhase.review && phase != PracticePhase.finished) {
       unawaited(_controller?.cancel());
-    }
-  }
-
-  Future<void> _restartCameraIfPaused() async {
-    if (!_cameraPausedInReview) {
-      return;
-    }
-    _cameraPausedInReview = false;
-    try {
-      await _camera?.start();
-    } on Object {
-      if (mounted) {
-        _leave(message: AppLocalizations.of(context).practiceCameraError);
-      }
     }
   }
 
@@ -184,6 +170,7 @@ class _PracticeScreenState extends State<PracticeScreen>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     unawaited(ScreenAwake.keepOn(false));
+    unawaited(PortraitLock.release());
     _controller
       ?..removeListener(_onControllerChanged)
       ..dispose();
@@ -196,6 +183,11 @@ class _PracticeScreenState extends State<PracticeScreen>
     final controller = _controller;
     return PopScope(
       onPopInvokedWithResult: (didPop, result) {
+        // The route is already gone: the end of the session must not pop
+        // again (that would close the page underneath).
+        if (didPop) {
+          _leaving = true;
+        }
         unawaited(controller?.cancel());
       },
       child: Scaffold(
@@ -277,7 +269,7 @@ class _PracticeScreenState extends State<PracticeScreen>
         Semantics(
           image: true,
           label: strings.practicePreviewLabel,
-          child: ExcludeSemantics(child: _previewWidget!),
+          child: ExcludeSemantics(child: _camera!.buildPreview()),
         ),
         if (frame != null) CustomPaint(painter: SkeletonPainter(frame)),
       ],
