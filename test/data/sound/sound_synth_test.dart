@@ -25,20 +25,18 @@ double _magnitudeAt(List<int> samples, double frequency) {
   return math.sqrt(real * real + imaginary * imaginary);
 }
 
-/// The strongest frequency between 40 Hz and 4 kHz, in 2 Hz steps, over
-/// the first half second (where the gong is loudest).
-double _dominantFrequency(Int16List pcm) {
-  final window = pcm.sublist(0, _samplesIn(const Duration(milliseconds: 500)));
-  var bestFrequency = 0.0;
-  var bestMagnitude = -1.0;
-  for (var frequency = 40.0; frequency <= 4000; frequency += 2) {
-    final magnitude = _magnitudeAt(window, frequency);
-    if (magnitude > bestMagnitude) {
-      bestMagnitude = magnitude;
-      bestFrequency = frequency;
-    }
+/// Magnitudes of [samples] from 40 Hz to 4 kHz in 5 Hz steps.
+Map<double, double> _spectrum(List<int> samples) => {
+  for (var frequency = 40.0; frequency <= 4000; frequency += 5)
+    frequency: _magnitudeAt(samples, frequency),
+};
+
+double _rms(List<int> samples) {
+  var sum = 0.0;
+  for (final sample in samples) {
+    sum += sample * sample;
   }
-  return bestFrequency;
+  return math.sqrt(sum / samples.length);
 }
 
 void expectCleanEnvelope(Int16List pcm) {
@@ -79,8 +77,37 @@ void main() {
       expectCleanEnvelope(pcm);
     });
 
-    test('dominant frequency is a deep gong between 100 and 160 Hz', () {
-      expect(_dominantFrequency(pcm), inInclusiveRange(100, 160));
+    // Phone speakers barely play below 300–400 Hz: the deep body must be
+    // there, but the strike that carries to 2–3 m sits at 500–1500 Hz.
+    group('spectrum of the first 300 ms', () {
+      final spectrum = _spectrum(
+        pcm.sublist(0, _samplesIn(const Duration(milliseconds: 300))),
+      );
+      final peak = spectrum.values.reduce(math.max);
+      double strongestIn(double low, double high) => spectrum.entries
+          .where((entry) => entry.key >= low && entry.key <= high)
+          .map((entry) => entry.value)
+          .reduce(math.max);
+      double energyIn(double low, double high) => spectrum.entries
+          .where((entry) => entry.key >= low && entry.key <= high)
+          .fold(0, (sum, entry) => sum + entry.value * entry.value);
+
+      test('has a strong deep component between 100 and 160 Hz', () {
+        expect(strongestIn(100, 160), greaterThanOrEqualTo(0.25 * peak));
+      });
+
+      test('has a strike between 500 and 1500 Hz a phone can play', () {
+        expect(strongestIn(500, 1500), greaterThanOrEqualTo(0.25 * peak));
+        expect(
+          energyIn(500, 1500),
+          greaterThanOrEqualTo(0.2 * energyIn(40, 4000)),
+        );
+      });
+    });
+
+    test('is loud: RMS of the first second above 25 % of full scale', () {
+      final firstSecond = pcm.sublist(0, soundSampleRate);
+      expect(_rms(firstSecond), greaterThan(0.25 * 32767));
     });
 
     test('still rings after two seconds (long decay)', () {

@@ -23,21 +23,28 @@ Int16List? _hyoshigi;
 
 /// A deep temple gong, like the one that ends a round in the dojo: an
 /// inharmonic stack of partials over a 120 Hz fundamental, each with a
-/// slightly detuned twin so it beats, a short noisy mallet strike and a long
-/// decay in which the high partials die first.
+/// slightly detuned twin so it beats, a noisy mallet strike and a long decay
+/// in which the high partials die first.
+///
+/// A phone speaker barely plays below 300–400 Hz, so the 120 Hz body is
+/// mostly felt as the "gong" character; what is heard at 2–3 m is the strike
+/// partials at 500–1500 Hz and the mallet. A gentle soft clip then raises the
+/// loudness without clipping.
 Int16List synthesizeGong() {
   const fundamental = 120.0;
   const duration = 3.0;
   // Ratios of a large flat gong (inharmonic, unlike a bell's).
-  const ratios = [1.0, 1.48, 2.16, 2.75, 3.4];
-  const amplitudes = [1.0, 0.55, 0.38, 0.25, 0.16];
+  // The last four (≈ 560–1340 Hz) are the strike partials.
+  const ratios = [1.0, 1.48, 2.16, 2.75, 3.4, 4.7, 6.3, 8.6, 11.2];
+  const amplitudes = [1.0, 0.55, 0.38, 0.25, 0.16, 0.8, 0.7, 0.5, 0.35];
   // Seconds for each partial to fall to 1/e.
-  const decays = [1.2, 0.85, 0.6, 0.42, 0.3];
+  const decays = [1.2, 0.85, 0.6, 0.42, 0.3, 0.5, 0.38, 0.28, 0.2];
   const twinAmplitude = 0.35;
-  const malletDuration = 0.02;
-  const malletDecay = 0.004;
-  const malletAmplitude = 0.25;
+  const malletDuration = 0.03;
+  const malletDecay = 0.006;
+  const malletAmplitude = 0.6;
   const fadeOut = 0.4;
+  const softClipDrive = 2.5;
 
   final length = (duration * soundSampleRate).round();
   final samples = Float64List(length);
@@ -57,14 +64,15 @@ Int16List synthesizeGong() {
               twinAmplitude * math.sin(2 * math.pi * twinFrequency * time));
     }
     if (time < malletDuration) {
-      // One-pole low-pass: a soft mallet, not a hiss.
-      malletNoise += 0.3 * ((random.nextDouble() * 2 - 1) - malletNoise);
+      // One-pole low-pass (≈ 5 kHz): a felt mallet, not a hiss.
+      malletNoise += 0.5 * ((random.nextDouble() * 2 - 1) - malletNoise);
       value += malletAmplitude * math.exp(-time / malletDecay) * malletNoise;
     }
     samples[i] = value;
   }
   _rampIn(samples, const Duration(milliseconds: 2));
   _fadeOut(samples, fadeOut);
+  _softClip(samples, softClipDrive);
   return _normalise(samples);
 }
 
@@ -141,6 +149,27 @@ void _fadeOut(Float64List samples, double seconds) {
     final progress = (i + 1) / length;
     samples[start + i] *= 0.5 * (1 + math.cos(math.pi * progress));
   }
+}
+
+/// A tanh curve over the signal scaled to ±1: quiet parts are raised about
+/// [drive] times, peaks are rounded instead of clipped; zero stays zero, so
+/// the faded tail still ends in silence.
+void _softClip(Float64List samples, double drive) {
+  var peak = 0.0;
+  for (final sample in samples) {
+    peak = math.max(peak, sample.abs());
+  }
+  if (peak == 0) {
+    return;
+  }
+  for (var i = 0; i < samples.length; i++) {
+    samples[i] = _tanh(drive * samples[i] / peak);
+  }
+}
+
+double _tanh(double x) {
+  final e = math.exp(2 * x);
+  return (e - 1) / (e + 1);
 }
 
 Int16List _normalise(Float64List samples) {
