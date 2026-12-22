@@ -9,6 +9,7 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
+import java.util.concurrent.RejectedExecutionException
 
 class MainActivity : FlutterActivity() {
     // Sounds may overlap (a hyoshigi right after the gong's tail), so each
@@ -39,7 +40,14 @@ class MainActivity : FlutterActivity() {
                     if (pcm == null || pcm.isEmpty() || sampleRate == null || sampleRate <= 0) {
                         result.error("bad_arguments", "pcm and sampleRate are required", null)
                     } else {
-                        soundExecutor.execute { playPcm(pcm, sampleRate) }
+                        // After onDestroy the activity is going away: silence.
+                        if (!soundExecutor.isShutdown) {
+                            try {
+                                soundExecutor.execute { playPcm(pcm, sampleRate) }
+                            } catch (_: RejectedExecutionException) {
+                                // Shut down between the check and the call.
+                            }
+                        }
                         result.success(null)
                     }
                 } else {
@@ -49,11 +57,17 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onDestroy() {
-        soundExecutor.shutdown()
+        // Interrupts workers sleeping through a sound; each still releases
+        // its track in `finally`.
+        soundExecutor.shutdownNow()
         super.onDestroy()
     }
 
-    /** Plays 16-bit mono PCM once and releases the track; runs off the UI thread. */
+    /**
+     * Plays 16-bit mono PCM once and releases the track; runs off the UI thread.
+     * Sleeping for the sound's length is simpler and more reliable than a
+     * playback marker on a static track, which some devices never report.
+     */
     private fun playPcm(pcm: ByteArray, sampleRate: Int) {
         var track: AudioTrack? = null
         try {
@@ -81,6 +95,9 @@ class MainActivity : FlutterActivity() {
             val durationMs = pcm.size / 2 * 1000L / sampleRate
             Thread.sleep(durationMs + RELEASE_MARGIN_MS)
             track.stop()
+        } catch (_: InterruptedException) {
+            // Shut down mid-sound (onDestroy): keep the flag for the pool.
+            Thread.currentThread().interrupt()
         } catch (_: Exception) {
             // No sound is better than a crash mid-practice.
         } finally {
