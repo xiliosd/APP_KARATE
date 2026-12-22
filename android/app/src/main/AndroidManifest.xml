@@ -2,7 +2,13 @@
     <!-- La cámara solo alimenta la detección de pose en el teléfono; no se graban imágenes. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="true" />
+    <!-- Sin copia de seguridad de Android (Auto Backup ni transferencia entre equipos): las fotos,
+         el progreso y los ajustes nunca salen del teléfono. dataExtractionRules rige en Android 12+;
+         allowBackup y fullBackupContent en las versiones anteriores. -->
     <application
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:label="Karate"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
@@ -40,6 +46,10 @@
 
          In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
     <queries>
+        <!-- flutter_tts necesita ver el motor de voz del sistema desde Android 11 (API 30). -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE"/>
+        </intent>
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
