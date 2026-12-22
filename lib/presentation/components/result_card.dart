@@ -6,7 +6,6 @@ import '../../domain/evaluation/body_geometry.dart';
 import '../../domain/pose/landmark_type.dart';
 import '../../domain/pose/pose_frame.dart';
 import '../../domain/program/body_point.dart';
-import '../../domain/program/element.dart';
 import '../../domain/program/metric.dart';
 import '../../l10n/app_localizations.dart';
 import 'skeleton_painter.dart';
@@ -122,7 +121,7 @@ class ResultCard extends StatelessWidget {
       NotEvaluable() => strings.resultPhotoLabelNotEvaluable(name),
     };
     final highlighted = result is Evaluated && frame != null
-        ? highlightedLandmarks(result, outcome.element, frame)
+        ? highlightedLandmarks(result, frame)
         : const <LandmarkType>{};
     return Semantics(
       image: true,
@@ -324,19 +323,14 @@ String _bodyNotVisibleText(AppLocalizations strings, List<BodyJoint> missing) {
 }
 
 /// Landmarks to draw thicker: those a failing criterion measures, resolved
-/// in [frame] with the engine's rules (front view faces right; side view
-/// uses [detectFacing]; `front`/`back` follow the leading ankle), so a
-/// failing front knee never paints the correct back knee. For an angle it is
-/// the joint where the angle is; the reference points of an offset only
-/// normalise it, so they are not blamed.
-Set<LandmarkType> highlightedLandmarks(
-  Evaluated result,
-  KarateElement element,
-  PoseFrame frame,
-) {
-  final facing = element.cameraView == CameraView.front
-      ? Facing.right
-      : detectFacing(frame);
+/// in [frame] with what the engine judged: [Evaluated.facing] for the front
+/// and back legs and [CriterionResult.side] for an `each` criterion, never
+/// guessed again from the frame. So a failing front knee never paints the
+/// correct back knee, nor one bad knee both. For an angle it is the joint
+/// where the angle is; the reference points of an offset only normalise it,
+/// so they are not blamed.
+Set<LandmarkType> highlightedLandmarks(Evaluated result, PoseFrame frame) {
+  final facing = result.facing;
   final landmarks = <LandmarkType>{};
   for (final criterionResult in result.results) {
     if (criterionResult.deviation == Deviation.none) {
@@ -349,7 +343,9 @@ Set<LandmarkType> highlightedLandmarks(
       NormalizedOffsetMetric() => [metric.a, metric.b],
     };
     for (final point in points) {
-      landmarks.addAll(landmarksOf(frame, point, facing));
+      landmarks.addAll(
+        landmarksOf(frame, point, facing, eachSide: criterionResult.side),
+      );
     }
   }
   return landmarks;

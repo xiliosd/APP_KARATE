@@ -3,7 +3,10 @@ import 'dart:typed_data';
 import 'package:app_karate/application/practice_session_controller.dart';
 import 'package:app_karate/domain/evaluation/evaluation_result.dart';
 import 'package:app_karate/domain/evaluation/body_geometry.dart';
+import 'package:app_karate/domain/evaluation/posture_evaluator.dart';
+import 'package:app_karate/domain/evaluation/strictness.dart';
 import 'package:app_karate/domain/pose/landmark_type.dart';
+import 'package:app_karate/domain/pose/pose_frame.dart';
 import 'package:app_karate/domain/program/body_point.dart';
 import 'package:app_karate/domain/program/element.dart';
 import 'package:app_karate/domain/program/localized_text.dart';
@@ -61,6 +64,7 @@ RepetitionOutcome _evaluatedOutcome({
       notChecked: const [
         LocalizedText({'es': 'Peso en la pierna delantera'}),
       ],
+      facing: Facing.right,
     ),
     frame: sideFrame(0),
     photo: photo,
@@ -91,7 +95,11 @@ ResultCard _card(RepetitionOutcome outcome, {VoidCallback? onRepeat}) {
   );
 }
 
-Evaluated _failing(KarateElement element, int index) {
+Evaluated _failing(
+  KarateElement element,
+  int index, {
+  Facing facing = Facing.right,
+}) {
   return Evaluated(
     score: 50,
     results: [
@@ -105,6 +113,7 @@ Evaluated _failing(KarateElement element, int index) {
     ],
     representativeFrameIndex: 0,
     notChecked: const [],
+    facing: facing,
   );
 }
 
@@ -120,8 +129,7 @@ void main() {
       );
 
       final highlighted = highlightedLandmarks(
-        _failing(zenkutsuElement, 0),
-        zenkutsuElement,
+        _failing(zenkutsuElement, 0, facing: facing),
         frame,
       );
 
@@ -140,14 +148,55 @@ void main() {
       frontLeg: BodySide.right,
     );
 
-    expect(
-      highlightedLandmarks(
-        _failing(zenkutsuElement, 1),
-        zenkutsuElement,
+    expect(highlightedLandmarks(_failing(zenkutsuElement, 1), frame), {
+      LandmarkType.leftKnee,
+    });
+  });
+
+  test('one-sided kiba knee failure highlights only that knee', () {
+    // Straighten the left knee only: the right one stays at the target.
+    PoseFrame withStraightLeftKnee(int timestampMs) {
+      final frame = frontFrame(timestampMs);
+      final hip = frame.landmarks[LandmarkType.leftHip]!;
+      final ankle = frame.landmarks[LandmarkType.leftAnkle]!;
+      return editFrame(
         frame,
-      ),
-      {LandmarkType.leftKnee},
+        moved: {
+          LandmarkType.leftKnee: (
+            x: (hip.x + ankle.x) / 2,
+            y: (hip.y + ankle.y) / 2,
+          ),
+        },
+      );
+    }
+
+    final frames = [for (var i = 0; i < 30; i++) withStraightLeftKnee(i * 33)];
+    final result = const PostureEvaluator().evaluate(
+      frames,
+      kibaElement,
+      Strictness.normal,
+    ) as Evaluated;
+    final frame = frames[result.representativeFrameIndex];
+
+    expect(result.results.single.side, BodySide.left);
+    expect(highlightedLandmarks(result, frame), {LandmarkType.leftKnee});
+  });
+
+  test('highlight uses the facing the engine judged, not the frame', () {
+    // The frame alone looks like facing left with the right leg in front;
+    // the engine judged it facing right, where the left leg leads.
+    final frame = buildSideStance(
+      frontKneeAngle: 100,
+      backKneeAngle: 175,
+      stanceLengthInShoulderWidths: 2.5,
+      facing: Facing.left,
+      frontLeg: BodySide.right,
     );
+    expect(detectFacing(frame), Facing.left);
+
+    expect(highlightedLandmarks(_failing(zenkutsuElement, 0), frame), {
+      LandmarkType.leftKnee,
+    });
   });
 
   testWidgets('shows japanese name, score and corrections in order', (

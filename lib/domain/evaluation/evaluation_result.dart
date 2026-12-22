@@ -1,4 +1,5 @@
 import '../program/body_point.dart';
+import 'body_geometry.dart';
 import '../program/criterion.dart';
 import '../program/localized_text.dart';
 
@@ -12,9 +13,14 @@ class CriterionResult {
     required this.measured,
     required this.score,
     required this.deviation,
+    this.side,
   });
 
   final Criterion criterion;
+
+  /// For a criterion measured on each side (`each`), the side kept because
+  /// it scored worse (`left` or `right`); null for any other criterion.
+  final BodySide? side;
 
   /// Median of the metric over the usable frames.
   final double measured;
@@ -53,6 +59,7 @@ class Evaluated extends EvaluationResult {
     required this.results,
     required this.representativeFrameIndex,
     required this.notChecked,
+    required this.facing,
   });
 
   /// From 0 to 100, weighted by each criterion's weight.
@@ -67,4 +74,9 @@ class Evaluated extends EvaluationResult {
 
   /// Aspects of the posture the camera cannot check.
   final List<LocalizedText> notChecked;
+
+  /// The facing the criteria were measured with, which decides the front
+  /// and back legs. Whoever shows the result uses it instead of guessing
+  /// again from one frame.
+  final Facing facing;
 }

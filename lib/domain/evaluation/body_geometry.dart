@@ -57,6 +57,17 @@ Facing detectFacing(PoseFrame frame) {
   return Facing.right;
 }
 
+/// The facing a camera view imposes, or null when it must be detected.
+///
+/// In a front view the nose sits between the shoulders and the toes point
+/// at the camera, so detecting would be a coin toss that flips the sign of
+/// every horizontal measure. The practitioner faces the camera there (their
+/// left at image +x), which [Facing.right] describes; a back to the camera
+/// is not supported. The one place this rule lives.
+Facing? facingFixedByView(CameraView? view) {
+  return view == CameraView.front ? Facing.right : null;
+}
+
 /// The camera view from the shoulder spread relative to the torso length;
 /// null for a three-quarter view or when shoulders or hips are missing.
 CameraView? detectView(PoseFrame frame) {

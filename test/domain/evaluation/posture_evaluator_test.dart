@@ -505,6 +505,49 @@ void main() {
     }
   });
 
+  test('each side result records which side failed', () {
+    final element = _element([
+      _criterion('knees', _eachKnee, target: 90, tolerance: 10),
+    ]);
+
+    // The straight back knee fails: it is the left leg, then the right.
+    for (final (frontLeg, failing) in [
+      (BodySide.right, BodySide.left),
+      (BodySide.left, BodySide.right),
+    ]) {
+      final result = _evaluated(_sequence(frontLeg: frontLeg), element);
+      expect(result.results.single.side, failing);
+    }
+  });
+
+  test('results of non-each criteria have no side', () {
+    final result = _evaluated(_sequence(frontKneeAngle: 120), _zenkutsu);
+
+    expect(result.results.map((item) => item.side), everyElement(isNull));
+  });
+
+  test('evaluated result keeps the facing it judged with', () {
+    expect(_evaluated(_sequence(), _zenkutsu).facing, Facing.right);
+    expect(
+      _evaluated(_sequence(facing: Facing.left), _zenkutsu).facing,
+      Facing.left,
+    );
+    // A front view always counts as facing right, whatever the nose says.
+    final front = _element([
+      _criterion('knees', _eachKnee, target: 130, tolerance: 10),
+    ], cameraView: CameraView.front);
+    final frames = [
+      for (var index = 0; index < _frameCount; index++)
+        buildFrontStance(
+          feetWidthInShoulderWidths: 2,
+          kneeAngle: 130,
+          facing: Facing.left,
+          timestampMs: index * _frameIntervalMs,
+        ),
+    ];
+    expect(_evaluated(frames, front).facing, Facing.right);
+  });
+
   test('score is weighted', () {
     // Back knee at 170.05° against 180 ± 5: d just under 2 × tol, so the
     // score is 0.5 (plus a hair to keep 87.5 off the rounding edge).

@@ -286,4 +286,9 @@ void main() {
       );
     });
   });
+
+  test('only a front view fixes the facing', () {
+    expect(facingFixedByView(CameraView.front), Facing.right);
+    expect(facingFixedByView(CameraView.side), isNull);
+  });
 }

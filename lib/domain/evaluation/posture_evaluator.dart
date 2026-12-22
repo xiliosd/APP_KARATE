@@ -60,14 +60,9 @@ class PostureEvaluator {
       return const NotEvaluable(NotEvaluableReason.tooFewFrames);
     }
     // Front and back legs depend on the facing, so it is settled before
-    // checking which points are visible. In a front view the nose sits
-    // between the shoulders and the toes point at the camera, so the vote
-    // would be a coin toss that flips the sign of every horizontal measure.
-    // The practitioner faces the camera there (their left at image +x),
-    // which Facing.right describes; a back to the camera is not supported.
-    final facing = view == CameraView.front
-        ? Facing.right
-        : _majorityFacing(frames, inView);
+    // checking which points are visible: fixed by a front view, otherwise
+    // voted by the in-view frames.
+    final facing = facingFixedByView(view) ?? _majorityFacing(frames, inView);
     final lowJointsByFrame = <int, Set<BodyJoint>>{};
     final samples = [
       for (final criterion in element.criteria)
@@ -90,6 +85,7 @@ class PostureEvaluator {
           ? _closestToMedians(scored, inView)
           : _nearestInTime(frames, inView, representativeTimestampMs),
       notChecked: element.notChecked,
+      facing: facing,
     );
   }
 
@@ -98,9 +94,7 @@ class PostureEvaluator {
   /// whole posture can be measured. Lets the practice screen wait until the
   /// body is in frame instead of recording a repetition it cannot judge.
   Set<BodyJoint> unseenJoints(PoseFrame frame, KarateElement element) {
-    final facing = element.cameraView == CameraView.front
-        ? Facing.right
-        : detectFacing(frame);
+    final facing = facingFixedByView(element.cameraView) ?? detectFacing(frame);
     final unseen = <BodyJoint>{};
     for (final criterion in element.criteria) {
       final sides = usesEachSide(criterion.metric)
@@ -234,7 +228,8 @@ class PostureEvaluator {
     final criterion = sample.criterion;
     final tolerance = criterion.tolerance * strictness.toleranceFactor;
     _ScoredCriterion? worst;
-    for (final values in sample.valuesBySide.values) {
+    for (final MapEntry(key: side, value: values)
+        in sample.valuesBySide.entries) {
       final measured = _median(values.values.toList());
       final distance = (measured - criterion.target).abs();
       final score = distance <= tolerance
@@ -251,6 +246,7 @@ class PostureEvaluator {
           measured: measured,
           score: score,
           deviation: deviation,
+          side: side,
         ),
         values,
         tolerance,
