@@ -64,7 +64,8 @@ omitida ("skipped"); en cuanto copies grabaciones a `test/fixtures/recordings/` 
    adb pull /sdcard/Android/data/co.appkarate.app_karate/files/recordings test/fixtures/recordings
    ```
 
-   (si queda una subcarpeta `recordings/`, mover los `.json` un nivel arriba). Cada archivo es
+   (si la carpeta ya existe, `adb pull` crea `recordings/recordings/`: la prueba busca los
+   `.json` en subcarpetas, no hace falta moverlos). Cada archivo es
    `<elemento>__<etiqueta>__<yyyyMMdd-HHmmss>.json` con `formatVersion`, `elementId`, `label`,
    `expectedView`, `recordedAt` y `frames` (33 puntos por cuadro; en piernas, índices 23–32,
    `likelihood > 0.5` en la mayoría). Si ML Kit no detecta bien a 2–3 m, anotarlo antes de seguir.

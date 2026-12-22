@@ -4,6 +4,7 @@ import 'package:app_karate/application/settings_controller.dart';
 import 'package:app_karate/data/recording/recording_repository.dart';
 import 'package:app_karate/data/settings/app_settings.dart';
 import 'package:app_karate/dependencies_scope.dart';
+import 'package:app_karate/domain/evaluation/posture_evaluator.dart';
 import 'package:app_karate/domain/program/program.dart';
 import 'package:app_karate/l10n/app_localizations.dart';
 import 'package:app_karate/presentation/settings_scope.dart';
@@ -19,6 +20,7 @@ class ScreenHarness {
   ScreenHarness({
     AppSettings settings = const AppSettings(),
     Map<String, dynamic>? programJson,
+    PostureEvaluator evaluator = const PostureEvaluator(),
   }) : settingsRepository = FakeSettingsRepository(settings),
        program = Program.fromJson(programJson ?? buildProgramJson()) {
     programRepository = FakeProgramRepository(program);
@@ -29,6 +31,7 @@ class ScreenHarness {
       progressRepository: progress,
       settingsRepository: settingsRepository,
       voiceService: voice,
+      evaluator: evaluator,
     );
   }
 

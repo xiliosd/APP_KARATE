@@ -3,7 +3,7 @@
 Aquí van las grabaciones hechas con el **modo grabación** de la app (Ajustes → Modo grabación)
 y copiadas del teléfono con `adb pull`. Solo contienen puntos del cuerpo, nunca imágenes.
 
-`test/content/recorded_fixtures_test.dart` evalúa cada archivo `*.json` de esta carpeta con el
+`test/content/recorded_fixtures_test.dart` evalúa cada archivo `*.json` de esta carpeta y de sus subcarpetas (por si `adb pull` crea `recordings/recordings/`) con el
 programa de `assets/programs/liga-bogota.json` y exigencia normal.
 
 ## Nombre del archivo
