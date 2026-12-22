@@ -253,6 +253,23 @@ void main() {
     expect(progress.saved, isEmpty);
   });
 
+  testWidgets('app paused in review keeps the summary', (tester) async {
+    await openPractice(tester, [zenkutsuElement]);
+    await placeAndHold(tester, sideFrame);
+    expect(find.byType(ResultCard), findsOneWidget);
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await tester.pump();
+    expect(camera.isRunning, isFalse);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+
+    expect(camera.isRunning, isTrue);
+    expect(find.byType(PracticeScreen), findsOneWidget);
+    expect(find.byType(ResultCard), findsOneWidget);
+    expect(find.text('Terminar'), findsOneWidget);
+  });
+
   testWidgets('inactive alone does not cancel', (tester) async {
     await openPractice(tester, [zenkutsuElement]);
 

@@ -2,7 +2,10 @@ import 'dart:typed_data';
 
 import 'package:app_karate/application/practice_session_controller.dart';
 import 'package:app_karate/domain/evaluation/evaluation_result.dart';
+import 'package:app_karate/domain/evaluation/body_geometry.dart';
+import 'package:app_karate/domain/pose/landmark_type.dart';
 import 'package:app_karate/domain/program/body_point.dart';
+import 'package:app_karate/domain/program/element.dart';
 import 'package:app_karate/domain/program/localized_text.dart';
 import 'package:app_karate/l10n/app_localizations.dart';
 import 'package:app_karate/presentation/components/result_card.dart';
@@ -10,9 +13,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../support/stance_elements.dart';
+import '../../support/synthetic_pose.dart';
 
 RepetitionOutcome _evaluatedOutcome({
   Deviation frontDeviation = Deviation.low,
+  bool failingFirstInProgram = true,
   Uint8List? photo,
   bool saved = true,
 }) {
@@ -21,20 +26,37 @@ RepetitionOutcome _evaluatedOutcome({
     element: element,
     result: Evaluated(
       score: 72,
-      results: [
-        CriterionResult(
-          criterion: element.criteria[0],
-          measured: 100,
-          score: 0.4,
-          deviation: frontDeviation,
-        ),
-        CriterionResult(
-          criterion: element.criteria[1],
-          measured: 175,
-          score: 1,
-          deviation: Deviation.none,
-        ),
-      ],
+      results: failingFirstInProgram
+          ? [
+              CriterionResult(
+                criterion: element.criteria[0],
+                measured: 100,
+                score: 0.4,
+                deviation: frontDeviation,
+              ),
+              CriterionResult(
+                criterion: element.criteria[1],
+                measured: 175,
+                score: 1,
+                deviation: Deviation.none,
+              ),
+            ]
+          // The engine lists the failing criterion first even when the
+          // program lists it second.
+          : [
+              CriterionResult(
+                criterion: element.criteria[1],
+                measured: 150,
+                score: 0.3,
+                deviation: Deviation.high,
+              ),
+              CriterionResult(
+                criterion: element.criteria[0],
+                measured: 120,
+                score: 1,
+                deviation: Deviation.none,
+              ),
+            ],
       representativeFrameIndex: 0,
       notChecked: const [
         LocalizedText({'es': 'Peso en la pierna delantera'}),
@@ -69,7 +91,65 @@ ResultCard _card(RepetitionOutcome outcome, {VoidCallback? onRepeat}) {
   );
 }
 
+Evaluated _failing(KarateElement element, int index) {
+  return Evaluated(
+    score: 50,
+    results: [
+      for (var i = 0; i < element.criteria.length; i++)
+        CriterionResult(
+          criterion: element.criteria[i],
+          measured: 100,
+          score: i == index ? 0.3 : 1,
+          deviation: i == index ? Deviation.low : Deviation.none,
+        ),
+    ],
+    representativeFrameIndex: 0,
+    notChecked: const [],
+  );
+}
+
 void main() {
+  for (final facing in Facing.values) {
+    test('front knee failure highlights only the leading leg ($facing)', () {
+      final frame = buildSideStance(
+        frontKneeAngle: 100,
+        backKneeAngle: 175,
+        stanceLengthInShoulderWidths: 2.5,
+        facing: facing,
+        frontLeg: BodySide.right,
+      );
+
+      final highlighted = highlightedLandmarks(
+        _failing(zenkutsuElement, 0),
+        zenkutsuElement,
+        frame,
+      );
+
+      // The right leg leads; the left (back) leg stays out of the set.
+      expect(highlighted, {LandmarkType.rightKnee});
+      expect(highlighted, isNot(contains(LandmarkType.leftKnee)));
+      expect(highlighted, isNot(contains(LandmarkType.leftAnkle)));
+    });
+  }
+
+  test('back knee failure highlights only the trailing leg', () {
+    final frame = buildSideStance(
+      frontKneeAngle: 100,
+      backKneeAngle: 175,
+      stanceLengthInShoulderWidths: 2.5,
+      frontLeg: BodySide.right,
+    );
+
+    expect(
+      highlightedLandmarks(
+        _failing(zenkutsuElement, 1),
+        zenkutsuElement,
+        frame,
+      ),
+      {LandmarkType.leftKnee},
+    );
+  });
+
   testWidgets('shows japanese name, score and corrections in order', (
     tester,
   ) async {
@@ -79,6 +159,18 @@ void main() {
     expect(find.text('72/100'), findsOneWidget);
     final correction = tester.getTopLeft(find.text('Abre la rodilla'));
     final passed = tester.getTopLeft(find.text('Rodilla back-knee'));
+    expect(correction.dy, lessThan(passed.dy));
+  });
+
+  testWidgets('corrections follow the engine order, not the program order', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _host(_card(_evaluatedOutcome(failingFirstInProgram: false))),
+    );
+
+    final correction = tester.getTopLeft(find.text('Dobla la rodilla'));
+    final passed = tester.getTopLeft(find.text('Rodilla front-knee'));
     expect(correction.dy, lessThan(passed.dy));
   });
 

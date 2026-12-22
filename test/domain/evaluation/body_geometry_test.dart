@@ -230,4 +230,60 @@ void main() {
       );
     });
   });
+
+  group('landmarksOf', () {
+    for (final facing in Facing.values) {
+      test('front knee is only the leading leg when facing $facing', () {
+        final frame = zenkutsu(facing: facing);
+        final front = landmarksOf(
+          frame,
+          const BodyPoint(BodySide.front, BodyJoint.knee),
+          facing,
+        );
+        final back = landmarksOf(
+          frame,
+          const BodyPoint(BodySide.back, BodyJoint.knee),
+          facing,
+        );
+
+        expect(front, hasLength(1));
+        expect(back, hasLength(1));
+        expect(front, isNot(back));
+        expect(
+          frame.landmarks[front.single]!.x * (facing == Facing.right ? 1 : -1),
+          greaterThan(
+            frame.landmarks[back.single]!.x * (facing == Facing.right ? 1 : -1),
+          ),
+        );
+      });
+    }
+
+    test('mid and each give both sides, nose has none', () {
+      final frame = zenkutsu();
+      expect(
+        landmarksOf(
+          frame,
+          const BodyPoint(BodySide.mid, BodyJoint.hip),
+          Facing.right,
+        ),
+        {LandmarkType.leftHip, LandmarkType.rightHip},
+      );
+      expect(
+        landmarksOf(
+          frame,
+          const BodyPoint(BodySide.each, BodyJoint.knee),
+          Facing.right,
+        ),
+        {LandmarkType.leftKnee, LandmarkType.rightKnee},
+      );
+      expect(
+        landmarksOf(
+          frame,
+          const BodyPoint(BodySide.mid, BodyJoint.nose),
+          Facing.right,
+        ),
+        {LandmarkType.nose},
+      );
+    });
+  });
 }

@@ -100,12 +100,7 @@ ResolvedPoint? resolvePoint(
   if (point.joint == BodyJoint.nose) {
     return _resolved(frame.landmarks[LandmarkType.nose]);
   }
-  final side = switch (point.side) {
-    BodySide.each => _checkEachSide(eachSide),
-    BodySide.front => _leadingSide(frame, facing),
-    BodySide.back => _opposite(_leadingSide(frame, facing)),
-    _ => point.side,
-  };
+  final side = _sideOf(frame, point, facing, eachSide);
   if (side == null) {
     return null;
   }
@@ -123,6 +118,49 @@ ResolvedPoint? resolvePoint(
   }
   final isLeft = side == BodySide.left;
   return _resolved(frame.landmarks[_landmarkOf(point.joint, isLeft: isLeft)]);
+}
+
+/// The landmarks [resolvePoint] reads for [point] in [frame], by the same
+/// side rules; empty when the leading side cannot be told. For drawing the
+/// body parts a criterion blames. `mid` gives both sides, and so does `each`
+/// without [eachSide], since the result does not say which side failed.
+Set<LandmarkType> landmarksOf(
+  PoseFrame frame,
+  BodyPoint point,
+  Facing facing, {
+  BodySide? eachSide,
+}) {
+  if (point.joint == BodyJoint.nose) {
+    return {LandmarkType.nose};
+  }
+  final BodySide? side;
+  if (point.side == BodySide.each && eachSide == null) {
+    side = BodySide.mid;
+  } else {
+    side = _sideOf(frame, point, facing, eachSide);
+  }
+  return switch (side) {
+    null => const {},
+    BodySide.mid => {
+      _landmarkOf(point.joint, isLeft: true),
+      _landmarkOf(point.joint, isLeft: false),
+    },
+    _ => {_landmarkOf(point.joint, isLeft: side == BodySide.left)},
+  };
+}
+
+BodySide? _sideOf(
+  PoseFrame frame,
+  BodyPoint point,
+  Facing facing,
+  BodySide? eachSide,
+) {
+  return switch (point.side) {
+    BodySide.each => _checkEachSide(eachSide),
+    BodySide.front => _leadingSide(frame, facing),
+    BodySide.back => _opposite(_leadingSide(frame, facing)),
+    _ => point.side,
+  };
 }
 
 double distanceBetween(ResolvedPoint a, ResolvedPoint b) {

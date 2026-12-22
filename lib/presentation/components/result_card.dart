@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../../application/practice_session_controller.dart';
 import '../../domain/evaluation/evaluation_result.dart';
+import '../../domain/evaluation/body_geometry.dart';
+import '../../domain/pose/landmark_type.dart';
 import '../../domain/pose/pose_frame.dart';
 import '../../domain/program/body_point.dart';
+import '../../domain/program/element.dart';
 import '../../domain/program/metric.dart';
 import '../../l10n/app_localizations.dart';
 import 'skeleton_painter.dart';
@@ -118,9 +121,9 @@ class ResultCard extends StatelessWidget {
       Evaluated() => strings.resultPhotoLabel(name, result.score),
       NotEvaluable() => strings.resultPhotoLabelNotEvaluable(name),
     };
-    final highlighted = result is Evaluated
-        ? highlightedJoints(result)
-        : const <BodyJoint>{};
+    final highlighted = result is Evaluated && frame != null
+        ? highlightedLandmarks(result, outcome.element, frame)
+        : const <LandmarkType>{};
     return Semantics(
       image: true,
       label: label,
@@ -320,14 +323,21 @@ String _bodyNotVisibleText(AppLocalizations strings, List<BodyJoint> missing) {
   return strings.resultNotVisibleGeneric;
 }
 
-/// Joints to draw thicker: those a failing criterion measures. For an angle
-/// it is the joint where the angle is; the reference points of an offset
-/// only normalise it, so they are not blamed.
-///
-/// The painter works per joint, not per side, so both sides of a joint are
-/// highlighted together.
-Set<BodyJoint> highlightedJoints(Evaluated result) {
-  final joints = <BodyJoint>{};
+/// Landmarks to draw thicker: those a failing criterion measures, resolved
+/// in [frame] with the engine's rules (front view faces right; side view
+/// uses [detectFacing]; `front`/`back` follow the leading ankle), so a
+/// failing front knee never paints the correct back knee. For an angle it is
+/// the joint where the angle is; the reference points of an offset only
+/// normalise it, so they are not blamed.
+Set<LandmarkType> highlightedLandmarks(
+  Evaluated result,
+  KarateElement element,
+  PoseFrame frame,
+) {
+  final facing = element.cameraView == CameraView.front
+      ? Facing.right
+      : detectFacing(frame);
+  final landmarks = <LandmarkType>{};
   for (final criterionResult in result.results) {
     if (criterionResult.deviation == Deviation.none) {
       continue;
@@ -338,9 +348,11 @@ Set<BodyJoint> highlightedJoints(Evaluated result) {
       SegmentTiltMetric() => [metric.from, metric.to],
       NormalizedOffsetMetric() => [metric.a, metric.b],
     };
-    joints.addAll(points.map((point) => point.joint));
+    for (final point in points) {
+      landmarks.addAll(landmarksOf(frame, point, facing));
+    }
   }
-  return joints;
+  return landmarks;
 }
 
 /// Width over height of the image a frame was detected in; portrait 3:4

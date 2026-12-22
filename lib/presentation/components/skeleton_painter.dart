@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../../domain/pose/landmark_type.dart';
 import '../../domain/pose/pose_frame.dart';
-import '../../domain/program/body_point.dart';
 
 /// Draws the detected body as bones and points over the camera preview.
 ///
-/// Bones touching a [highlighted] joint are drawn in [errorColor] and
+/// Bones touching a [highlighted] landmark are drawn in [errorColor] and
 /// thicker, so the error is visible without relying on colour alone.
 class SkeletonPainter extends CustomPainter {
   SkeletonPainter(
@@ -17,7 +16,7 @@ class SkeletonPainter extends CustomPainter {
   });
 
   final PoseFrame frame;
-  final Set<BodyJoint> highlighted;
+  final Set<LandmarkType> highlighted;
   final Color boneColor;
   final Color errorColor;
 
@@ -48,9 +47,9 @@ class SkeletonPainter extends CustomPainter {
     (LandmarkType.rightAnkle, LandmarkType.rightFootIndex),
   ];
 
-  /// Whether the bone between [a] and [b] touches a highlighted joint.
+  /// Whether the bone between [a] and [b] touches a highlighted landmark.
   bool isHighlighted(LandmarkType a, LandmarkType b) {
-    return highlighted.contains(jointOf(a)) || highlighted.contains(jointOf(b));
+    return highlighted.contains(a) || highlighted.contains(b);
   }
 
   @override
@@ -89,7 +88,7 @@ class SkeletonPainter extends CustomPainter {
       if (position == null) {
         continue;
       }
-      final isError = highlighted.contains(jointOf(type));
+      final isError = highlighted.contains(type);
       canvas.drawCircle(
         position,
         isError ? pointRadius * 2 : pointRadius,
@@ -105,23 +104,4 @@ class SkeletonPainter extends CustomPainter {
         oldDelegate.boneColor != boneColor ||
         oldDelegate.errorColor != errorColor;
   }
-}
-
-/// The program joint a landmark belongs to, or `null` for face and hand
-/// points the program does not evaluate.
-BodyJoint? jointOf(LandmarkType type) {
-  return switch (type) {
-    LandmarkType.nose => BodyJoint.nose,
-    LandmarkType.leftShoulder ||
-    LandmarkType.rightShoulder => BodyJoint.shoulder,
-    LandmarkType.leftElbow || LandmarkType.rightElbow => BodyJoint.elbow,
-    LandmarkType.leftWrist || LandmarkType.rightWrist => BodyJoint.wrist,
-    LandmarkType.leftHip || LandmarkType.rightHip => BodyJoint.hip,
-    LandmarkType.leftKnee || LandmarkType.rightKnee => BodyJoint.knee,
-    LandmarkType.leftAnkle || LandmarkType.rightAnkle => BodyJoint.ankle,
-    LandmarkType.leftHeel || LandmarkType.rightHeel => BodyJoint.heel,
-    LandmarkType.leftFootIndex ||
-    LandmarkType.rightFootIndex => BodyJoint.footIndex,
-    _ => null,
-  };
 }

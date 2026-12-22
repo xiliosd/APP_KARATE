@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../application/practice_session_controller.dart';
 import '../../data/platform/screen_awake.dart';
+import '../../data/pose/pose_camera.dart';
 import '../../data/progress/temporary_photo_store.dart';
 import '../../dependencies_scope.dart';
 import '../../domain/program/element.dart';
@@ -52,6 +53,8 @@ class _PracticeScreenState extends State<PracticeScreen>
   /// Built once from the camera the controller drives, so rebuilds do not
   /// recreate the native preview.
   Widget? _previewWidget;
+  PoseCamera? _camera;
+  bool _cameraPausedInReview = false;
 
   @override
   void initState() {
@@ -80,6 +83,7 @@ class _PracticeScreenState extends State<PracticeScreen>
     }
     final photoStore = widget.photoStore ?? TemporaryPhotoStore();
     final camera = dependencies.createPoseCamera();
+    _camera = camera;
     _previewWidget = camera.buildPreview();
     final controller = PracticeSessionController(
       camera: camera,
@@ -142,10 +146,37 @@ class _PracticeScreenState extends State<PracticeScreen>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     // `inactive` alone happens with the permission dialog; only leaving the
-    // foreground ends the session.
-    if (state == AppLifecycleState.paused ||
-        state == AppLifecycleState.hidden) {
+    // foreground matters.
+    if (state == AppLifecycleState.resumed) {
+      unawaited(_restartCameraIfPaused());
+      return;
+    }
+    if (state != AppLifecycleState.paused &&
+        state != AppLifecycleState.hidden) {
+      return;
+    }
+    final phase = _controller?.phase;
+    if (phase == PracticePhase.review) {
+      // The summary is kept (its attempts are saved); only the camera is
+      // released, and it comes back on resume for "Repetir".
+      _cameraPausedInReview = true;
+      unawaited(_camera?.stop());
+    } else if (phase != PracticePhase.finished) {
       unawaited(_controller?.cancel());
+    }
+  }
+
+  Future<void> _restartCameraIfPaused() async {
+    if (!_cameraPausedInReview) {
+      return;
+    }
+    _cameraPausedInReview = false;
+    try {
+      await _camera?.start();
+    } on Object {
+      if (mounted) {
+        _leave(message: AppLocalizations.of(context).practiceCameraError);
+      }
     }
   }
 
