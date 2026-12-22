@@ -301,6 +301,210 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'No pude evaluar esta repetición.'**
   String get practiceVoiceNotEvaluable;
+
+  /// No description provided for @practiceTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Práctica'**
+  String get practiceTitle;
+
+  /// No description provided for @practiceStarting.
+  ///
+  /// In es, this message translates to:
+  /// **'Abriendo la cámara…'**
+  String get practiceStarting;
+
+  /// No description provided for @practiceCameraError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo abrir la cámara. Revisa el permiso de cámara.'**
+  String get practiceCameraError;
+
+  /// No description provided for @practiceFailureMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'La práctica se interrumpió. Inténtalo de nuevo.'**
+  String get practiceFailureMessage;
+
+  /// No description provided for @practicePreviewLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Vista previa de la cámara con tu esqueleto'**
+  String get practicePreviewLabel;
+
+  /// Instrucción de colocación para elementos vistos de lado
+  ///
+  /// In es, this message translates to:
+  /// **'Ponte de lado a la cámara, cuerpo entero'**
+  String get practicePlacementSide;
+
+  /// Instrucción de colocación para elementos vistos de frente
+  ///
+  /// In es, this message translates to:
+  /// **'Ponte de frente a la cámara, cuerpo entero'**
+  String get practicePlacementFront;
+
+  /// No description provided for @practiceBodyInFrame.
+  ///
+  /// In es, this message translates to:
+  /// **'Te veo: cuerpo entero en cuadro'**
+  String get practiceBodyInFrame;
+
+  /// No description provided for @practiceBodyNotInFrame.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no te veo bien. Aléjate o muévete hasta que se vea tu cuerpo entero.'**
+  String get practiceBodyNotInFrame;
+
+  /// No description provided for @practicePhaseAnnouncing.
+  ///
+  /// In es, this message translates to:
+  /// **'Prepárate'**
+  String get practicePhaseAnnouncing;
+
+  /// No description provided for @practicePhaseHolding.
+  ///
+  /// In es, this message translates to:
+  /// **'Mantén la postura'**
+  String get practicePhaseHolding;
+
+  /// No description provided for @practicePhaseEvaluating.
+  ///
+  /// In es, this message translates to:
+  /// **'Evaluando…'**
+  String get practicePhaseEvaluating;
+
+  /// No description provided for @practiceReviewTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Resumen'**
+  String get practiceReviewTitle;
+
+  /// No description provided for @practiceRepeat.
+  ///
+  /// In es, this message translates to:
+  /// **'Repetir'**
+  String get practiceRepeat;
+
+  /// Texto de ayuda del botón Repetir; name es el nombre japonés
+  ///
+  /// In es, this message translates to:
+  /// **'Repetir {name}'**
+  String practiceRepeatTooltip(String name);
+
+  /// No description provided for @practiceFinish.
+  ///
+  /// In es, this message translates to:
+  /// **'Terminar'**
+  String get practiceFinish;
+
+  /// Puntuación de una repetición
+  ///
+  /// In es, this message translates to:
+  /// **'{score}/100'**
+  String resultScore(int score);
+
+  /// No description provided for @resultScoreSemantics.
+  ///
+  /// In es, this message translates to:
+  /// **'Puntuación: {score} de 100'**
+  String resultScoreSemantics(int score);
+
+  /// No description provided for @resultPhotoLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Foto de {name} con el esqueleto detectado. Puntuación: {score} de 100'**
+  String resultPhotoLabel(String name, int score);
+
+  /// No description provided for @resultPhotoLabelNotEvaluable.
+  ///
+  /// In es, this message translates to:
+  /// **'Foto de {name}. No evaluable.'**
+  String resultPhotoLabelNotEvaluable(String name);
+
+  /// Lectores de pantalla: antepuesto a cada corrección
+  ///
+  /// In es, this message translates to:
+  /// **'Corrección'**
+  String get resultCorrectionPrefix;
+
+  /// Lectores de pantalla: antepuesto a cada criterio cumplido
+  ///
+  /// In es, this message translates to:
+  /// **'Correcto'**
+  String get resultCorrectPrefix;
+
+  /// No description provided for @resultNotCheckedHeading.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que la cámara no puede comprobar'**
+  String get resultNotCheckedHeading;
+
+  /// No description provided for @resultNotSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta repetición no se guardó en tu historial.'**
+  String get resultNotSaved;
+
+  /// No description provided for @resultNotEvaluableWrongView.
+  ///
+  /// In es, this message translates to:
+  /// **'No te vi en la posición pedida. Colócate como se indica e inténtalo de nuevo.'**
+  String get resultNotEvaluableWrongView;
+
+  /// No description provided for @resultNotEvaluableTooFewFrames.
+  ///
+  /// In es, this message translates to:
+  /// **'Se captaron muy pocos cuadros. Sostén la postura sin moverte e inténtalo de nuevo.'**
+  String get resultNotEvaluableTooFewFrames;
+
+  /// No description provided for @resultNotEvaluableElement.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta postura todavía no se puede evaluar con la cámara.'**
+  String get resultNotEvaluableElement;
+
+  /// No description provided for @resultNotVisibleGeneric.
+  ///
+  /// In es, this message translates to:
+  /// **'No se ve bien tu cuerpo. Muévete para que se vea entero.'**
+  String get resultNotVisibleGeneric;
+
+  /// No description provided for @resultNotVisibleFeet.
+  ///
+  /// In es, this message translates to:
+  /// **'No se ven tus pies. Aléjate del teléfono hasta que se vea tu cuerpo entero.'**
+  String get resultNotVisibleFeet;
+
+  /// No description provided for @resultNotVisibleKnees.
+  ///
+  /// In es, this message translates to:
+  /// **'No se ven tus rodillas. Aléjate del teléfono hasta que se vea tu cuerpo entero.'**
+  String get resultNotVisibleKnees;
+
+  /// No description provided for @resultNotVisibleHips.
+  ///
+  /// In es, this message translates to:
+  /// **'No se ven tus caderas. Aléjate del teléfono hasta que se vea tu cuerpo entero.'**
+  String get resultNotVisibleHips;
+
+  /// No description provided for @resultNotVisibleShoulders.
+  ///
+  /// In es, this message translates to:
+  /// **'No se ven tus hombros. Aléjate del teléfono hasta que se vea tu cuerpo entero.'**
+  String get resultNotVisibleShoulders;
+
+  /// No description provided for @resultNotVisibleArms.
+  ///
+  /// In es, this message translates to:
+  /// **'No se ven tus brazos. Aléjate del teléfono hasta que se vea tu cuerpo entero.'**
+  String get resultNotVisibleArms;
+
+  /// No description provided for @resultNotVisibleHead.
+  ///
+  /// In es, this message translates to:
+  /// **'No se ve tu cabeza. Aléjate del teléfono hasta que se vea tu cuerpo entero.'**
+  String get resultNotVisibleHead;
 }
 
 class _AppLocalizationsDelegate

@@ -91,5 +91,91 @@
   "practiceVoiceNotEvaluable": "No pude evaluar esta repetición.",
   "@practiceVoiceNotEvaluable": {
     "description": "Voz: la repetición no se pudo evaluar; el motivo se muestra en pantalla"
-  }
+  },
+  "practiceTitle": "Práctica",
+  "practiceStarting": "Abriendo la cámara…",
+  "practiceCameraError": "No se pudo abrir la cámara. Revisa el permiso de cámara.",
+  "practiceFailureMessage": "La práctica se interrumpió. Inténtalo de nuevo.",
+  "practicePreviewLabel": "Vista previa de la cámara con tu esqueleto",
+  "practicePlacementSide": "Ponte de lado a la cámara, cuerpo entero",
+  "@practicePlacementSide": {
+    "description": "Instrucción de colocación para elementos vistos de lado"
+  },
+  "practicePlacementFront": "Ponte de frente a la cámara, cuerpo entero",
+  "@practicePlacementFront": {
+    "description": "Instrucción de colocación para elementos vistos de frente"
+  },
+  "practiceBodyInFrame": "Te veo: cuerpo entero en cuadro",
+  "practiceBodyNotInFrame": "Todavía no te veo bien. Aléjate o muévete hasta que se vea tu cuerpo entero.",
+  "practicePhaseAnnouncing": "Prepárate",
+  "practicePhaseHolding": "Mantén la postura",
+  "practicePhaseEvaluating": "Evaluando…",
+  "practiceReviewTitle": "Resumen",
+  "practiceRepeat": "Repetir",
+  "practiceRepeatTooltip": "Repetir {name}",
+  "@practiceRepeatTooltip": {
+    "description": "Texto de ayuda del botón Repetir; name es el nombre japonés",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "practiceFinish": "Terminar",
+  "resultScore": "{score}/100",
+  "@resultScore": {
+    "description": "Puntuación de una repetición",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "resultScoreSemantics": "Puntuación: {score} de 100",
+  "@resultScoreSemantics": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "resultPhotoLabel": "Foto de {name} con el esqueleto detectado. Puntuación: {score} de 100",
+  "@resultPhotoLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "resultPhotoLabelNotEvaluable": "Foto de {name}. No evaluable.",
+  "@resultPhotoLabelNotEvaluable": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "resultCorrectionPrefix": "Corrección",
+  "@resultCorrectionPrefix": {
+    "description": "Lectores de pantalla: antepuesto a cada corrección"
+  },
+  "resultCorrectPrefix": "Correcto",
+  "@resultCorrectPrefix": {
+    "description": "Lectores de pantalla: antepuesto a cada criterio cumplido"
+  },
+  "resultNotCheckedHeading": "Lo que la cámara no puede comprobar",
+  "resultNotSaved": "Esta repetición no se guardó en tu historial.",
+  "resultNotEvaluableWrongView": "No te vi en la posición pedida. Colócate como se indica e inténtalo de nuevo.",
+  "resultNotEvaluableTooFewFrames": "Se captaron muy pocos cuadros. Sostén la postura sin moverte e inténtalo de nuevo.",
+  "resultNotEvaluableElement": "Esta postura todavía no se puede evaluar con la cámara.",
+  "resultNotVisibleGeneric": "No se ve bien tu cuerpo. Muévete para que se vea entero.",
+  "resultNotVisibleFeet": "No se ven tus pies. Aléjate del teléfono hasta que se vea tu cuerpo entero.",
+  "resultNotVisibleKnees": "No se ven tus rodillas. Aléjate del teléfono hasta que se vea tu cuerpo entero.",
+  "resultNotVisibleHips": "No se ven tus caderas. Aléjate del teléfono hasta que se vea tu cuerpo entero.",
+  "resultNotVisibleShoulders": "No se ven tus hombros. Aléjate del teléfono hasta que se vea tu cuerpo entero.",
+  "resultNotVisibleArms": "No se ven tus brazos. Aléjate del teléfono hasta que se vea tu cuerpo entero.",
+  "resultNotVisibleHead": "No se ve tu cabeza. Aléjate del teléfono hasta que se vea tu cuerpo entero."
 }

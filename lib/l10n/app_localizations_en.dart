@@ -133,4 +133,130 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get practiceVoiceNotEvaluable =>
       'I couldn\'t evaluate this repetition.';
+
+  @override
+  String get practiceTitle => 'Practice';
+
+  @override
+  String get practiceStarting => 'Opening the camera…';
+
+  @override
+  String get practiceCameraError =>
+      'The camera could not be opened. Check the camera permission.';
+
+  @override
+  String get practiceFailureMessage =>
+      'The practice was interrupted. Please try again.';
+
+  @override
+  String get practicePreviewLabel => 'Camera preview with your skeleton';
+
+  @override
+  String get practicePlacementSide =>
+      'Stand sideways to the camera, full body in view';
+
+  @override
+  String get practicePlacementFront => 'Face the camera, full body in view';
+
+  @override
+  String get practiceBodyInFrame => 'I can see you: full body in view';
+
+  @override
+  String get practiceBodyNotInFrame =>
+      'I can\'t see you well yet. Step back or move until your full body is in view.';
+
+  @override
+  String get practicePhaseAnnouncing => 'Get ready';
+
+  @override
+  String get practicePhaseHolding => 'Hold the stance';
+
+  @override
+  String get practicePhaseEvaluating => 'Evaluating…';
+
+  @override
+  String get practiceReviewTitle => 'Summary';
+
+  @override
+  String get practiceRepeat => 'Repeat';
+
+  @override
+  String practiceRepeatTooltip(String name) {
+    return 'Repeat $name';
+  }
+
+  @override
+  String get practiceFinish => 'Finish';
+
+  @override
+  String resultScore(int score) {
+    return '$score/100';
+  }
+
+  @override
+  String resultScoreSemantics(int score) {
+    return 'Score: $score out of 100';
+  }
+
+  @override
+  String resultPhotoLabel(String name, int score) {
+    return 'Photo of $name with the detected skeleton. Score: $score out of 100';
+  }
+
+  @override
+  String resultPhotoLabelNotEvaluable(String name) {
+    return 'Photo of $name. Not evaluable.';
+  }
+
+  @override
+  String get resultCorrectionPrefix => 'Correction';
+
+  @override
+  String get resultCorrectPrefix => 'Correct';
+
+  @override
+  String get resultNotCheckedHeading => 'What the camera cannot check';
+
+  @override
+  String get resultNotSaved => 'This repetition was not saved to your history.';
+
+  @override
+  String get resultNotEvaluableWrongView =>
+      'I didn\'t see you in the requested position. Stand as shown and try again.';
+
+  @override
+  String get resultNotEvaluableTooFewFrames =>
+      'Too few frames were captured. Hold the stance still and try again.';
+
+  @override
+  String get resultNotEvaluableElement =>
+      'This stance cannot be evaluated with the camera yet.';
+
+  @override
+  String get resultNotVisibleGeneric =>
+      'I can\'t see your body well. Move so your whole body is visible.';
+
+  @override
+  String get resultNotVisibleFeet =>
+      'I can\'t see your feet. Step back until your whole body is visible.';
+
+  @override
+  String get resultNotVisibleKnees =>
+      'I can\'t see your knees. Step back until your whole body is visible.';
+
+  @override
+  String get resultNotVisibleHips =>
+      'I can\'t see your hips. Step back until your whole body is visible.';
+
+  @override
+  String get resultNotVisibleShoulders =>
+      'I can\'t see your shoulders. Step back until your whole body is visible.';
+
+  @override
+  String get resultNotVisibleArms =>
+      'I can\'t see your arms. Step back until your whole body is visible.';
+
+  @override
+  String get resultNotVisibleHead =>
+      'I can\'t see your head. Step back until your whole body is visible.';
 }
