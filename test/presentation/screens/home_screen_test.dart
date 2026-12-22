@@ -31,6 +31,18 @@ void main() {
       );
     });
 
+    testWidgets('the name is the only title: no app bar repeats it', (
+      tester,
+    ) async {
+      final harness = ScreenHarness(
+        settings: const AppSettings(gradeId: '10-kyu'),
+      );
+      await harness.pump(tester, HomeScreen(onChooseGrade: () {}));
+
+      expect(find.text('Karate'), findsOneWidget);
+      expect(find.byType(AppBar), findsNothing);
+    });
+
     testWidgets('shown without a grade too', (tester) async {
       final harness = ScreenHarness();
       await harness.pump(tester, HomeScreen(onChooseGrade: () {}));

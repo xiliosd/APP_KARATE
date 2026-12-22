@@ -16,9 +16,9 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final strings = AppLocalizations.of(context);
+    // No app bar: the body's heading (name and tagline) is the page title,
+    // so the name is not shown twice.
     return Scaffold(
-      appBar: AppBar(title: Text(strings.appTitle)),
       body: SafeArea(
         child: ProgramLoader(
           builder: (context, program) =>
