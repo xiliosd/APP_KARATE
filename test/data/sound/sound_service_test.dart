@@ -33,7 +33,7 @@ void main() {
     final arguments = call.arguments as Map<Object?, Object?>;
     expect(arguments['sampleRate'], soundSampleRate);
     expect(arguments['pcm'], isA<Uint8List>());
-    expect(arguments['pcm'], pcmToBytes(gongPcm()));
+    expect(arguments['pcm'], pcmToBytes(synthesizeGong()));
   });
 
   test('playHyoshigi sends the hyoshigi PCM and the sample rate', () async {
@@ -42,7 +42,36 @@ void main() {
     final arguments = calls.single.arguments as Map<Object?, Object?>;
     expect(calls.single.method, 'playPcm');
     expect(arguments['sampleRate'], soundSampleRate);
-    expect(arguments['pcm'], pcmToBytes(hyoshigiPcm()));
+    expect(arguments['pcm'], pcmToBytes(synthesizeHyoshigi()));
+  });
+
+  test(
+    'warmUp synthesises off the UI isolate; plays send the same bytes',
+    () async {
+      final service = PlatformSoundService();
+
+      await service.warmUp();
+      await service.warmUp();
+      expect(calls, isEmpty);
+      await service.playGong();
+      await service.playHyoshigi();
+
+      expect(calls, hasLength(2));
+      final gong = calls.first.arguments as Map<Object?, Object?>;
+      final hyoshigi = calls.last.arguments as Map<Object?, Object?>;
+      expect(gong['pcm'], pcmToBytes(synthesizeGong()));
+      expect(hyoshigi['pcm'], pcmToBytes(synthesizeHyoshigi()));
+    },
+  );
+
+  test('a play right after warmUp waits for the bytes', () async {
+    final service = PlatformSoundService();
+
+    final warming = service.warmUp();
+    await service.playGong();
+
+    expect(calls.single.method, 'playPcm');
+    await warming;
   });
 
   test('a missing platform side is a no-op', () async {

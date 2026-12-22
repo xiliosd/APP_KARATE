@@ -56,7 +56,7 @@ void main() {
   });
 
   group('gong', () {
-    final pcm = gongPcm();
+    final pcm = synthesizeGong();
 
     test('lasts between 2.5 and 3.5 s', () {
       expect(
@@ -116,14 +116,13 @@ void main() {
       expect(_peak(window), greaterThan(_targetPeak ~/ 50));
     });
 
-    test('is deterministic and cached', () {
+    test('is deterministic', () {
       expect(synthesizeGong(), orderedEquals(synthesizeGong()));
-      expect(identical(gongPcm(), gongPcm()), isTrue);
     });
   });
 
   group('hyoshigi', () {
-    final pcm = hyoshigiPcm();
+    final pcm = synthesizeHyoshigi();
 
     test('is a short clap: under 150 ms', () {
       expect(
@@ -170,9 +169,8 @@ void main() {
       expect(bestFrequency, inInclusiveRange(1200, 3500));
     });
 
-    test('is deterministic and cached', () {
+    test('is deterministic', () {
       expect(synthesizeHyoshigi(), orderedEquals(synthesizeHyoshigi()));
-      expect(identical(hyoshigiPcm(), hyoshigiPcm()), isTrue);
     });
   });
 

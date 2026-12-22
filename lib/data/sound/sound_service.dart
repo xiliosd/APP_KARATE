@@ -1,3 +1,5 @@
+import 'dart:isolate';
+
 import 'package:flutter/services.dart';
 
 import 'sound_synth.dart';
@@ -5,6 +7,8 @@ import 'sound_synth.dart';
 /// The dojo's sounds during practice, heard from 2–3 m away: the gong that
 /// ends a hold and the wooden clap (hyoshigi) that counts down.
 abstract class SoundService {
+  /// Prepares the sounds ahead of time, so the first one is not late.
+  Future<void> warmUp();
   Future<void> playGong();
   Future<void> playHyoshigi();
 }
@@ -16,29 +20,60 @@ class PlatformSoundService implements SoundService {
     'co.appkarate.app_karate/sound',
   );
 
-  // Built on first use: the gong takes a few tens of milliseconds to
-  // synthesise, so nothing is paid at startup.
-  late final Uint8List _gongBytes = pcmToBytes(gongPcm());
-  late final Uint8List _hyoshigiBytes = pcmToBytes(hyoshigiPcm());
+  Future<_SoundBytes>? _bytes;
 
+  /// Synthesis takes millions of sin/exp calls: it runs on another isolate
+  /// so neither the UI nor the gong at the end of a hold waits for it.
   @override
-  Future<void> playGong() => _play(_gongBytes);
-
-  @override
-  Future<void> playHyoshigi() => _play(_hyoshigiBytes);
-
-  /// Returns once the sound has started; a missing platform side (tests,
-  /// other platforms) or a failing audio track is just silence.
-  Future<void> _play(Uint8List pcm) async {
+  Future<void> warmUp() async {
     try {
-      await channel.invokeMethod<void>('playPcm', {
-        'pcm': pcm,
-        'sampleRate': soundSampleRate,
-      });
-    } on MissingPluginException {
-      return;
-    } on PlatformException {
+      await _loadBytes();
+    } on Object {
+      // A failed synthesis is retried on the next play.
       return;
     }
   }
+
+  @override
+  Future<void> playGong() => _play((bytes) => bytes.gong);
+
+  @override
+  Future<void> playHyoshigi() => _play((bytes) => bytes.hyoshigi);
+
+  Future<_SoundBytes> _loadBytes() {
+    return _bytes ??= Isolate.run(_SoundBytes.synthesize)
+        .catchError((Object error) {
+          _bytes = null;
+          throw error;
+        });
+  }
+
+  /// Returns once the sound has started; a missing platform side (tests,
+  /// other platforms), a failing audio track or synthesis is just silence.
+  Future<void> _play(Uint8List Function(_SoundBytes bytes) choose) async {
+    try {
+      final bytes = await _loadBytes();
+      await channel.invokeMethod<void>('playPcm', {
+        'pcm': choose(bytes),
+        'sampleRate': soundSampleRate,
+      });
+    } on Object {
+      // MissingPluginException, PlatformException or a failed synthesis.
+      return;
+    }
+  }
+}
+
+/// Both sounds as the bytes the platform side plays.
+class _SoundBytes {
+  const _SoundBytes(this.gong, this.hyoshigi);
+
+  /// Runs on a background isolate; the result is moved back, not copied.
+  static _SoundBytes synthesize() => _SoundBytes(
+    pcmToBytes(synthesizeGong()),
+    pcmToBytes(synthesizeHyoshigi()),
+  );
+
+  final Uint8List gong;
+  final Uint8List hyoshigi;
 }

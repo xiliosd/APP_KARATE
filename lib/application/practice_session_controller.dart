@@ -209,6 +209,9 @@ class PracticeSessionController extends ChangeNotifier {
       throw StateError('Session already started or finished');
     }
     _started = true;
+    // Synthesised in the background while the practitioner walks into
+    // frame, so the first clap or gong is on time.
+    _useSound(_sound.warmUp);
     final generation = _generation;
     try {
       await _camera.start();
@@ -412,7 +415,7 @@ class PracticeSessionController extends ChangeNotifier {
       // With the voice off, the numbers are not heard: the hyoshigi claps
       // keep the rhythm, as in the dojo. With the voice on they would clash.
       if (!_settings.voiceEnabled) {
-        _playSound(_sound.playHyoshigi);
+        _useSound(_sound.playHyoshigi);
       }
       await Future.wait([_say(_texts.count(number)), _wait(countdownStep)]);
       if (generation != _generation) {
@@ -442,7 +445,7 @@ class PracticeSessionController extends ChangeNotifier {
     // Also with the voice off: the practitioner, meters away, must know the
     // hold is over. The gong carries farther than a word or a click.
     _signalHoldEnd();
-    _playSound(_sound.playGong);
+    _useSound(_sound.playGong);
     await _say(_texts.stop);
     final photo = await photoFuture;
     if (generation != _generation) {
@@ -573,14 +576,15 @@ class PracticeSessionController extends ChangeNotifier {
     }
   }
 
-  /// Starts [play] without waiting for it; a missing or failing audio
-  /// output must not cost the repetition.
-  void _playSound(Future<void> Function() play) {
+  /// Starts [use] (a play or the warm-up) without waiting for it, only with
+  /// sounds on; a missing or failing audio output must not cost the
+  /// repetition.
+  void _useSound(Future<void> Function() use) {
     if (!_settings.soundsEnabled) {
       return;
     }
     try {
-      unawaited(play().catchError((Object _) {}));
+      unawaited(use().catchError((Object _) {}));
     } on Object {
       return;
     }

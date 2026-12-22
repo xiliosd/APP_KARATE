@@ -11,16 +11,6 @@ const double _peakLevel = 0.8912509381;
 /// Fixed seed: the same bytes on every launch, so tests can pin them.
 const int _noiseSeed = 7;
 
-/// The end-of-hold gong; synthesised on first use and kept.
-Int16List gongPcm() => _gong ??= synthesizeGong().asUnmodifiableView();
-
-/// The countdown's wooden clap; synthesised on first use and kept.
-Int16List hyoshigiPcm() =>
-    _hyoshigi ??= synthesizeHyoshigi().asUnmodifiableView();
-
-Int16List? _gong;
-Int16List? _hyoshigi;
-
 /// A deep temple gong, like the one that ends a round in the dojo: an
 /// inharmonic stack of partials over a 120 Hz fundamental, each with a
 /// slightly detuned twin so it beats, a noisy mallet strike and a long decay

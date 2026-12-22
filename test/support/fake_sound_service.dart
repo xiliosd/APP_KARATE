@@ -13,6 +13,11 @@ class FakeSoundService implements SoundService {
   Object? error;
   bool failSynchronously = false;
 
+  int warmUpCount = 0;
+
+  @override
+  Future<void> warmUp() async => warmUpCount++;
+
   @override
   Future<void> playGong() => _play(gong);
 

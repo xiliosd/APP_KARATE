@@ -707,6 +707,50 @@ void main() {
       voiceEnabled: false,
     );
 
+    test('sounds are warmed up once when the session starts', () {
+      fakeAsync((async) {
+        final harness = _Harness(async);
+        expect(harness.sound.warmUpCount, 0);
+
+        harness
+          ..start()
+          ..place()
+          ..countdownAndHold(_defaultSide);
+
+        expect(harness.sound.warmUpCount, 1);
+      });
+    });
+
+    test('no warm-up when sounds are disabled', () {
+      fakeAsync((async) {
+        final harness = _Harness(
+          async,
+          settings: const AppSettings(
+            holdSeconds: _holdSeconds,
+            soundsEnabled: false,
+          ),
+        )..start();
+
+        expect(harness.sound.warmUpCount, 0);
+      });
+    });
+
+    test('cancel during the hold plays no gong', () {
+      fakeAsync((async) {
+        final harness = _Harness(async, settings: voiceOff)
+          ..start()
+          ..place();
+        async.elapse(const Duration(seconds: 3));
+        expect(harness.controller.phase, PracticePhase.holding);
+        harness.play(5, _defaultSide);
+
+        harness.controller.cancel();
+        async.elapse(const Duration(seconds: 10));
+
+        expect(harness.sound.played, [hyoshigi, hyoshigi, hyoshigi]);
+      });
+    });
+
     test('end of the hold plays the gong with the voice on, no hyoshigi', () {
       fakeAsync((async) {
         final harness = _Harness(async)
