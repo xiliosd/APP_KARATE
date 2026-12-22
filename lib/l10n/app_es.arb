@@ -180,6 +180,10 @@
   "resultNotVisibleHead": "No se ve tu cabeza. Aléjate del teléfono hasta que se vea tu cuerpo entero.",
   "settingsTitle": "Ajustes",
   "programLoadError": "No se pudo cargar el programa.",
+  "appTagline": "La precisión del tigre",
+  "@appTagline": {
+    "description": "Eslogan de la app; se muestra en Inicio bajo el nombre"
+  },
   "homeCurrentGrade": "Tu grado",
   "homeNoGradeTitle": "Aún no elegiste tu grado",
   "homeNoGradeBody": "Elige tu grado en Programa para practicar lo que te piden en el examen.",

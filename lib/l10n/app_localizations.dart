@@ -518,6 +518,12 @@ abstract class AppLocalizations {
   /// **'No se pudo cargar el programa.'**
   String get programLoadError;
 
+  /// Eslogan de la app; se muestra en Inicio bajo el nombre
+  ///
+  /// In es, this message translates to:
+  /// **'La precisión del tigre'**
+  String get appTagline;
+
   /// No description provided for @homeCurrentGrade.
   ///
   /// In es, this message translates to:

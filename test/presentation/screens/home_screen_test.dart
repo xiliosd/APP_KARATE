@@ -7,6 +7,73 @@ import '../../support/program_fixtures.dart';
 import '../../support/screen_harness.dart';
 
 void main() {
+  group('app name and tagline', () {
+    /// The body's own heading, not the app bar's title.
+    Finder bodyText(String text) =>
+        find.descendant(of: find.byType(ListView), matching: find.text(text));
+
+    testWidgets('shown in Spanish under the name, with a grade', (
+      tester,
+    ) async {
+      final harness = ScreenHarness(
+        settings: const AppSettings(gradeId: '10-kyu'),
+      );
+      await harness.pump(tester, HomeScreen(onChooseGrade: () {}));
+
+      expect(bodyText('Karate'), findsOneWidget);
+      expect(bodyText('La precisión del tigre'), findsOneWidget);
+      final nameBottom = tester.getBottomLeft(bodyText('Karate')).dy;
+      final taglineTop = tester.getTopLeft(bodyText('La precisión del tigre'));
+      expect(taglineTop.dy, greaterThanOrEqualTo(nameBottom));
+      expect(
+        taglineTop.dy,
+        lessThan(tester.getTopLeft(find.text('Tu grado')).dy),
+      );
+    });
+
+    testWidgets('shown without a grade too', (tester) async {
+      final harness = ScreenHarness();
+      await harness.pump(tester, HomeScreen(onChooseGrade: () {}));
+
+      expect(bodyText('La precisión del tigre'), findsOneWidget);
+      expect(find.text('Aún no elegiste tu grado'), findsOneWidget);
+    });
+
+    testWidgets('shown in English', (tester) async {
+      final harness = ScreenHarness(
+        settings: const AppSettings(gradeId: '10-kyu'),
+      );
+      await harness.pump(
+        tester,
+        HomeScreen(onChooseGrade: () {}),
+        locale: 'en',
+      );
+
+      expect(bodyText("The tiger's precision"), findsOneWidget);
+      expect(find.text('La precisión del tigre'), findsNothing);
+    });
+
+    testWidgets('the name is a header; the tagline is plain text', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      final harness = ScreenHarness(
+        settings: const AppSettings(gradeId: '10-kyu'),
+      );
+      await harness.pump(tester, HomeScreen(onChooseGrade: () {}));
+
+      expect(
+        tester.getSemantics(bodyText('Karate')),
+        isSemantics(label: 'Karate', isHeader: true),
+      );
+      expect(
+        tester.getSemantics(bodyText('La precisión del tigre')),
+        isSemantics(label: 'La precisión del tigre', isHeader: false),
+      );
+      handle.dispose();
+    });
+  });
+
   testWidgets('shows current grade and practice button', (tester) async {
     final harness = ScreenHarness(
       settings: const AppSettings(gradeId: '10-kyu'),

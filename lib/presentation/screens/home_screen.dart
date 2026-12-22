@@ -29,6 +29,40 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
+/// The app's name as the page heading, with its tagline right under it.
+class _AppHeading extends StatelessWidget {
+  const _AppHeading();
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Its own node: otherwise the tagline would be read as part of
+          // the heading.
+          Semantics(
+            container: true,
+            header: true,
+            child: Text(strings.appTitle, style: theme.textTheme.headlineLarge),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            strings.appTagline,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontStyle: FontStyle.italic,
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _HomeBody extends StatelessWidget {
   const _HomeBody({required this.program, required this.onChooseGrade});
 
@@ -56,6 +90,7 @@ class _HomeBody extends StatelessWidget {
       return ListView(
         padding: const EdgeInsets.all(24),
         children: [
+          const _AppHeading(),
           Semantics(
             header: true,
             child: Text(
@@ -80,6 +115,7 @@ class _HomeBody extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(24),
       children: [
+        const _AppHeading(),
         Text(strings.homeCurrentGrade, style: theme.textTheme.titleMedium),
         const SizedBox(height: 8),
         Row(

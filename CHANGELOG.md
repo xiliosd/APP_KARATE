@@ -11,6 +11,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
   está apagada. Sintetizados en código (sin archivos de audio ni paquetes nuevos) y reproducidos
   con `AudioTrack` por un canal nativo.
 - Ajuste **Sonidos (gong)**, activado por defecto y guardado con los demás ajustes.
+- Eslogan *La precisión del tigre* / *The tiger's precision* (`appTagline`) en Inicio, bajo el
+  nombre de la app como encabezado.
 
 ### Changed
 - El fin del sostén ya no usa el clic del sistema (casi inaudible a 2–3 m); queda la vibración

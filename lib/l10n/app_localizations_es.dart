@@ -268,6 +268,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get programLoadError => 'No se pudo cargar el programa.';
 
   @override
+  String get appTagline => 'La precisión del tigre';
+
+  @override
   String get homeCurrentGrade => 'Tu grado';
 
   @override

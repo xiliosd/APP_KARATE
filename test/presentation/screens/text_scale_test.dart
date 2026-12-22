@@ -25,6 +25,18 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('home without a grade does not overflow at text scale 2.0', (
+    tester,
+  ) async {
+    final harness = ScreenHarness();
+    await harness.pump(
+      tester,
+      HomeScreen(onChooseGrade: () {}),
+      textScale: scale,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('program and grade do not overflow at text scale 2.0', (
     tester,
   ) async {

@@ -2,7 +2,8 @@
 
 ## 1. Nombre y descripción
 
-**Karate** (`app_karate`): aplicación Android que evalúa posturas (dachi) de karate Shotokan con
+**Karate** (`app_karate`) — *La precisión del tigre* / *The tiger's precision* (eslogan, en
+Inicio bajo el nombre): aplicación Android que evalúa posturas (dachi) de karate Shotokan con
 la cámara del teléfono. Las imágenes nunca salen del teléfono. Es multilenguaje (es/en) y la
 primera versión es de uso personal del autor.
 
