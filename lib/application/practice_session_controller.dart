@@ -6,6 +6,7 @@ import '../data/pose/pose_camera.dart';
 import '../data/progress/practice_attempt.dart';
 import '../data/progress/progress_repository.dart';
 import '../data/settings/app_settings.dart';
+import '../data/sound/sound_service.dart';
 import '../data/voice/voice_service.dart';
 import '../domain/evaluation/body_geometry.dart';
 import '../domain/evaluation/evaluation_result.dart';
@@ -106,6 +107,7 @@ class PracticeSessionController extends ChangeNotifier {
   PracticeSessionController({
     required this._camera,
     required this._voice,
+    required this._sound,
     required this._evaluator,
     required this._progress,
     required this._settings,
@@ -144,6 +146,7 @@ class PracticeSessionController extends ChangeNotifier {
 
   final PoseCamera _camera;
   final VoiceService _voice;
+  final SoundService _sound;
   final PostureEvaluator _evaluator;
   final ProgressRepository _progress;
   final AppSettings _settings;
@@ -157,7 +160,8 @@ class PracticeSessionController extends ChangeNotifier {
   final Future<void> Function(String path)? _discardPhoto;
   final DateTime Function() _clock;
 
-  /// Marks the end of the hold without words (vibration, system sound).
+  /// Marks the end of the hold without words (vibration); the gong is
+  /// played by [_sound].
   final void Function()? _onHoldEnd;
 
   final List<RepetitionOutcome> _outcomes = [];
@@ -405,6 +409,11 @@ class PracticeSessionController extends ChangeNotifier {
     for (final number in countdownNumbers) {
       _countdownValue = number;
       notifyListeners();
+      // With the voice off, the numbers are not heard: the hyoshigi claps
+      // keep the rhythm, as in the dojo. With the voice on they would clash.
+      if (!_settings.voiceEnabled) {
+        _playSound(_sound.playHyoshigi);
+      }
       await Future.wait([_say(_texts.count(number)), _wait(countdownStep)]);
       if (generation != _generation) {
         return false;
@@ -431,8 +440,9 @@ class PracticeSessionController extends ChangeNotifier {
     _holdFrames.clear();
     _setPhase(PracticePhase.evaluating);
     // Also with the voice off: the practitioner, meters away, must know the
-    // hold is over.
+    // hold is over. The gong carries farther than a word or a click.
     _signalHoldEnd();
+    _playSound(_sound.playGong);
     await _say(_texts.stop);
     final photo = await photoFuture;
     if (generation != _generation) {
@@ -560,6 +570,19 @@ class PracticeSessionController extends ChangeNotifier {
       _onHoldEnd?.call();
     } on Object {
       // A missing vibrator or sound must not cost the repetition.
+    }
+  }
+
+  /// Starts [play] without waiting for it; a missing or failing audio
+  /// output must not cost the repetition.
+  void _playSound(Future<void> Function() play) {
+    if (!_settings.soundsEnabled) {
+      return;
+    }
+    try {
+      unawaited(play().catchError((Object _) {}));
+    } on Object {
+      return;
     }
   }
 

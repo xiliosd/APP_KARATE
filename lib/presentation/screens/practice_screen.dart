@@ -89,6 +89,7 @@ class _PracticeScreenState extends State<PracticeScreen>
     final controller = PracticeSessionController(
       camera: camera,
       voice: dependencies.voiceService,
+      sound: dependencies.soundService,
       evaluator: dependencies.evaluator,
       progress: dependencies.progressRepository,
       settings: settings,

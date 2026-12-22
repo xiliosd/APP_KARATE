@@ -287,5 +287,10 @@
     }
   },
   "settingsVoice": "Voz",
-  "settingsVoiceHint": "La app habla durante la práctica"
+  "settingsVoiceHint": "La app habla durante la práctica",
+  "settingsSounds": "Sonidos (gong)",
+  "@settingsSounds": {
+    "description": "Interruptor del gong de fin de sostén y del hyoshigi de la cuenta"
+  },
+  "settingsSoundsHint": "Gong al terminar el sostén y, sin voz, golpes de madera (hyoshigi) en la cuenta"
 }

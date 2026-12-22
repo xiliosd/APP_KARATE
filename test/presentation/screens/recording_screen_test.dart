@@ -37,6 +37,7 @@ void main() {
         progressRepository: InMemoryProgressRepository(),
         settingsRepository: FakeSettingsRepository(),
         voiceService: FakeVoiceService(),
+        soundService: FakeSoundService(),
       ),
       child: child,
     );

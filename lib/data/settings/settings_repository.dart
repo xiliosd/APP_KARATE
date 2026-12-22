@@ -14,6 +14,7 @@ class SharedPreferencesSettingsRepository implements SettingsRepository {
   static const String _gradeKey = 'gradeId';
   static const String _holdKey = 'holdSeconds';
   static const String _voiceKey = 'voiceEnabled';
+  static const String _soundsKey = 'soundsEnabled';
   static const String _languageKey = 'languageCode';
   static const String _strictnessKey = 'strictness';
 
@@ -27,6 +28,7 @@ class SharedPreferencesSettingsRepository implements SettingsRepository {
       holdSeconds:
           _preferences.getInt(_holdKey) ?? AppSettings.defaultHoldSeconds,
       voiceEnabled: _preferences.getBool(_voiceKey) ?? true,
+      soundsEnabled: _preferences.getBool(_soundsKey) ?? true,
       languageCode: _preferences.getString(_languageKey),
       strictness: Strictness.values.firstWhere(
         (value) => value.name == strictnessName,
@@ -41,6 +43,7 @@ class SharedPreferencesSettingsRepository implements SettingsRepository {
     await _setOrRemove(_languageKey, settings.languageCode);
     await _preferences.setInt(_holdKey, settings.holdSeconds);
     await _preferences.setBool(_voiceKey, settings.voiceEnabled);
+    await _preferences.setBool(_soundsKey, settings.soundsEnabled);
     await _preferences.setString(_strictnessKey, settings.strictness.name);
   }
 

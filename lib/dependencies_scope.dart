@@ -5,6 +5,7 @@ import 'data/program/program_repository.dart';
 import 'data/progress/progress_repository.dart';
 import 'data/recording/recording_repository.dart';
 import 'data/settings/settings_repository.dart';
+import 'data/sound/sound_service.dart';
 import 'data/voice/voice_service.dart';
 import 'domain/evaluation/posture_evaluator.dart';
 
@@ -18,6 +19,7 @@ class AppDependencies {
     required this.progressRepository,
     required this.settingsRepository,
     required this.voiceService,
+    required this.soundService,
     this.evaluator = const PostureEvaluator(),
   });
 
@@ -28,6 +30,7 @@ class AppDependencies {
   final ProgressRepository progressRepository;
   final SettingsRepository settingsRepository;
   final VoiceService voiceService;
+  final SoundService soundService;
   final PostureEvaluator evaluator;
 }
 

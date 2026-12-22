@@ -5,6 +5,7 @@ class AppSettings {
     this.gradeId,
     int holdSeconds = defaultHoldSeconds,
     this.voiceEnabled = true,
+    this.soundsEnabled = true,
     this.languageCode,
     this.strictness = Strictness.normal,
   }) : holdSeconds = holdSeconds < minHoldSeconds
@@ -23,6 +24,10 @@ class AppSettings {
   final int holdSeconds;
   final bool voiceEnabled;
 
+  /// The gong at the end of a hold and, with the voice off, the hyoshigi
+  /// clap on each countdown number.
+  final bool soundsEnabled;
+
   /// Null follows the phone's language.
   final String? languageCode;
   final Strictness strictness;
@@ -32,6 +37,7 @@ class AppSettings {
     Object? gradeId = _keep,
     int? holdSeconds,
     bool? voiceEnabled,
+    bool? soundsEnabled,
     Object? languageCode = _keep,
     Strictness? strictness,
   }) {
@@ -39,6 +45,7 @@ class AppSettings {
       gradeId: identical(gradeId, _keep) ? this.gradeId : gradeId as String?,
       holdSeconds: holdSeconds ?? this.holdSeconds,
       voiceEnabled: voiceEnabled ?? this.voiceEnabled,
+      soundsEnabled: soundsEnabled ?? this.soundsEnabled,
       languageCode: identical(languageCode, _keep)
           ? this.languageCode
           : languageCode as String?,

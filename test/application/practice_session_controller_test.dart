@@ -20,6 +20,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/fake_pose_camera.dart';
+import '../support/fake_sound_service.dart';
 import '../support/fake_voice_service.dart';
 import '../support/in_memory_progress_repository.dart';
 import '../support/synthetic_pose.dart';
@@ -131,6 +132,7 @@ class _Harness {
     controller = PracticeSessionController(
       camera: camera,
       voice: voice,
+      sound: sound,
       evaluator: const PostureEvaluator(),
       progress: this.progress,
       settings: settings,
@@ -159,6 +161,7 @@ class _Harness {
   final FakeAsync async;
   final FakePoseCamera camera = FakePoseCamera();
   final FakeVoiceService voice = FakeVoiceService();
+  final FakeSoundService sound = FakeSoundService();
   final InMemoryProgressRepository progress;
   final List<Uint8List> savedPhotos = [];
   final List<String> discarded = [];
@@ -696,6 +699,112 @@ void main() {
     });
   });
 
+  group('dojo sounds', () {
+    const gong = FakeSoundService.gong;
+    const hyoshigi = FakeSoundService.hyoshigi;
+    const voiceOff = AppSettings(
+      holdSeconds: _holdSeconds,
+      voiceEnabled: false,
+    );
+
+    test('end of the hold plays the gong with the voice on, no hyoshigi', () {
+      fakeAsync((async) {
+        final harness = _Harness(async)
+          ..start()
+          ..place();
+        async.elapse(const Duration(seconds: 3));
+        harness.play(_holdSeconds * 10 - 1, _defaultSide);
+        expect(harness.sound.played, isEmpty);
+
+        harness.play(2, _defaultSide);
+        async.flushMicrotasks();
+
+        expect(harness.sound.played, [gong]);
+        expect(harness.voice.spoken, contains('count 3'));
+      });
+    });
+
+    test('voice off: a hyoshigi on each count, then the gong', () {
+      fakeAsync((async) {
+        var haptics = 0;
+        final harness =
+            _Harness(async, settings: voiceOff, onHoldEnd: () => haptics++)
+              ..start()
+              ..place();
+        expect(harness.controller.phase, PracticePhase.countdown);
+        expect(harness.sound.played, [hyoshigi]);
+
+        async.elapse(PracticeSessionController.countdownStep);
+        expect(harness.sound.played, [hyoshigi, hyoshigi]);
+        async.elapse(PracticeSessionController.countdownStep);
+        expect(harness.sound.played, [hyoshigi, hyoshigi, hyoshigi]);
+
+        async.elapse(PracticeSessionController.countdownStep);
+        expect(harness.controller.phase, PracticePhase.holding);
+        harness.play(_holdSeconds * 10 + 1, _defaultSide);
+        async.flushMicrotasks();
+
+        expect(harness.sound.played, [hyoshigi, hyoshigi, hyoshigi, gong]);
+        expect(haptics, 1);
+        expect(harness.voice.callCount, 0);
+      });
+    });
+
+    test('sounds off: neither gong nor hyoshigi, the vibration stays', () {
+      fakeAsync((async) {
+        var haptics = 0;
+        final harness =
+            _Harness(
+                async,
+                settings: voiceOff.copyWith(soundsEnabled: false),
+                onHoldEnd: () => haptics++,
+              )
+              ..start()
+              ..place()
+              ..countdownAndHold(_defaultSide);
+
+        expect(harness.controller.phase, PracticePhase.review);
+        expect(harness.sound.played, isEmpty);
+        expect(haptics, 1);
+      });
+    });
+
+    test('cancel during the countdown plays no further sounds', () {
+      fakeAsync((async) {
+        final harness = _Harness(async, settings: voiceOff)
+          ..start()
+          ..place();
+        async.elapse(PracticeSessionController.countdownStep);
+        expect(harness.sound.played, [hyoshigi, hyoshigi]);
+
+        harness.controller.cancel();
+        async.elapse(const Duration(seconds: 10));
+
+        expect(harness.sound.played, [hyoshigi, hyoshigi]);
+      });
+    });
+
+    for (final synchronous in [false, true]) {
+      test('a failing sound does not stop the session '
+          '(synchronous: $synchronous)', () {
+        fakeAsync((async) {
+          final harness = _Harness(async, settings: voiceOff);
+          harness.sound
+            ..error = StateError('no audio track')
+            ..failSynchronously = synchronous;
+          harness
+            ..start()
+            ..place()
+            ..countdownAndHold(_defaultSide);
+
+          expect(harness.controller.phase, PracticePhase.review);
+          expect(harness.controller.failure, isNull);
+          expect(harness.sound.played, [hyoshigi, hyoshigi, hyoshigi, gong]);
+        });
+      });
+    }
+  });
+
   test('a failing end-of-hold signal does not stop the session', () {
     fakeAsync((async) {
       final harness =
@@ -943,6 +1052,7 @@ void main() {
       return PracticeSessionController(
         camera: FakePoseCamera(),
         voice: FakeVoiceService(),
+        sound: FakeSoundService(),
         evaluator: const PostureEvaluator(),
         progress: InMemoryProgressRepository(),
         settings: const AppSettings(),

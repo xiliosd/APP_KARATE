@@ -73,10 +73,40 @@ void main() {
     final harness = ScreenHarness();
     await harness.pump(tester, const SettingsScreen());
 
-    await tester.tap(find.byType(Switch));
+    await tester.tap(find.widgetWithText(SwitchListTile, 'Voz'));
     await tester.pumpAndSettle();
 
     expect(harness.settingsRepository.settings.voiceEnabled, isFalse);
+    expect(harness.settingsRepository.settings.soundsEnabled, isTrue);
+  });
+
+  testWidgets('sounds switch is on by default and saved', (tester) async {
+    final harness = ScreenHarness();
+    await harness.pump(tester, const SettingsScreen());
+    final soundsTile = find.widgetWithText(SwitchListTile, 'Sonidos (gong)');
+
+    await tester.ensureVisible(soundsTile);
+    await tester.pumpAndSettle();
+    expect(tester.widget<SwitchListTile>(soundsTile).value, isTrue);
+    expect(
+      find.text(
+        'Gong al terminar el sostén y, sin voz, golpes de madera '
+        '(hyoshigi) en la cuenta',
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(soundsTile);
+    await tester.pumpAndSettle();
+
+    expect(harness.settingsRepository.settings.soundsEnabled, isFalse);
+    expect(harness.settingsRepository.settings.voiceEnabled, isTrue);
+  });
+
+  testWidgets('sounds switch reads in English', (tester) async {
+    final harness = ScreenHarness();
+    await harness.pump(tester, const SettingsScreen(), locale: 'en');
+
+    expect(find.text('Sounds (gong)'), findsOneWidget);
   });
 
   testWidgets('language follows the phone again when chosen', (tester) async {
@@ -94,6 +124,8 @@ void main() {
   testWidgets('recording mode entry present', (tester) async {
     final harness = ScreenHarness();
     await harness.pump(tester, const SettingsScreen());
+    await tester.scrollUntilVisible(find.text('Modo grabación'), 200);
+    await tester.pumpAndSettle();
 
     expect(find.text('Modo grabación'), findsOneWidget);
     await tester.tap(find.text('Modo grabación'));

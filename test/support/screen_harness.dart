@@ -31,6 +31,7 @@ class ScreenHarness {
       progressRepository: progress,
       settingsRepository: settingsRepository,
       voiceService: voice,
+      soundService: sound,
       evaluator: evaluator,
     );
   }
@@ -40,6 +41,7 @@ class ScreenHarness {
   late final FakeProgramRepository programRepository;
   final InMemoryProgressRepository progress = InMemoryProgressRepository();
   final FakeVoiceService voice = FakeVoiceService();
+  final FakeSoundService sound = FakeSoundService();
   final FakePoseCamera camera = FakePoseCamera();
   late final AppDependencies dependencies;
 

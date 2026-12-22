@@ -41,12 +41,14 @@ class _FailingStartCamera extends FakePoseCamera {
 void main() {
   late FakePoseCamera camera;
   late FakeVoiceService voice;
+  late FakeSoundService sound;
   late InMemoryProgressRepository progress;
   late int elapsedMs;
 
   setUp(() {
     camera = FakePoseCamera();
     voice = FakeVoiceService();
+    sound = FakeSoundService();
     progress = InMemoryProgressRepository();
     elapsedMs = 0;
   });
@@ -80,6 +82,7 @@ void main() {
             const AppSettings(holdSeconds: 2),
           ),
           voiceService: voice,
+          soundService: sound,
         ),
         child: MaterialApp(
           locale: Locale(locale),
@@ -275,7 +278,7 @@ void main() {
     expect(camera.isRunning, isFalse);
   });
 
-  testWidgets('locks portrait while open and signals the end of the hold', (
+  testWidgets('locks portrait while open; gong and vibration end the hold', (
     tester,
   ) async {
     final calls = <MethodCall>[];
@@ -307,11 +310,14 @@ void main() {
     await play(tester, 16, sideFrame);
     await play(tester, 44, sideFrame);
     expect(argumentsOf('HapticFeedback.vibrate'), isEmpty);
+    expect(sound.played, isEmpty);
     await play(tester, 16, sideFrame);
     expect(argumentsOf('HapticFeedback.vibrate'), [
       'HapticFeedbackType.heavyImpact',
     ]);
-    expect(argumentsOf('SystemSound.play'), ['SystemSoundType.click']);
+    // The quiet system click is gone: the gong carries to 2–3 m.
+    expect(argumentsOf('SystemSound.play'), isEmpty);
+    expect(sound.played, [FakeSoundService.gong]);
 
     tester.state<NavigatorState>(find.byType(Navigator)).pop();
     await tester.pumpAndSettle();

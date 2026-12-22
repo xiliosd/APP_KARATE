@@ -6,6 +6,7 @@ import 'package:app_karate/data/program/program_repository.dart';
 import 'package:app_karate/data/progress/progress_repository.dart';
 import 'package:app_karate/data/recording/recording_repository.dart';
 import 'package:app_karate/data/settings/settings_repository.dart';
+import 'package:app_karate/data/sound/sound_service.dart';
 import 'package:app_karate/data/voice/voice_service.dart';
 import 'package:app_karate/dependencies_scope.dart';
 import 'package:app_karate/presentation/screens/startup_error_app.dart';
@@ -49,6 +50,7 @@ Future<AppDependencies> _createDependencies() async {
       await SharedPreferences.getInstance(),
     ),
     voiceService: FlutterTtsVoiceService(),
+    soundService: PlatformSoundService(),
   );
 }
 

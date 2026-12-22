@@ -6,7 +6,8 @@ import '../../l10n/app_localizations.dart';
 import '../settings_scope.dart';
 import 'recording_screen.dart';
 
-/// Fourth tab: language, strictness, hold time, voice and recording mode.
+/// Fourth tab: language, strictness, hold time, voice, sounds and recording
+/// mode.
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
@@ -96,6 +97,14 @@ class SettingsScreen extends StatelessWidget {
               value: settings.voiceEnabled,
               onChanged: (value) =>
                   controller.update(settings.copyWith(voiceEnabled: value)),
+            ),
+            SwitchListTile(
+              secondary: const Icon(Icons.notifications_active_outlined),
+              title: Text(strings.settingsSounds),
+              subtitle: Text(strings.settingsSoundsHint),
+              value: settings.soundsEnabled,
+              onChanged: (value) =>
+                  controller.update(settings.copyWith(soundsEnabled: value)),
             ),
             const Divider(),
             ListTile(

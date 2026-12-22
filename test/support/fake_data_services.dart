@@ -3,6 +3,7 @@ import 'package:app_karate/data/settings/app_settings.dart';
 import 'package:app_karate/data/settings/settings_repository.dart';
 import 'package:app_karate/domain/program/program.dart';
 
+export 'fake_sound_service.dart';
 export 'fake_voice_service.dart';
 export 'in_memory_progress_repository.dart';
 

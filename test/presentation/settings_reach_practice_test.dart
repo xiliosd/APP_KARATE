@@ -8,6 +8,7 @@ import 'package:app_karate/domain/program/element.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../support/fake_sound_service.dart';
 import '../support/screen_harness.dart';
 import '../support/synthetic_pose.dart';
 
@@ -36,6 +37,7 @@ void main() {
   Future<void> setUpAndOpenPractice(
     WidgetTester tester, {
     required double sliderDrag,
+    bool turnSoundsOff = false,
   }) async {
     spy = _SpyEvaluator();
     harness = ScreenHarness(evaluator: spy);
@@ -59,6 +61,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.drag(find.byType(Slider), Offset(sliderDrag, 0));
     await tester.pumpAndSettle();
+    if (turnSoundsOff) {
+      await tester.tap(find.text('Sonidos (gong)'));
+      await tester.pumpAndSettle();
+    }
 
     await tester.tap(find.text('Programa'));
     await tester.pumpAndSettle();
@@ -108,5 +114,24 @@ void main() {
 
     expect(spy.strictnesses, isEmpty);
     expect(find.text('Mantén la postura'), findsOneWidget);
+  });
+
+  testWidgets('the hold ends with the gong when sounds are on', (tester) async {
+    await setUpAndOpenPractice(tester, sliderDrag: -2000);
+
+    await play(tester, 16 + 60);
+
+    expect(spy.strictnesses, hasLength(1));
+    expect(harness.sound.played, [FakeSoundService.gong]);
+  });
+
+  testWidgets('sounds turned off in Settings silence the gong', (tester) async {
+    await setUpAndOpenPractice(tester, sliderDrag: -2000, turnSoundsOff: true);
+    expect(harness.settingsRepository.settings.soundsEnabled, isFalse);
+
+    await play(tester, 16 + 60);
+
+    expect(spy.strictnesses, hasLength(1));
+    expect(harness.sound.played, isEmpty);
   });
 }

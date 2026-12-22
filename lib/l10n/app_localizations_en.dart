@@ -406,4 +406,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsVoiceHint => 'The app speaks during practice';
+
+  @override
+  String get settingsSounds => 'Sounds (gong)';
+
+  @override
+  String get settingsSoundsHint =>
+      'Gong at the end of the hold and, without voice, wooden clappers (hyoshigi) on the countdown';
 }

@@ -3,6 +3,19 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 [SemVer](https://semver.org/lang/es/).
 
+## [0.2.0] - sin publicar
+
+### Added
+- Sonidos del dojo en la práctica: **gong** grave al terminar el sostén (con o sin voz, junto a
+  la vibración) y **hyoshigi** (tablillas de madera) en cada número de la cuenta cuando la voz
+  está apagada. Sintetizados en código (sin archivos de audio ni paquetes nuevos) y reproducidos
+  con `AudioTrack` por un canal nativo.
+- Ajuste **Sonidos (gong)**, activado por defecto y guardado con los demás ajustes.
+
+### Changed
+- El fin del sostén ya no usa el clic del sistema (casi inaudible a 2–3 m); queda la vibración
+  más el gong.
+
 ## [0.1.0] - sin publicar
 
 Fase 1 (posiciones o dachi), solo Android y de uso personal del autor.

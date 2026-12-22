@@ -105,5 +105,7 @@
   "strictnessStrict": "Strict",
   "settingsHoldSeconds": "Hold seconds: {seconds}",
   "settingsVoice": "Voice",
-  "settingsVoiceHint": "The app speaks during practice"
+  "settingsVoiceHint": "The app speaks during practice",
+  "settingsSounds": "Sounds (gong)",
+  "settingsSoundsHint": "Gong at the end of the hold and, without voice, wooden clappers (hyoshigi) on the countdown"
 }

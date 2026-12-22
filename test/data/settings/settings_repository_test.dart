@@ -19,6 +19,7 @@ void main() {
     expect(settings.gradeId, isNull);
     expect(settings.holdSeconds, 3);
     expect(settings.voiceEnabled, isTrue);
+    expect(settings.soundsEnabled, isTrue);
     expect(settings.languageCode, isNull);
     expect(settings.strictness, Strictness.normal);
   });
@@ -29,6 +30,7 @@ void main() {
       gradeId: '9-kyu',
       holdSeconds: 5,
       voiceEnabled: false,
+      soundsEnabled: false,
       languageCode: 'en',
       strictness: Strictness.strict,
     );
@@ -39,6 +41,7 @@ void main() {
     expect(loaded.gradeId, '9-kyu');
     expect(loaded.holdSeconds, 5);
     expect(loaded.voiceEnabled, isFalse);
+    expect(loaded.soundsEnabled, isFalse);
     expect(loaded.languageCode, 'en');
     expect(loaded.strictness, Strictness.strict);
   });
@@ -80,5 +83,7 @@ void main() {
     expect(cleared.gradeId, isNull);
     expect(cleared.languageCode, isNull);
     expect(settings.copyWith(holdSeconds: 4).gradeId, 'a');
+    expect(settings.copyWith(soundsEnabled: false).soundsEnabled, isFalse);
+    expect(settings.copyWith(holdSeconds: 4).soundsEnabled, isTrue);
   });
 }

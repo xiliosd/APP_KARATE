@@ -733,6 +733,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'La app habla durante la práctica'**
   String get settingsVoiceHint;
+
+  /// Interruptor del gong de fin de sostén y del hyoshigi de la cuenta
+  ///
+  /// In es, this message translates to:
+  /// **'Sonidos (gong)'**
+  String get settingsSounds;
+
+  /// No description provided for @settingsSoundsHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Gong al terminar el sostén y, sin voz, golpes de madera (hyoshigi) en la cuenta'**
+  String get settingsSoundsHint;
 }
 
 class _AppLocalizationsDelegate

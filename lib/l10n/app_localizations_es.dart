@@ -407,4 +407,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsVoiceHint => 'La app habla durante la práctica';
+
+  @override
+  String get settingsSounds => 'Sonidos (gong)';
+
+  @override
+  String get settingsSoundsHint =>
+      'Gong al terminar el sostén y, sin voz, golpes de madera (hyoshigi) en la cuenta';
 }

@@ -132,11 +132,20 @@ flutter run
 - **Progreso:** por elemento, mejor puntuación reciente, tendencia (flecha y texto) y error
   frecuente.
 - **Ajustes:** idioma (teléfono, español, inglés; cambia la app al instante), exigencia
-  (flexible, normal, estricta), segundos de sostén (2 a 10), voz y **Modo grabación**.
+  (flexible, normal, estricta), segundos de sostén (2 a 10), voz, **Sonidos (gong)** y **Modo
+  grabación**.
 
 **Práctica:** colócate frente a la cámara con el cuerpo entero a la vista; la app anuncia el
 elemento, cuenta, evalúa el sostén y muestra una tarjeta por repetición. Si no puede juzgar (no te
 ve los pies, vista equivocada, pocos cuadros) lo dice en lugar de inventar una corrección.
+
+**Sonidos del dojo:** el sostén termina con un **gong** grave (y una vibración), con la voz
+encendida o apagada, para oírlo a 2–3 m. Con la voz apagada, cada número de la cuenta 3-2-1 suena
+como un golpe de **hyoshigi** (tablillas de madera). Se apagan en Ajustes → **Sonidos (gong)**
+(la vibración sigue). Ambos sonidos se sintetizan en código (`lib/data/sound/sound_synth.dart`,
+PCM de 16 bits a 44,1 kHz) y se reproducen con `AudioTrack` de Android por el canal
+`co.appkarate.app_karate/sound`: sin archivos de audio ni paquetes. Suenan con el volumen
+multimedia del teléfono.
 
 **Modo grabación** (Ajustes → Modo grabación): graba secuencias etiquetadas de puntos del
 cuerpo (nunca imágenes) para calibrar criterios con datos reales. Etiquetas: `correcta` o
