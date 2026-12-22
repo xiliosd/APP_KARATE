@@ -18,7 +18,7 @@ No aplica (sin API en v1).
 
 ## 4. Autores
 
-Oscar (autor) con asistencia de Claude (Anthropic).
+xiliosd (autor, https://github.com/xiliosd) con asistencia de Claude (Anthropic).
 
 ## 5. Distintivos
 
