@@ -41,6 +41,28 @@ void main() {
     temporaryDirectory.deleteSync(recursive: true);
   });
 
+  test('a failed detection is skipped and the recording goes on', () async {
+    await controller.startRecording(
+      elementId: 'zenkutsu-dachi',
+      label: 'correcta',
+      view: CameraView.side,
+    );
+
+    camera
+      ..emit(_frame(1))
+      ..emitError(StateError('detector failed'))
+      ..emit(_frame(2));
+    await Future<void>.delayed(Duration.zero);
+
+    expect(controller.isRecording, isTrue);
+    expect(controller.frameCount, 2);
+    final file = await controller.stopAndSave();
+    final sequence = PoseSequence.fromJson(
+      jsonDecode(file.readAsStringSync()) as Map<String, dynamic>,
+    );
+    expect(sequence.frames.map((frame) => frame.timestampMs), [1, 2]);
+  });
+
   test('controller collects frames only while recording', () {
     fakeAsync((async) {
       var notifications = 0;

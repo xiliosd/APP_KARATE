@@ -49,7 +49,11 @@ class RecordingController extends ChangeNotifier {
     _view = view;
     _startedAt = _clock();
     _frames.clear();
-    _subscription = _camera.frames.listen(_addFrame);
+    _subscription = _camera.frames.listen(
+      _addFrame,
+      // A frame the detector failed on is just a missing frame.
+      onError: (Object _) {},
+    );
     notifyListeners();
   }
 
