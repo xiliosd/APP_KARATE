@@ -1,27 +1,72 @@
-import 'package:app_karate/l10n/app_localizations.dart';
-import 'package:app_karate/presentation/screens/recording_screen.dart';
 import 'package:flutter/material.dart';
 
-/// Raíz de la aplicación: localización (es/en) y navegación inferior.
-class KarateApp extends StatelessWidget {
-  /// [locale] nulo usa el idioma del teléfono.
-  const KarateApp({super.key, this.locale});
+import 'application/settings_controller.dart';
+import 'dependencies_scope.dart';
+import 'l10n/app_localizations.dart';
+import 'presentation/screens/home_screen.dart';
+import 'presentation/screens/program_screen.dart';
+import 'presentation/screens/progress_screen.dart';
+import 'presentation/screens/settings_screen.dart';
+import 'presentation/settings_scope.dart';
 
-  final Locale? locale;
+/// Raíz de la aplicación: localización (es/en), ajustes y navegación inferior.
+///
+/// El idioma sale de los ajustes (`languageCode`); sin elegir, del teléfono.
+/// Necesita un [DependenciesScope] por encima.
+class KarateApp extends StatefulWidget {
+  const KarateApp({super.key});
+
+  @override
+  State<KarateApp> createState() => _KarateAppState();
+}
+
+class _KarateAppState extends State<KarateApp> {
+  SettingsController? _settings;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_settings != null) {
+      return;
+    }
+    final controller = SettingsController(
+      DependenciesScope.of(context).settingsRepository,
+    );
+    _settings = controller;
+    controller.load();
+  }
+
+  @override
+  void dispose() {
+    _settings?.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-      locale: locale,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      localeResolutionCallback: _resolveLocale,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.red.shade900),
-        useMaterial3: true,
-      ),
-      home: const _MainNavigation(),
+    final controller = _settings!;
+    return ListenableBuilder(
+      listenable: controller,
+      builder: (context, _) {
+        final languageCode = controller.settings.languageCode;
+        return MaterialApp(
+          onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+          locale: languageCode == null ? null : Locale(languageCode),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          localeResolutionCallback: _resolveLocale,
+          theme: ThemeData(
+            colorScheme: ColorScheme.fromSeed(seedColor: Colors.red.shade900),
+            useMaterial3: true,
+          ),
+          // Above the navigator, so pushed screens see the settings too.
+          builder: (context, child) =>
+              SettingsScope(controller: controller, child: child!),
+          home: controller.isLoaded
+              ? const _MainNavigation()
+              : const SizedBox.shrink(),
+        );
+      },
     );
   }
 }
@@ -46,9 +91,9 @@ class _MainNavigation extends StatefulWidget {
 }
 
 class _MainNavigationState extends State<_MainNavigation> {
-  int _selectedIndex = 0;
+  static const int _programIndex = 1;
 
-  static const int _settingsIndex = 3;
+  int _selectedIndex = 0;
 
   static const List<IconData> _icons = [
     Icons.home_outlined,
@@ -56,6 +101,18 @@ class _MainNavigationState extends State<_MainNavigation> {
     Icons.show_chart,
     Icons.settings_outlined,
   ];
+
+  /// Built on demand, so Progress reads fresh results each time it is shown.
+  Widget _screen(int index) {
+    return switch (index) {
+      0 => HomeScreen(
+        onChooseGrade: () => setState(() => _selectedIndex = _programIndex),
+      ),
+      1 => const ProgramScreen(),
+      2 => const ProgressScreen(),
+      _ => const SettingsScreen(),
+    };
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -68,12 +125,7 @@ class _MainNavigationState extends State<_MainNavigation> {
     ];
 
     return Scaffold(
-      body: _selectedIndex == _settingsIndex
-          ? const _SettingsPlaceholder()
-          : _PlaceholderScreen(
-              icon: _icons[_selectedIndex],
-              label: labels[_selectedIndex],
-            ),
+      body: _screen(_selectedIndex),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
         onDestinationSelected: (index) =>
@@ -85,49 +137,6 @@ class _MainNavigationState extends State<_MainNavigation> {
               label: labels[index],
               tooltip: labels[index],
             ),
-        ],
-      ),
-    );
-  }
-}
-
-class _PlaceholderScreen extends StatelessWidget {
-  const _PlaceholderScreen({required this.icon, required this.label});
-
-  final IconData icon;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      label: label,
-      child: Center(child: Icon(icon, size: 64, semanticLabel: label)),
-    );
-  }
-}
-
-/// Temporary settings tab with the recording mode entry; the full settings
-/// screen arrives with the app settings.
-class _SettingsPlaceholder extends StatelessWidget {
-  const _SettingsPlaceholder();
-
-  @override
-  Widget build(BuildContext context) {
-    final strings = AppLocalizations.of(context);
-    return SafeArea(
-      child: ListView(
-        children: [
-          ListTile(
-            leading: const Icon(Icons.fiber_manual_record_outlined),
-            title: Text(strings.settingsRecordingMode),
-            subtitle: Text(strings.settingsRecordingModeHint),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (context) => const RecordingScreen(),
-              ),
-            ),
-          ),
         ],
       ),
     );

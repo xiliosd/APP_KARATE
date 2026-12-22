@@ -5,6 +5,9 @@ import 'package:app_karate/data/progress/progress_repository.dart';
 class InMemoryProgressRepository implements ProgressRepository {
   final List<PracticeAttempt> saved = [];
 
+  /// What [summary] answers.
+  Map<String, ElementProgress> summaryData = {};
+
   @override
   Future<int> saveAttempt(PracticeAttempt attempt) async {
     saved.add(attempt);
@@ -25,5 +28,5 @@ class InMemoryProgressRepository implements ProgressRepository {
   }
 
   @override
-  Future<Map<String, ElementProgress>> summary() async => {};
+  Future<Map<String, ElementProgress>> summary() async => summaryData;
 }

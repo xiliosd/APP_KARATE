@@ -90,4 +90,15 @@ class Program {
   final List<Grade> grades;
   final Map<String, KarateElement> catalog;
   final List<String> sources;
+
+  /// What the camera can judge in [grade]: its requirements whose element
+  /// has criteria, in program order. The rest is study-only.
+  List<KarateElement> practicableElements(Grade grade) {
+    return [
+      for (final requirement in grade.requirements)
+        if (catalog[requirement.elementId]?.evaluation ==
+            EvaluationMode.criteria)
+          catalog[requirement.elementId]!,
+    ];
+  }
 }

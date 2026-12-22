@@ -505,6 +505,234 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'No se ve tu cabeza. Aléjate del teléfono hasta que se vea tu cuerpo entero.'**
   String get resultNotVisibleHead;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajustes'**
+  String get settingsTitle;
+
+  /// No description provided for @programLoadError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo cargar el programa.'**
+  String get programLoadError;
+
+  /// No description provided for @homeCurrentGrade.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu grado'**
+  String get homeCurrentGrade;
+
+  /// No description provided for @homeNoGradeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no elegiste tu grado'**
+  String get homeNoGradeTitle;
+
+  /// No description provided for @homeNoGradeBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige tu grado en Programa para practicar lo que te piden en el examen.'**
+  String get homeNoGradeBody;
+
+  /// No description provided for @homeChooseGrade.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir grado'**
+  String get homeChooseGrade;
+
+  /// No description provided for @homePractice.
+  ///
+  /// In es, this message translates to:
+  /// **'Practicar'**
+  String get homePractice;
+
+  /// No description provided for @homeNothingToPractice.
+  ///
+  /// In es, this message translates to:
+  /// **'Este grado no tiene elementos que la cámara pueda evaluar todavía.'**
+  String get homeNothingToPractice;
+
+  /// No description provided for @programTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Programa'**
+  String get programTitle;
+
+  /// Cantidad de elementos que pide un grado
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 elemento} other{{count} elementos}}'**
+  String programElementCount(int count);
+
+  /// No description provided for @programPracticeGrade.
+  ///
+  /// In es, this message translates to:
+  /// **'Practicar este grado'**
+  String get programPracticeGrade;
+
+  /// No description provided for @programChooseGrade.
+  ///
+  /// In es, this message translates to:
+  /// **'Usar como mi grado'**
+  String get programChooseGrade;
+
+  /// No description provided for @programCurrentGrade.
+  ///
+  /// In es, this message translates to:
+  /// **'Es tu grado actual'**
+  String get programCurrentGrade;
+
+  /// Insignia de un elemento que la cámara todavía no evalúa
+  ///
+  /// In es, this message translates to:
+  /// **'Solo estudio'**
+  String get programStudyOnly;
+
+  /// No description provided for @programStudyOnlyHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo estudio: la cámara todavía no lo evalúa'**
+  String get programStudyOnlyHint;
+
+  /// Vista con la que se evalúa el elemento
+  ///
+  /// In es, this message translates to:
+  /// **'Vista de la cámara: {view}'**
+  String elementCameraView(String view);
+
+  /// No description provided for @elementPractice.
+  ///
+  /// In es, this message translates to:
+  /// **'Practicar'**
+  String get elementPractice;
+
+  /// No description provided for @elementStudyOnlyNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Este elemento es solo de estudio: la cámara todavía no lo evalúa.'**
+  String get elementStudyOnlyNote;
+
+  /// No description provided for @progressTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Progreso'**
+  String get progressTitle;
+
+  /// No description provided for @progressEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no has practicado. Tus resultados aparecerán aquí.'**
+  String get progressEmpty;
+
+  /// Mejor de los últimos 10 intentos
+  ///
+  /// In es, this message translates to:
+  /// **'Mejor puntuación reciente: {score}/100'**
+  String progressBest(int score);
+
+  /// No description provided for @progressAttempts.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 intento} other{{count} intentos}}'**
+  String progressAttempts(int count);
+
+  /// Tendencia: promedio de los últimos 5 intentos menos el de los 5 anteriores
+  ///
+  /// In es, this message translates to:
+  /// **'Mejorando: +{points}'**
+  String progressTrendUp(int points);
+
+  /// Tendencia a la baja; points ya trae el signo menos
+  ///
+  /// In es, this message translates to:
+  /// **'Bajando: {points}'**
+  String progressTrendDown(int points);
+
+  /// No description provided for @progressTrendSteady.
+  ///
+  /// In es, this message translates to:
+  /// **'Estable'**
+  String get progressTrendSteady;
+
+  /// No description provided for @progressTrendUnknown.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin tendencia aún: faltan intentos'**
+  String get progressTrendUnknown;
+
+  /// Criterio que más falló en los últimos 20 intentos
+  ///
+  /// In es, this message translates to:
+  /// **'Error frecuente: {criterion}'**
+  String progressRecurringError(String criterion);
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In es, this message translates to:
+  /// **'Idioma'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsLanguagePhone.
+  ///
+  /// In es, this message translates to:
+  /// **'Idioma del teléfono'**
+  String get settingsLanguagePhone;
+
+  /// Nombre del idioma en su propio idioma; igual en todos
+  ///
+  /// In es, this message translates to:
+  /// **'Español'**
+  String get settingsLanguageSpanish;
+
+  /// Nombre del idioma en su propio idioma; igual en todos
+  ///
+  /// In es, this message translates to:
+  /// **'English'**
+  String get settingsLanguageEnglish;
+
+  /// No description provided for @settingsStrictness.
+  ///
+  /// In es, this message translates to:
+  /// **'Exigencia'**
+  String get settingsStrictness;
+
+  /// No description provided for @strictnessFlexible.
+  ///
+  /// In es, this message translates to:
+  /// **'Flexible'**
+  String get strictnessFlexible;
+
+  /// No description provided for @strictnessNormal.
+  ///
+  /// In es, this message translates to:
+  /// **'Normal'**
+  String get strictnessNormal;
+
+  /// No description provided for @strictnessStrict.
+  ///
+  /// In es, this message translates to:
+  /// **'Estricta'**
+  String get strictnessStrict;
+
+  /// Segundos que se sostiene la postura
+  ///
+  /// In es, this message translates to:
+  /// **'Segundos de sostén: {seconds}'**
+  String settingsHoldSeconds(int seconds);
+
+  /// No description provided for @settingsVoice.
+  ///
+  /// In es, this message translates to:
+  /// **'Voz'**
+  String get settingsVoice;
+
+  /// No description provided for @settingsVoiceHint.
+  ///
+  /// In es, this message translates to:
+  /// **'La app habla durante la práctica'**
+  String get settingsVoiceHint;
 }
 
 class _AppLocalizationsDelegate

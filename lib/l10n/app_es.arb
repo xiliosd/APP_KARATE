@@ -177,5 +177,115 @@
   "resultNotVisibleHips": "No se ven tus caderas. Aléjate del teléfono hasta que se vea tu cuerpo entero.",
   "resultNotVisibleShoulders": "No se ven tus hombros. Aléjate del teléfono hasta que se vea tu cuerpo entero.",
   "resultNotVisibleArms": "No se ven tus brazos. Aléjate del teléfono hasta que se vea tu cuerpo entero.",
-  "resultNotVisibleHead": "No se ve tu cabeza. Aléjate del teléfono hasta que se vea tu cuerpo entero."
+  "resultNotVisibleHead": "No se ve tu cabeza. Aléjate del teléfono hasta que se vea tu cuerpo entero.",
+  "settingsTitle": "Ajustes",
+  "programLoadError": "No se pudo cargar el programa.",
+  "homeCurrentGrade": "Tu grado",
+  "homeNoGradeTitle": "Aún no elegiste tu grado",
+  "homeNoGradeBody": "Elige tu grado en Programa para practicar lo que te piden en el examen.",
+  "homeChooseGrade": "Elegir grado",
+  "homePractice": "Practicar",
+  "homeNothingToPractice": "Este grado no tiene elementos que la cámara pueda evaluar todavía.",
+  "programTitle": "Programa",
+  "programElementCount": "{count, plural, =1{1 elemento} other{{count} elementos}}",
+  "@programElementCount": {
+    "description": "Cantidad de elementos que pide un grado",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "programPracticeGrade": "Practicar este grado",
+  "programChooseGrade": "Usar como mi grado",
+  "programCurrentGrade": "Es tu grado actual",
+  "programStudyOnly": "Solo estudio",
+  "@programStudyOnly": {
+    "description": "Insignia de un elemento que la cámara todavía no evalúa"
+  },
+  "programStudyOnlyHint": "Solo estudio: la cámara todavía no lo evalúa",
+  "elementCameraView": "Vista de la cámara: {view}",
+  "@elementCameraView": {
+    "description": "Vista con la que se evalúa el elemento",
+    "placeholders": {
+      "view": {
+        "type": "String"
+      }
+    }
+  },
+  "elementPractice": "Practicar",
+  "elementStudyOnlyNote": "Este elemento es solo de estudio: la cámara todavía no lo evalúa.",
+  "progressTitle": "Progreso",
+  "progressEmpty": "Todavía no has practicado. Tus resultados aparecerán aquí.",
+  "progressBest": "Mejor puntuación reciente: {score}/100",
+  "@progressBest": {
+    "description": "Mejor de los últimos 10 intentos",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "progressAttempts": "{count, plural, =1{1 intento} other{{count} intentos}}",
+  "@progressAttempts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressTrendUp": "Mejorando: +{points}",
+  "@progressTrendUp": {
+    "description": "Tendencia: promedio de los últimos 5 intentos menos el de los 5 anteriores",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "progressTrendDown": "Bajando: {points}",
+  "@progressTrendDown": {
+    "description": "Tendencia a la baja; points ya trae el signo menos",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "progressTrendSteady": "Estable",
+  "progressTrendUnknown": "Sin tendencia aún: faltan intentos",
+  "progressRecurringError": "Error frecuente: {criterion}",
+  "@progressRecurringError": {
+    "description": "Criterio que más falló en los últimos 20 intentos",
+    "placeholders": {
+      "criterion": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLanguage": "Idioma",
+  "settingsLanguagePhone": "Idioma del teléfono",
+  "settingsLanguageSpanish": "Español",
+  "@settingsLanguageSpanish": {
+    "description": "Nombre del idioma en su propio idioma; igual en todos"
+  },
+  "settingsLanguageEnglish": "English",
+  "@settingsLanguageEnglish": {
+    "description": "Nombre del idioma en su propio idioma; igual en todos"
+  },
+  "settingsStrictness": "Exigencia",
+  "strictnessFlexible": "Flexible",
+  "strictnessNormal": "Normal",
+  "strictnessStrict": "Estricta",
+  "settingsHoldSeconds": "Segundos de sostén: {seconds}",
+  "@settingsHoldSeconds": {
+    "description": "Segundos que se sostiene la postura",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsVoice": "Voz",
+  "settingsVoiceHint": "La app habla durante la práctica"
 }

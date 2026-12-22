@@ -221,3 +221,23 @@ medidas (Camino p. 6, 11; Karate p. 2). Se muestra su descripción, sin evaluaci
 - Confirmar que el ángulo aparente de la rodilla de atrás en kokutsu, de perfil, ronda los 110°.
 - Confirmar con grabaciones que el ancho de hombros que da ML Kit de frente es estable (es la
   referencia de todas las medidas frontales).
+
+## Registro de ajustes con grabaciones reales
+
+Aquí se anota **cada** cambio de objetivo o tolerancia hecho con grabaciones del teléfono
+(procedimiento en el README, "Validación con tu teléfono"). Sin grabaciones reales todavía: los
+valores siguen siendo los estimados de arriba.
+
+| Fecha | Dachi / criterio | Antes | Después | Grabaciones que lo justifican | Fuente que lo sostiene |
+|---|---|---|---|---|---|
+| — | — | — | — | — | — |
+
+### Dachi pasados a solo estudio por dar correcciones falsas
+
+| Fecha | Dachi | Motivo (qué corrección falsa daba y con qué grabaciones) |
+|---|---|---|
+| — | — | — |
+
+### Voz con nombres japoneses (pendiente de probar en el teléfono)
+
+Anotar aquí qué nombres suenan mal en español e inglés (decisión de audio propio para después).

@@ -241,7 +241,13 @@ void main() {
   });
 
   testWidgets('settings tab opens recording mode', (tester) async {
-    await tester.pumpWidget(scoped(const KarateApp(locale: Locale('es'))));
+    tester.platformDispatcher.localesTestValue = const [Locale('es')];
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+    // Tall, so the whole settings list is built.
+    tester.view.physicalSize = const Size(1080, 6000);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(scoped(const KarateApp()));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Ajustes'));

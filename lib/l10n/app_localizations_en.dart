@@ -259,4 +259,151 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get resultNotVisibleHead =>
       'I can\'t see your head. Step back until your whole body is visible.';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get programLoadError => 'The program could not be loaded.';
+
+  @override
+  String get homeCurrentGrade => 'Your grade';
+
+  @override
+  String get homeNoGradeTitle => 'You have not chosen your grade yet';
+
+  @override
+  String get homeNoGradeBody =>
+      'Choose your grade in Syllabus to practice what the exam asks for.';
+
+  @override
+  String get homeChooseGrade => 'Choose grade';
+
+  @override
+  String get homePractice => 'Practice';
+
+  @override
+  String get homeNothingToPractice =>
+      'This grade has no elements the camera can evaluate yet.';
+
+  @override
+  String get programTitle => 'Syllabus';
+
+  @override
+  String programElementCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elements',
+      one: '1 element',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get programPracticeGrade => 'Practice this grade';
+
+  @override
+  String get programChooseGrade => 'Use as my grade';
+
+  @override
+  String get programCurrentGrade => 'This is your current grade';
+
+  @override
+  String get programStudyOnly => 'Study only';
+
+  @override
+  String get programStudyOnlyHint =>
+      'Study only: the camera does not evaluate it yet';
+
+  @override
+  String elementCameraView(String view) {
+    return 'Camera view: $view';
+  }
+
+  @override
+  String get elementPractice => 'Practice';
+
+  @override
+  String get elementStudyOnlyNote =>
+      'This element is for study only: the camera does not evaluate it yet.';
+
+  @override
+  String get progressTitle => 'Progress';
+
+  @override
+  String get progressEmpty =>
+      'You have not practiced yet. Your results will appear here.';
+
+  @override
+  String progressBest(int score) {
+    return 'Best recent score: $score/100';
+  }
+
+  @override
+  String progressAttempts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count attempts',
+      one: '1 attempt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressTrendUp(int points) {
+    return 'Improving: +$points';
+  }
+
+  @override
+  String progressTrendDown(int points) {
+    return 'Declining: $points';
+  }
+
+  @override
+  String get progressTrendSteady => 'Steady';
+
+  @override
+  String get progressTrendUnknown => 'No trend yet: more attempts needed';
+
+  @override
+  String progressRecurringError(String criterion) {
+    return 'Recurring error: $criterion';
+  }
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsLanguagePhone => 'Phone language';
+
+  @override
+  String get settingsLanguageSpanish => 'Español';
+
+  @override
+  String get settingsLanguageEnglish => 'English';
+
+  @override
+  String get settingsStrictness => 'Strictness';
+
+  @override
+  String get strictnessFlexible => 'Flexible';
+
+  @override
+  String get strictnessNormal => 'Normal';
+
+  @override
+  String get strictnessStrict => 'Strict';
+
+  @override
+  String settingsHoldSeconds(int seconds) {
+    return 'Hold seconds: $seconds';
+  }
+
+  @override
+  String get settingsVoice => 'Voice';
+
+  @override
+  String get settingsVoiceHint => 'The app speaks during practice';
 }
