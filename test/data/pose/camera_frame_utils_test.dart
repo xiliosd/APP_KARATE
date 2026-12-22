@@ -85,6 +85,48 @@ void main() {
     expect(_meanLuminance(decoded, 0, 20, height, width), lessThan(0.2));
   });
 
+  test('encodeNv21AsJpeg skips the padding at the end of each row', () {
+    const width = 32;
+    const height = 16;
+    const bytesPerRow = 48;
+    // Left half white, right half black; the 16 padding bytes of every row
+    // are white, so reading them as pixels would shear white into the right.
+    final bytes = Uint8List(bytesPerRow * height + bytesPerRow * height ~/ 2)
+      ..fillRange(0, bytesPerRow * height, 255)
+      ..fillRange(bytesPerRow * height, bytesPerRow * height * 3 ~/ 2, 128);
+    for (var y = 0; y < height; y++) {
+      bytes.fillRange(y * bytesPerRow + width ~/ 2, y * bytesPerRow + width, 0);
+    }
+
+    final decoded = img.decodeJpg(
+      encodeNv21AsJpeg(
+        bytes,
+        width: width,
+        height: height,
+        bytesPerRow: bytesPerRow,
+        rotationDegrees: 0,
+      ),
+    )!;
+
+    expect(decoded.width, width);
+    expect(decoded.height, height);
+    expect(_meanLuminance(decoded, 0, 0, 12, height), greaterThan(0.8));
+    expect(_meanLuminance(decoded, 20, 0, width, height), lessThan(0.2));
+  });
+
+  test('encodeNv21AsJpeg rejects rows shorter than the image', () {
+    expect(
+      () => encodeNv21AsJpeg(
+        _halfWhiteNv21(32, 16),
+        width: 32,
+        height: 16,
+        bytesPerRow: 16,
+        rotationDegrees: 0,
+      ),
+      throwsArgumentError,
+    );
+  });
+
   test('encodeNv21AsJpeg rejects a buffer of the wrong size', () {
     expect(
       () => encodeNv21AsJpeg(

@@ -125,7 +125,9 @@ class MlKitPoseCamera implements PoseCamera {
     if (image == null) {
       return null;
     }
-    final bytes = Uint8List.fromList(image.planes.first.bytes);
+    final plane = image.planes.first;
+    final bytes = Uint8List.fromList(plane.bytes);
+    final bytesPerRow = plane.bytesPerRow;
     final width = image.width;
     final height = image.height;
     final rotation = _latestRotation;
@@ -134,6 +136,7 @@ class MlKitPoseCamera implements PoseCamera {
         bytes,
         width: width,
         height: height,
+        bytesPerRow: bytesPerRow,
         rotationDegrees: rotation,
       ),
     );

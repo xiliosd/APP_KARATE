@@ -32,28 +32,44 @@ int rotationCompensationDegrees({
 ///
 /// NV21 is a full-resolution luminance plane followed by interleaved V/U
 /// samples at half resolution, as the Android camera stream delivers it.
+/// Every row of both planes takes [bytesPerRow] bytes (the plane's stride,
+/// [width] when absent); the bytes past [width] are padding, and reading
+/// them as pixels would shear the photo away from the skeleton.
 Uint8List encodeNv21AsJpeg(
   Uint8List bytes, {
   required int width,
   required int height,
   required int rotationDegrees,
+  int? bytesPerRow,
   int quality = 85,
 }) {
-  final lumaSize = width * height;
-  final expectedSize = lumaSize + 2 * ((width + 1) ~/ 2) * ((height + 1) ~/ 2);
+  final stride = bytesPerRow ?? width;
+  if (stride < width) {
+    throw ArgumentError.value(
+      bytesPerRow,
+      'bytesPerRow',
+      'must be at least the width $width',
+    );
+  }
+  final chromaRowLength = 2 * ((width + 1) ~/ 2);
+  final chromaRows = (height + 1) ~/ 2;
+  final lumaSize = stride * height;
+  // The last row of a plane may come without its padding.
+  final expectedSize = lumaSize + stride * (chromaRows - 1) + chromaRowLength;
   if (bytes.length < expectedSize) {
     throw ArgumentError.value(
       bytes.length,
       'bytes',
-      'NV21 buffer for ${width}x$height needs $expectedSize bytes',
+      'NV21 buffer for ${width}x$height with $stride bytes per row needs '
+          '$expectedSize bytes',
     );
   }
-  final chromaRowLength = 2 * ((width + 1) ~/ 2);
   final image = img.Image(width: width, height: height);
   for (var y = 0; y < height; y++) {
-    final chromaRow = lumaSize + (y ~/ 2) * chromaRowLength;
+    final lumaRow = y * stride;
+    final chromaRow = lumaSize + (y ~/ 2) * stride;
     for (var x = 0; x < width; x++) {
-      final luma = bytes[y * width + x];
+      final luma = bytes[lumaRow + x];
       final chromaIndex = chromaRow + (x ~/ 2) * 2;
       final v = bytes[chromaIndex] - 128;
       final u = bytes[chromaIndex + 1] - 128;
